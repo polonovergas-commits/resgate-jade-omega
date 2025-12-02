@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- JADE X - Flat Vector Logo -->
+  <!-- Color Tokens: primary_jade: #006F4E | accent_shallow: #00FF99 | chrome_silver: #C9CDD1 | brand_black: #0A0A0A -->
+  
+  <defs>
+    <style>
+      .jade-primary { fill: #006F4E; }
+      .jade-accent { fill: #00FF99; }
+      .chrome { fill: #C9CDD1; stroke: #8B8F95; stroke-width: 1.5; }
+      .stroke-outline { stroke: #006F4E; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  
+  <!-- X Mark - Geometric Diamond Form -->
+  <g id="mark">
+    <!-- Left-Top Triangle -->
+    <polygon points="256,256 512,256 384,384" class="jade-primary"/>
+    <!-- Right-Top Triangle -->
+    <polygon points="512,256 768,256 640,384" class="jade-primary"/>
+    <!-- Center Diamond Core -->
+    <polygon points="384,384 640,384 512,512 384,512" class="jade-primary"/>
+    <!-- Left-Bottom Triangle -->
+    <polygon points="256,768 384,640 512,512 384,384 256,512" class="jade-primary"/>
+    <!-- Right-Bottom Triangle -->
+    <polygon points="768,768 640,640 512,512 640,384 768,512" class="jade-primary"/>
+    
+    <!-- Chrome Rim - Subtle Border -->
+    <g class="chrome">
+      <line x1="256" y1="256" x2="512" y2="256"/>
+      <line x1="512" y1="256" x2="768" y2="256"/>
+      <line x1="768" y1="256" x2="768" y2="512"/>
+      <line x1="768" y1="512" x2="768" y2="768"/>
+      <line x1="768" y1="768" x2="512" y2="768"/>
+      <line x1="512" y1="768" x2="256" y2="768"/>
+      <line x1="256" y1="768" x2="256" y2="512"/>
+      <line x1="256" y1="512" x2="256" y2="256"/>
+    </g>
+    
+    <!-- Accent Highlight - Neon Green Edge -->
+    <line x1="384" y1="384" x2="640" y2="384" stroke="#00FF99" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Wordmark - JADE X Typography -->
+  <g id="wordmark">
+    <!-- J -->
+    <path d="M 100 900 L 120 900 L 120 880 Q 120 870 110 870 L 100 870" class="stroke-outline" stroke-width="2.5"/>
+    <!-- A -->
+    <path d="M 135 900 L 155 860 L 175 900 M 145 880 L 165 880" class="stroke-outline" stroke-width="2.5"/>
+    <!-- D -->
+    <path d="M 195 860 L 195 900 Q 195 910 205 910 Q 220 910 220 880 Q 220 860 205 860 L 195 860" class="stroke-outline" stroke-width="2.5"/>
+    <!-- E -->
+    <path d="M 245 860 L 235 860 L 235 900 L 245 900 M 235 880 L 245 880" class="stroke-outline" stroke-width="2.5"/>
+    
+    <!-- X - Accent in Neon Green -->
+    <g id="wordmark-x">
+      <line x1="280" y1="860" x2="305" y2="900" stroke="#00FF99" stroke-width="3" stroke-linecap="round"/>
+      <line x1="305" y1="860" x2="280" y2="900" stroke="#00FF99" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+  
+  <!-- Minimal Readable Guidelines (meta) -->
+  <rect x="0" y="0" width="1024" height="1024" fill="none" stroke="#00FF99" stroke-width="0.5" opacity="0.2"/>
+</svg>

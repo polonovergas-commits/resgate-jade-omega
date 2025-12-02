@@ -1,0 +1,94 @@
+import subprocess
+import os
+import uuid
+import random
+import asyncio
+
+# Garante que as pastas existem
+TEMP_DIR = "data/temp_processing"
+os.makedirs(TEMP_DIR, exist_ok=True)
+
+async def optimize_video_profile(input_path: str, target_profile: str = "ios_high_quality") -> str:
+    """
+    APLICA PADRONIZAÇÃO DE PERFIL:
+    1. Geometria Dinâmica (Micro-ajustes para compatibilidade)
+    2. Dithering (Ruído visual para evitar banding em compressão)
+    3. Container Tagging (Define metadados de alta qualidade)
+    """
+    
+    if not os.path.exists(input_path):
+        print(f"❌ Erro: Arquivo não encontrado: {input_path}")
+        return None
+
+    filename = os.path.basename(input_path)
+    # Gera ID único para o asset
+    output_filename = f"ASSET_{uuid.uuid4().hex[:8]}.MOV"
+    output_path = os.path.join(TEMP_DIR, output_filename)
+
+    # --- PARÂMETROS DE OTIMIZAÇÃO VISUAL ---
+    # Ajuste imperceptível de framerate para forçar re-encoding limpo
+    time_base = random.uniform(0.999, 1.001) 
+    # Crop de segurança (overscan)
+    overscan = random.uniform(1.01, 1.015)
+    # Correção de Gamma para displays mobile
+    gamma_correction = random.uniform(0.99, 1.01)
+    
+    print(f"⚙️  Otimizando Asset {filename} | Base: {time_base:.4f}")
+
+    # --- COMANDO FFMPEG (Standardization Profile) ---
+    command = [
+        'ffmpeg',
+        '-i', input_path,
+        
+        # 1. PROCESSAMENTO DE IMAGEM (Dithering & Geometry)
+        '-vf', (
+            f"setpts={1/time_base}*PTS,"           # Re-sync temporal
+            f"crop=iw/{overscan}:ih/{overscan},"    # Overscan correction
+            f"eq=gamma={gamma_correction}:saturation=1.01," # Color Grading sutil
+            f"noise=alls=1:allf=t+u"               # Dithering (previne banding)
+        ),
+        '-af', f"atempo={time_base},volume=1.0",   # Audio Sync
+        
+        # 2. ENCODING PROFILE (iOS Standard)
+        '-c:v', 'libx264',
+        '-preset', 'medium',       
+        '-crf', '22',              # High Quality Retention
+        '-profile:v', 'high',      
+        '-level', '4.2',
+        '-c:a', 'aac',
+        '-b:a', '192k',
+        
+        # 3. LIMPEZA DE LEGADO
+        '-map_metadata', '-1',     
+        
+        # 4. TAGGING DE COMPATIBILIDADE (iOS High Profile)
+        '-movflags', 'use_metadata_tags',
+        '-metadata', 'make=Apple',
+        '-metadata', 'model=iPhone 15 Pro Max',
+        '-metadata', 'software=17.5.1',
+        '-metadata', 'creation_time=now',
+        '-metadata', 'handler_name=Core Media Data Handler',
+        '-metadata', 'com.apple.quicktime.make=Apple',
+        '-metadata', 'com.apple.quicktime.model=iPhone 15 Pro Max',
+        
+        output_path,
+        '-y' # Sobrescrever
+    ]
+
+    # Executa o FFmpeg
+    try:
+        proc = await asyncio.create_subprocess_exec(
+            *command,
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=asyncio.subprocess.DEVNULL
+        )
+        await proc.communicate()
+
+        if proc.returncode == 0:
+            return output_path
+        else:
+            print(f"❌ Erro de encoding")
+            return None
+    except Exception as e:
+        print(f"❌ Exceção de sistema: {e}")
+        return None

@@ -1,0 +1,52 @@
+cat > static/js/create_video_fix.js <<'JS'
+/* Handler robusto para "Criar Vídeo Viral" */
+async function createViralTask(selected) {
+  try {
+    let description = selected.prompt||"";
+    // 1) Se vier URL -> análise
+    if (selected.video_url && !description) {
+      showLoader("Analisando vídeo para gerar descrição...");
+      const resp = await fetch('/api/analyze_video', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ video_url: selected.video_url })
+      });
+      hideLoader();
+      if (!resp.ok) return showError("Falha na análise do vídeo.");
+      const job = await resp.json();
+      description = job.description || job.summary || "";
+      if (!description) return showError("Descrição insuficiente gerada pela análise.");
+    }
+
+    // 2) Estimar custo
+    const est = await fetch('/api/estimate_cost', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ prompt: description, strategy: 'sora_jack' })
+    }).then(r=>r.json()).catch(()=>({cost_usd:0.5}));
+
+    // 3) Modal de preview/confirm
+    const confirmed = confirm(`Descrição:\n\n${description}\n\nCusto estimado: US$ ${est.cost_usd.toFixed(2)}\n\nClique em OK para confirmar ou Cancelar para revisar.`);
+    if (!confirmed) return;
+
+    // 4) Enfileirar criação
+    showLoader("Enviando tarefa para criação (sora_jack)...");
+    const create = await fetch('/api/sora_create', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ prompt: description, meta: { origin: selected.video_url||selected.id } })
+    });
+    hideLoader();
+    if (!create.ok) return showError("Falha ao enfileirar criação.");
+    const res = await create.json();
+    toast(`Criado: ${res.task_id}`);
+  } catch (err) {
+    hideLoader();
+    console.error(err);
+    showError("Erro inesperado: " + (err.message||err));
+  }
+}
+
+/* stub helpers (integre com seu UI) */
+function showLoader(msg){ /* implementar overlay */ console.log("LOADER:", msg) }
+function hideLoader(){ console.log("LOADER HIDE") }
+function showError(msg){ alert(msg) }
+function toast(msg){ console.log("TOAST:", msg) }
+JS

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sobre — JADE X | Plataforma de Inteligencia Viral</title>
+  <meta name="description" content="JADE X — Plataforma de Inteligencia Viral. Detecte tendencias, gere videos virais e escale vendas com automacao e IA. Teste gratis." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --bg:#090909;
+      --card:#0f1113;
+      --accent:#00FF99;
+      --muted:#9aa3a8;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Helvetica,Arial;background:var(--bg);color:#e6eef2;margin:0;-webkit-font-smoothing:antialiased}
+    .container{max-width:1200px;margin:0 auto;padding:28px}
+    .hero{display:flex;gap:28px;align-items:center}
+    .logo-hero{width:150px;height:150px;object-fit:contain;border-radius:10px}
+    .glass{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid var(--glass); border-radius:14px; padding:22px;backdrop-filter: blur(4px)}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#00d07a);color:#041014;padding:12px 18px;border-radius:10px;font-weight:700;display:inline-block;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.6);transition:all 0.3s}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,255,153,0.3)}
+    .small-muted{color:var(--muted);font-size:0.95rem}
+    h1,h2,h3,h4{color:#eaf6f0}
+    .kpi{display:flex;gap:12px}
+    .kpi .card{background:#060606;padding:14px;border-radius:10px;min-width:140px;text-align:center}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    .feature-item{padding:14px;background:#070808;border-radius:10px;transition:transform .18s ease,box-shadow .18s ease}
+    .feature-item:hover{transform:translateY(-6px);box-shadow:0 10px 35px rgba(0,0,0,0.6)}
+    .trust {display:flex;gap:10px;flex-wrap:wrap}
+    .trust .logo{width:84px;height:36px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+    .screenshot{width:100%;height:220px;border-radius:10px;background-size:cover;background-position:center;box-shadow:inset 0 0 60px rgba(0,0,0,0.6);background-color:#111}
+    .api-list{display:flex;flex-direction:column;gap:8px}
+    .api-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:#070808}
+    .counter{font-size:20px;font-weight:700;color:var(--accent)}
+    @keyframes pulse {
+      0%{transform:scale(1)}
+      50%{transform:scale(1.02)}
+      100%{transform:scale(1)}
+    }
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,255,153,0.08);color:var(--accent);font-weight:700}
+    .nav-link{color:var(--muted);text-decoration:none;font-weight:500;transition:color 0.2s}
+    .nav-link:hover{color:#fff}
+    @media(max-width:768px){
+      .hero{flex-direction:column;text-align:center}
+      .features{grid-template-columns:1fr}
+      .kpi{flex-direction:column}
+      section[style*="grid-template-columns:1fr 320px"]{grid-template-columns:1fr !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- NAVEGACAO -->
+    <nav style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding:12px 0">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+        <img src="/static/logos/jadex_logo_transparent.png" alt="JADE X" style="height:40px;object-fit:contain" />
+      </a>
+      <div style="display:flex;gap:24px;align-items:center">
+        <a href="/" class="nav-link">Inicio</a>
+        <a href="/sobre" class="nav-link" style="color:var(--accent)">Sobre</a>
+        <a href="/#features" class="nav-link">Recursos</a>
+        <a class="btn-primary" href="/" style="padding:8px 16px;font-size:14px">Acessar Plataforma</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="glass hero" aria-labelledby="hero-title">
+      <img src="/static/logos/jadex_logo_transparent.png" alt="JADE X" class="logo-hero"/>
+      <div style="flex:1">
+        <h1 id="hero-title" style="font-size:30px;margin:0 0 8px;font-weight:800">JADE X — Inteligencia Viral que transforma sinais em vendas</h1>
+        <p class="small-muted" style="margin:0 0 14px;font-size:1.02rem">
+          Identifique tendencias em 24h, gere criativos de alto desempenho com IA e escale campanhas com seguranca institucional. Simples, auditavel e orientado a ROI.
+        </p>
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+          <a class="btn-primary" href="#demo">Solicitar demonstracao</a>
+          <a style="align-self:center;color:var(--accent);text-decoration:none;font-weight:600" href="#how">Como funciona</a>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center" class="kpi">
+          <div class="card small-muted" style="padding:12px;background:#060606;border-radius:10px">
+            <div style="font-size:12px">Media CTR Incremental</div>
+            <div class="counter" data-target="78">+78%</div>
+            <div class="small-muted" style="font-size:12px">em criativos testados</div>
+          </div>
+          <div class="card small-muted" style="padding:12px;background:#060606;border-radius:10px">
+            <div style="font-size:12px">Velocidade de Deteccao</div>
+            <div class="counter" data-target="24">24h</div>
+            <div class="small-muted" style="font-size:12px">janelas de oportunidade</div>
+          </div>
+          <div class="card small-muted" style="padding:12px;background:#060606;border-radius:10px">
+            <div style="font-size:12px">ROI Medio Testado</div>
+            <div class="counter" data-target="320">320%</div>
+            <div class="small-muted" style="font-size:12px">em campanhas otimizadas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPOSTA DE VALOR -->
+    <section style="margin-top:18px" class="glass">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <h2 style="margin:0 0 6px;font-size:20px;font-weight:700">O que o JADE X entrega</h2>
+          <p class="small-muted" style="margin:0 0 12px">Um fluxo industrializado: captura, analisa, gera e escala criativos com protecao contra bloqueios e auditoria total.</p>
+        </div>
+        <div style="text-align:right">
+          <span class="badge">Piloto gratuito</span>
+          <div class="small-muted" style="font-size:12px;margin-top:6px">Teste 10 itens sem custo</div>
+        </div>
+      </div>
+
+      <div class="features" aria-hidden="false">
+        <div class="feature-item">
+          <strong>Radar Multipais</strong>
+          <div class="small-muted" style="margin-top:8px">Varredura por pais + traducao automatica para detectar tendencias locais (EUA, China, Coreia, Brasil, Europa).</div>
+        </div>
+        <div class="feature-item">
+          <strong>Replicador A/B Blindado</strong>
+          <div class="small-muted" style="margin-top:8px">Gera variacoes testaveis que driblam algoritmos de deteccao — testamos e escolhemos o vencedor.</div>
+        </div>
+        <div class="feature-item">
+          <strong>Gerador de Criativos</strong>
+          <div class="small-muted" style="margin-top:8px">Prompting otimizado → video, voiceover, legendas e thumbnails prontos para ads.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="how" style="margin-top:18px" class="glass">
+      <h3 style="margin:0 0 10px;font-weight:700">Fluxo simplificado — do sinal a venda</h3>
+      <ol class="small-muted" style="margin:0 0 0 18px;padding:0;line-height:1.6">
+        <li><strong>Entrada:</strong> pesquise por URL, palavra-chave, nicho ou concorrente — escolha pais.</li>
+        <li><strong>Scan 24h:</strong> medimos velocidade, crescimento e taxa de retencao nas ultimas 24 horas.</li>
+        <li><strong>Geracao:</strong> criamos variacoes de video e copy com DeepSeek (busca) + IA para refinamento (OpenAI) — voce aprova antes de gastar creditos.</li>
+        <li><strong>Teste & Escala:</strong> rodamos testes A/B, identificamos winner e escalamos automaticamente com recomendacoes de orcamento.</li>
+      </ol>
+    </section>
+
+    <!-- PROVAS E CONEXOES -->
+    <section style="margin-top:18px;display:grid;grid-template-columns:1fr 320px;gap:12px">
+      <div class="glass">
+        <h4 style="margin:0 0 8px;font-weight:700">Prova social e seguranca</h4>
+        <p class="small-muted" style="margin:0 0 12px">Relatorios exportaveis, logs para auditoria e monitor de integridade. Tudo preparado para apresentar a clientes e investidores.</p>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:10px" class="trust">
+          <div class="logo">Case</div>
+          <div class="logo">Agencia</div>
+          <div class="logo">E-commerce</div>
+          <div class="logo">Media</div>
+        </div>
+
+        <div style="margin-top:14px">
+          <h5 style="margin:0 0 8px">Conexoes ativas</h5>
+          <div class="api-list">
+            <div class="api-item"><div class="small-muted">OpenAI</div><div style="color:#5eead4;font-weight:700">Conectado</div></div>
+            <div class="api-item"><div class="small-muted">DeepSeek</div><div style="color:#5eead4;font-weight:700">Ativo</div></div>
+            <div class="api-item"><div class="small-muted">Replicate</div><div style="color:#5eead4;font-weight:700">Ativo</div></div>
+            <div class="api-item"><div class="small-muted">MiniMax</div><div style="color:#5eead4;font-weight:700">Ativo</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass" style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-weight:700">Preview do sistema</div>
+        <div class="screenshot" style="background-image:url('/static/screens/jadex_dashboard_preview.jpg');display:flex;align-items:center;justify-content:center;color:#555;font-size:14px">Dashboard Preview</div>
+        <a class="btn-primary" href="/" style="margin-top:auto;text-align:center">Acessar Plataforma</a>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="demo" style="margin-top:18px" class="glass">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+        <div>
+          <h3 style="margin:0 0 6px;font-weight:700">Quer ver o JADE X em acao?</h3>
+          <p class="small-muted" style="margin:0">Solicite uma demonstracao guiada — mostramos como detectar um vencedor em menos de 24h.</p>
+        </div>
+        <div style="text-align:right">
+          <a class="btn-primary" href="/">Acessar Plataforma</a>
+          <div class="small-muted" style="margin-top:8px">Ou envie: <strong>suporte@jadex.ai</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:18px;text-align:center" class="small-muted">
+      © JADE X — Plataforma de Inteligencia Viral • Privacidade • Termos de Uso
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = +el.getAttribute('data-target') || 0;
+        let cur = 0;
+        const step = Math.max(1, Math.round(target / 50));
+        const t = setInterval(() => {
+          cur += step;
+          if (cur >= target) { el.textContent = (target===24? '24h' : '+'+target+'%'); clearInterval(t); }
+          else el.textContent = (target===24? Math.min(cur,24)+'h' : '+'+cur+'%');
+        }, 18);
+      });
+    });
+  </script>
+</body>
+</html>

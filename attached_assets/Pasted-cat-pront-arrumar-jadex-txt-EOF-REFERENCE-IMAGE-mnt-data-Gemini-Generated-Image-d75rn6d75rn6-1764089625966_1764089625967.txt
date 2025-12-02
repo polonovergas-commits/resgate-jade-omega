@@ -1,0 +1,72 @@
+cat > pront_arrumar_jadex.txt <<'EOF'
+REFERENCE_IMAGE:/mnt/data/Gemini_Generated_Image_d75rn6d75rn6d75r.png
+
+BRIEF (ARRUMAR / REFINAR LOGO) — JADE X
+Objetivo: corrigir e elevar o logo JADE X entregue na referência para qualidade de marca profissional (uso web + apps + impressos). Entregar variações finais vetoriais e raster com instruções de uso.
+
+TAREFAS PRINCIPAIS:
+1) Legibilidade e escala
+ - Criar versão otimizada para uso pequeno: wordmark limpo + X simplificado; leia perfeitamente em 32px e 64px.
+ - Fornecer uma versão “micro” apenas com o X (silhueta) e outra com X+JADE X (stacked).
+
+2) Hierarquia visual e brilho
+ - Reduzir brilhos/flare exagerados no metal que atrapalham leitura.
+ - Manter reflexos sutis na gema; dar definição às facetas para legibilidade.
+ - Ajustar borda metálica (stroke) para 1.5–3px em SVG, preservando aparência premium sem “borrar” em small sizes.
+
+3) Textura vs Flat
+ - Gerar 2 famílias:
+   A) Photoreal Hero: alta textura, jade facetado, chrome bevel, PSD layerable, 4000–8000px PNG.
+   B) Flat / Vector: sem gradientes, sem texturas — SVG optimizado para 32–8000px, paths limpos.
+
+4) Monocromia & Contraste
+ - Versões: branco sobre preto, preto sobre branco, single-color jade (#006F4E) e reversed.
+ - Garantir contraste AC minimum 4.5:1 para uso em UI.
+
+5) Font & Kerning
+ - Sugerir 2 fontes: Inter (geometric sans) e Neue (ou similar). Ajustar kerning para melhor leitura no logotype.
+ - Entregar o wordmark como contornos vetoriais (outlines), sem dependência de fonte.
+
+ENTREGÁVEIS (nomear arquivos assim):
+ - JADEX_primary_hero.png (8000x8000, transparent)
+ - JADEX_primary_hero_dark.png (4000x4000, dark bg)
+ - JADEX_flat.svg (layered: mark, stroke, wordmark)
+ - JADEX_flat.png (1024x1024)
+ - JADEX_favicon_512.png, JADEX_favicon_64.png, JADEX_favicon.ico
+ - JADEX_monochrome_white.png, JADEX_monochrome_black.png
+ - JADEX_wordmark_contour.svg (wordmark only, outlined)
+ - JADEX_layers.psd (grouped: gem, chrome_rim, highlights, shadow, wordmark)
+ - README_exports.txt (instruções de uso, min readable sizes, padding em px)
+
+ESPECIFICAÇÕES TÉCNICAS:
+ - Color tokens: primary_jade: #006F4E ; accent_shallow: #00FF99 ; chrome_silver: #C9CDD1 ; brand_black: #0A0A0A
+ - SVG: otimizado, viewBox 0 0 1024 1024, separar camadas: /mark, /stroke, /wordmark, /shadow
+ - PNGs: 300ppi para impressos, export com background transparente
+ - PSD: camadas nomeadas e organizadas; grupos: RIM, GEM, HIGHLIGHTS, SHADOWS, WORDMARK
+ - Minimal readable size: wordmark legível ≥ 48px; X-only legível ≥ 24px. Indicar variações se necessário.
+
+NOTAS DE DESIGN (o que consertar especificamente):
+ - Diminuir “lens flares” que caem sobre letras.
+ - Simplificar reflexos nos cantos do X para não criar “saltos” no anti-aliasing.
+ - Tornar as facetas da jade com contraste interno (sutileza de refração), não com brilho especular alto.
+ - Aumentar espessura da borda chrome quando o ícone for renderizado em background claro.
+ - Gerar uma versão outline-only para bordas finas (use para impressos pequenos).
+
+ENTREGUE TAMBÉM (documentação curta):
+ - Um parágrafo (2–3 linhas) explicando o porquê das escolhas de contraste e versão flat.
+ - Instruções rápidas de export para web: tamanhos recomendados (hero 1600–2400px, thumbnail 400px, favicon 64px).
+ - Exemplo CSS (variáveis) mínimo:
+   :root {
+     --jade: #006F4E;
+     --jade-accent: #00FF99;
+     --chrome: #C9CDD1;
+     --brand-bg: #0A0A0A;
+   }
+
+COMPORTAMENTO ESPERADO:
+ - Métodos: preferir workflow “vector first”: criar SVG + PSD, depois gerar raster.
+ - Entregar fontes sugeridas e contornos (ou justificar se não puder exportar por licença).
+ - Prazo: sugerir estimativa rápida (ex: 1–2 dias para versões vetoriais + 1 dia para PSD final).
+
+FIM DO BRIEF.
+EOF

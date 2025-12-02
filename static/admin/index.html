@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>JADE X - Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    body{font-family:Inter,Arial,Helvetica,sans-serif;background:#0f1724;color:#e6eef8;padding:20px}
+    .card{background:#0b1220;border-radius:8px;padding:14px;margin:8px 0}
+    button{background:#06b6d4;border:0;padding:8px 12px;border-radius:6px;color:#042026;cursor:pointer;font-weight:600}
+    button:hover{background:#0891b2}
+    input[type="text"]{width:420px;padding:8px;border-radius:6px;border:1px solid #223047;background:#071021;color:#e6eef8}
+    label{display:block;margin:6px 0}
+    h2{color:#06b6d4}
+    .strategy-row{margin:12px 0;padding:12px;background:#071021;border-radius:6px;border-left:3px solid #06b6d4}
+    .log-output{white-space:pre-wrap;background:#04101a;color:#aeeef6;padding:8px;border-radius:6px;margin-top:8px;display:none;max-height:300px;overflow-y:auto}
+  </style>
+</head>
+<body>
+  <h2>JADE X — Admin Dashboard</h2>
+  <div class="card">
+    <label>Admin Token: <input id="token" value="devtoken"/></label>
+    <button onclick="load()">Load Strategies</button>
+  </div>
+
+  <div id="list"></div>
+
+  <script>
+    // SECURITY FIX: Use Authorization header instead of URL query parameter
+    const getHeaders = (token) => ({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
+    });
+
+    async function load(){
+      const token = document.getElementById('token').value;
+      try {
+        const res = await fetch('/admin/api/list', { headers: getHeaders(token) });
+        const data = await res.json();
+        const container = document.getElementById('list');
+        container.innerHTML = '';
+        for(const k of Object.keys(data)){
+          const row = document.createElement('div');
+          row.className='strategy-row';
+          row.innerHTML = `<b>${k}</b><br/>
+            Enabled: <input type="checkbox" id="chk_${k}" ${data[k].enabled ? 'checked' : ''}/>
+            <button onclick="toggle('${k}')">Toggle</button>
+            <button onclick="run('${k}')">Run Dry-Run</button>
+            <pre id="log_${k}" class="log-output"></pre>`;
+          container.appendChild(row);
+        }
+      } catch(e) {
+        alert('Error loading strategies: ' + e.message);
+      }
+    }
+
+    async function toggle(id){
+      const token = document.getElementById('token').value;
+      const chk = document.getElementById('chk_' + id);
+      const enabled = chk.checked;
+      try {
+        await fetch('/admin/api/toggle', {
+          method: 'POST',
+          headers: getHeaders(token),
+          body: JSON.stringify({strategy_id:id, enabled: enabled})
+        });
+        load();
+      } catch(e) {
+        alert('Error toggling strategy: ' + e.message);
+      }
+    }
+
+    async function run(id){
+      const token = document.getElementById('token').value;
+      const logEl = document.getElementById('log_' + id);
+      logEl.style.display = 'block';
+      logEl.textContent = 'Running dry-run…';
+      try {
+        const res = await fetch('/admin/api/run', {
+          method: 'POST',
+          headers: getHeaders(token),
+          body: JSON.stringify({strategy_id:id})
+        });
+        const data = await res.json();
+        logEl.textContent = JSON.stringify(data, null, 2);
+      } catch(e) {
+        logEl.textContent = 'Error: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

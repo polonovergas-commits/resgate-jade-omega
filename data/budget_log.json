@@ -1,0 +1,392 @@
+{
+  "records": [
+    {
+      "timestamp": "2025-11-26T04:11:28.050898",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T04:38:19.305838",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T04:45:17.301649",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T04:47:51.047273",
+      "operation": "search_keyword",
+      "provider": "instagram",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T04:48:20.837722",
+      "operation": "search_keyword",
+      "provider": "instagram",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T04:49:20.596918",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T04:52:23.480444",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T04:57:15.322282",
+      "operation": "search_keyword",
+      "provider": "tiktokshop",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T04:58:58.399743",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T04:59:55.068625",
+      "operation": "search_keyword",
+      "provider": "tiktokshop",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:00:08.556161",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:03:08.392698",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:04:02.177028",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:04:18.328701",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:04:38.407798",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:07:04.338832",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:09:03.672473",
+      "operation": "search_keyword",
+      "provider": "tiktokshop",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:12:47.998651",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:14:08.470438",
+      "operation": "search_keyword",
+      "provider": "tiktokshop",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:14:28.853525",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:15:20.372214",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:16:27.917532",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:20:42.515382",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T05:40:00.000000",
+      "operation": "refund_failed_video",
+      "provider": "system",
+      "cost_usd": -0.28
+    },
+    {
+      "timestamp": "2025-11-26T05:53:28.837131",
+      "operation": "keyword_gen",
+      "provider": "deepseek-chat",
+      "cost_usd": 0.005
+    },
+    {
+      "timestamp": "2025-11-26T06:23:52.546742",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T06:24:41.005363",
+      "operation": "recreate_viral_analysis",
+      "provider": "deepseek",
+      "cost_usd": 0.03
+    },
+    {
+      "timestamp": "2025-11-26T06:24:50.924377",
+      "operation": "execute_sora",
+      "provider": "minimax",
+      "cost_usd": 0.25
+    },
+    {
+      "timestamp": "2025-11-26T06:25:15.675190",
+      "operation": "generate_similar",
+      "provider": "minimax",
+      "cost_usd": 0.25
+    },
+    {
+      "timestamp": "2025-11-26T10:52:58.954975",
+      "operation": "agent_chat",
+      "provider": "openai",
+      "cost_usd": 0.012
+    },
+    {
+      "timestamp": "2025-11-26T10:55:28.529001",
+      "operation": "agent_chat",
+      "provider": "openai",
+      "cost_usd": 0.01
+    },
+    {
+      "timestamp": "2025-11-26T10:57:29.254045",
+      "operation": "generate_video",
+      "provider": "minimax",
+      "cost_usd": 0.2
+    },
+    {
+      "timestamp": "2025-11-26T11:03:18.893634",
+      "operation": "search_keyword",
+      "provider": "shopee",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T11:03:55.781222",
+      "operation": "search_keyword",
+      "provider": "shopee",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T11:04:25.258634",
+      "operation": "search_keyword",
+      "provider": "mercadolivre",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T11:08:38.793795",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T23:07:02.356260",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-26T23:07:26.785653",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T13:54:27.436226",
+      "operation": "keyword_gen",
+      "provider": "deepseek-chat",
+      "cost_usd": 0.005
+    },
+    {
+      "timestamp": "2025-11-27T13:55:07.448325",
+      "operation": "keyword_gen",
+      "provider": "deepseek-chat",
+      "cost_usd": 0.005
+    },
+    {
+      "timestamp": "2025-11-27T14:00:03.286068",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:01:52.359155",
+      "operation": "agent_chat",
+      "provider": "openai",
+      "cost_usd": 0.01
+    },
+    {
+      "timestamp": "2025-11-27T14:02:54.213994",
+      "operation": "agent_chat",
+      "provider": "openai",
+      "cost_usd": 0.01
+    },
+    {
+      "timestamp": "2025-11-27T14:03:22.279381",
+      "operation": "agent_chat",
+      "provider": "openai",
+      "cost_usd": 0.01
+    },
+    {
+      "timestamp": "2025-11-27T14:06:00.081169",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:07:07.261461",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:08:40.043748",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:09:01.720999",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:10:16.833949",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:12:50.156534",
+      "operation": "search_niche",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:13:05.734294",
+      "operation": "search_niche",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:13:38.927881",
+      "operation": "keyword_gen",
+      "provider": "deepseek-chat",
+      "cost_usd": 0.005
+    },
+    {
+      "timestamp": "2025-11-27T14:14:02.156275",
+      "operation": "search_niche",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:14:13.215807",
+      "operation": "search_niche",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:14:38.800925",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:15:19.046070",
+      "operation": "search_keyword",
+      "provider": "tiktokshop",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:15:26.921447",
+      "operation": "search_keyword",
+      "provider": "tiktokshop",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:15:34.585764",
+      "operation": "search_keyword",
+      "provider": "tiktokshop",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:15:44.687818",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:15:55.735741",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:16:12.546485",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:16:20.082032",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:18:27.829593",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    },
+    {
+      "timestamp": "2025-11-27T14:18:51.588859",
+      "operation": "search_keyword",
+      "provider": "tiktok",
+      "cost_usd": 0.02
+    }
+  ],
+  "daily_totals": {
+    "2025-11-26": 1.0770000000000002,
+    "2025-11-27": 0.4450000000000001
+  }
+}

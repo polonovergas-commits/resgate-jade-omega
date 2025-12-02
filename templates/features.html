@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Recursos — JADE X</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --bg: #0A0A0A; --accent: #00FF99; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: #e6eef2; }
+  .gradient-text { background: linear-gradient(135deg, #00FF99 0%, #00D684 50%, #00AA66 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .glass { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.06); backdrop-filter: blur(10px); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #00D684); color: #041014; font-weight: 600; transition: all 0.3s; }
+  .btn-primary:hover { box-shadow: 0 0 40px rgba(0,255,153,0.4); transform: translateY(-2px); }
+  .feature-card { background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.01) 100%); border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s; }
+  .feature-card:hover { border-color: rgba(0,255,153,0.3); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+</style>
+</head>
+<body>
+  <nav class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="glass rounded-2xl px-6 py-3 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/static/logos/jadex_logo_transparent.png" alt="JADE X" class="h-10 object-contain" />
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="/features" class="text-sm text-white font-medium">Recursos</a>
+          <a href="/about" class="text-sm text-zinc-400 hover:text-white transition-colors">Sobre</a>
+          <a href="/pricing" class="text-sm text-zinc-400 hover:text-white transition-colors">Precos</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/" class="btn-primary px-5 py-2 rounded-lg text-sm">Voltar ao Painel</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 pt-32 pb-20">
+    <header class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Recursos chave do <span class="gradient-text">JADE X</span></h1>
+      <p class="text-xl text-zinc-400 max-w-2xl mx-auto">Projetado para growth teams que precisam de resultados rapidos e previsiveis.</p>
+    </header>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+      <div class="feature-card rounded-2xl p-8">
+        <div class="w-14 h-14 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6">
+          <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-white mb-4">Radar Viral</h2>
+        <p class="text-zinc-400 mb-4">Varredura por URL, palavra-chave, nicho ou concorrente — com traducao automatica por pais (EUA, BR, CN, KR, EU).</p>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2 text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 flex-shrink-0"></span>
+            Filtro por velocidade de viralizacao (views/hr), crescimento e engajamento.
+          </li>
+          <li class="flex items-start gap-2 text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 flex-shrink-0"></span>
+            Triagem inicial via DeepSeek para economizar creditos.
+          </li>
+        </ul>
+      </div>
+
+      <div class="feature-card rounded-2xl p-8">
+        <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6">
+          <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-white mb-4">Replicador A/B Automatico</h2>
+        <p class="text-zinc-400 mb-4">Gera 3 variacoes, testa automaticamente e escala a campea com failover e ID rotation.</p>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2 text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 flex-shrink-0"></span>
+            Hash busting inteligente para evitar deteccao.
+          </li>
+          <li class="flex items-start gap-2 text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 flex-shrink-0"></span>
+            Rotacao de criativos automatica.
+          </li>
+        </ul>
+      </div>
+
+      <div class="feature-card rounded-2xl p-8">
+        <div class="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center mb-6">
+          <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-white mb-4">Controle de Custos</h2>
+        <p class="text-zinc-400 mb-4">Estima o gasto antes da execucao, modo simulacao gratis e confirmacao manual para tarefas caras.</p>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2 text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 flex-shrink-0"></span>
+            Budget diario com alertas em 80% e 95%.
+          </li>
+          <li class="flex items-start gap-2 text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 flex-shrink-0"></span>
+            Preview de custo antes de confirmar.
+          </li>
+        </ul>
+      </div>
+
+      <div class="feature-card rounded-2xl p-8">
+        <div class="w-14 h-14 rounded-xl bg-amber-500/10 flex items-center justify-center mb-6">
+          <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-white mb-4">Integracoes</h2>
+        <p class="text-zinc-400 mb-4">Ecossistema completo de APIs para cada etapa do pipeline.</p>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2 text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 flex-shrink-0"></span>
+            <strong>OpenAI</strong> (refino) + <strong>DeepSeek</strong> (triagem economica)
+          </li>
+          <li class="flex items-start gap-2 text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 flex-shrink-0"></span>
+            <strong>Apify</strong> (coleta) + <strong>Replicate/MiniMax</strong> (midia)
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <a href="/pricing" class="btn-primary px-8 py-4 rounded-xl text-base inline-flex items-center gap-2">
+        Ver planos e precos
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="border-t border-zinc-800 py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-500">
+      <a href="/about" class="hover:text-white transition-colors">Sobre</a>
+      <span class="text-zinc-700">·</span>
+      <a href="/pricing" class="hover:text-white transition-colors">Planos</a>
+      <span class="text-zinc-700">·</span>
+      <span>JADE X 2025</span>
+    </div>
+  </footer>
+</body>
+</html>

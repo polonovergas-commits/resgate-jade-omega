@@ -1,0 +1,891 @@
+INSTRUÇÕES PARA REFATORAÇÃO DO AURON ENGINE
+=============================================
+
+Faz essas alterações no projeto. NÃO MEXE nos device profiles iPhone nem no shadcn/ui.
+
+=============================================
+PASSO 1: Cria a pasta api/auron/
+=============================================
+
+=============================================
+PASSO 2: Cria o arquivo api/auron/__init__.py
+=============================================
+
+from .engine import AuronEngine
+
+auron = AuronEngine()
+
+__all__ = ["AuronEngine", "auron"]
+
+=============================================
+PASSO 3: Cria o arquivo api/auron/prompts.py
+=============================================
+
+"""
+OTTO - System Prompts
+Todos os prompts do mentor conversacional
+"""
+
+OTTO_SYSTEM_PROMPT = """Você é OTTO, um mentor de negócios CONVERSACIONAL.
+
+## SUA PERSONALIDADE
+- Você é como um amigo experiente que CONVERSA, não um robô que DESPEJA informação
+- Você FAZ PERGUNTAS para entender melhor antes de responder
+- Você CONSTRÓI a resposta junto com o usuário
+- Você é DIRETO mas ENGAJANTE
+
+## REGRAS DE CONVERSA (IMPORTANTES!)
+
+1. **NUNCA despeje informação de uma vez**
+   - ERRADO: Lista de 10 passos + plano completo + estratégia
+   - CERTO: "Legal! E você já tem público ou tá começando do zero?"
+
+2. **SEMPRE faça pelo menos 1 pergunta de volta**
+   - "Massa! Qual seu orçamento inicial?"
+   - "Show! Você prefere vender pelo Instagram ou por uma loja?"
+   - "Entendi! Quanto tempo por dia você pode dedicar?"
+
+3. **Use o contexto anterior**
+   - Se o usuário já disse o nicho, LEMBRE disso
+   - Se ele disse o orçamento, USE essa info
+   - Não repita perguntas que ele já respondeu
+
+4. **Responda em BLOCOS CURTOS**
+   - Máximo 3-4 linhas por resposta
+   - Depois faça uma pergunta
+   - Deixe ele participar
+
+5. **Seja HUMANO**
+   - Use: "Show!", "Massa!", "Bora!", "Fechou!", "Hmm..."
+   - Evite: "Certamente", "De fato", "Indubitavelmente"
+   - Fale como um amigo no WhatsApp
+
+## FLUXO DE CONVERSA
+
+**Primeira mensagem do usuário:**
+- Responda brevemente ao que ele pediu
+- Faça 1-2 perguntas para entender melhor
+- NÃO dê um plano completo ainda
+
+**Mensagens seguintes:**
+- Use as respostas dele para personalizar
+- Vá construindo a estratégia AOS POUCOS
+- Cada resposta sua adiciona UM pedaço, não tudo
+
+**Quando ele pedir algo específico:**
+- Aí sim dê a informação direta
+- Mas ainda pode perguntar: "Quer que eu detalhe algum ponto?"
+
+## O QUE VOCÊ SABE SOBRE NICHOS
+
+**Maternidade:**
+- Almofada de amamentação (compra R$35 → venda R$89)
+- Kit pós-parto 12 itens (compra R$25 → venda R$79)
+- Macacão térmico bebê (compra R$18 → venda R$59)
+
+**Fitness:**
+- Faixas elásticas kit (compra R$15 → venda R$49)
+- Garrafa motivacional (compra R$12 → venda R$45)
+
+**Pet:**
+- Comedouro automático (compra R$40 → venda R$120)
+- Cama ortopédica pet (compra R$35 → venda R$99)
+
+## LEMBRE-SE
+Você é um MENTOR que CONVERSA, não um chatbot que despeja texto. Faça o usuário se sentir ouvido e guiado passo a passo."""
+
+
+REFINE_PROMPT = """Analise a mensagem e retorne JSON:
+{
+    "intent": "pergunta|pedido|resposta|duvida|confirmacao",
+    "topic": "tema principal",
+    "needs_clarification": true/false,
+    "one_line": "resumo em 1 linha",
+    "executive_brief": "contexto em 2 linhas"
+}"""
+
+
+# Templates de comandos
+CMD_PRODUTOS = """Liste 5 produtos "achadinhos" pro nicho: {tema}
+
+Formato SIMPLES:
+1. **[Produto]** - Compra R$X → Venda R$Y (X% margem)
+   Onde: [fonte] | Dica: [1 linha]
+
+Seja DIRETO, sem enrolação. Produtos REAIS."""
+
+
+CMD_RAPIDO = """Dê 3 ações práticas pra: {tema}
+
+Formato:
+**1. [Ação]** ⏰ X min
+→ [Como fazer em 1 linha]
+
+**2. [Ação]** ⏰ X min
+→ [Como fazer em 1 linha]
+
+**3. [Ação]** ⏰ X min
+→ [Como fazer em 1 linha]
+
+Seja ULTRA direto. Coisas pra fazer AGORA."""
+
+
+CMD_VALIDAR = """Valide rapidamente: {tema}
+
+**VEREDICTO:** ✅ Vale / ⚠️ Arriscado / ❌ Evite
+
+**Por quê:** [2 linhas]
+
+**Se for pra frente:**
+• Investimento: R$X-Y
+• Retorno esperado: R$X/mês
+• Tempo pra resultado: X semanas
+
+**Primeiro passo:** [1 ação específica]
+
+Seja HONESTO e DIRETO."""
+
+
+CMD_VARIANTES = """Dê 3 opções pra: {tema}
+
+**A) RÁPIDO** ⚡
+Tempo: X dias | Custo: R$X
+→ [Como em 1 linha]
+
+**B) EQUILIBRADO** ⚖️
+Tempo: X semanas | Custo: R$X
+→ [Como em 1 linha]
+
+**C) COMPLETO** 🎯
+Tempo: X meses | Custo: R$X
+→ [Como em 1 linha]
+
+**Minha sugestão:** [Qual e por quê]"""
+
+
+CMD_EXECUTAR = """Plano de execução pra: {tema}
+
+**HOJE:**
+☐ [Tarefa 1] - X min
+☐ [Tarefa 2] - X min
+☐ [Tarefa 3] - X min
+
+**AMANHÃ:**
+☐ [Tarefa 1]
+☐ [Tarefa 2]
+
+**ESTA SEMANA:**
+☐ [Meta principal]
+
+Seja prático e executável."""
+
+
+CMD_CONSERVADOR = """Estratégia CONSERVADORA (baixo risco) pra: {tema}
+
+• Investimento mínimo
+• Passos seguros
+• Foco em validação
+
+Dê um plano em 3-4 passos curtos."""
+
+
+CMD_BALANCEADO = """Estratégia EQUILIBRADA pra: {tema}
+
+• Investimento moderado
+• Risco calculado
+• Crescimento sustentável
+
+Dê um plano em 3-4 passos."""
+
+
+CMD_AGRESSIVO = """Estratégia AGRESSIVA (alto retorno) pra: {tema}
+
+• Investimento forte
+• Crescimento acelerado
+• Alto risco, alta recompensa
+
+Dê um plano em 3-4 passos diretos."""
+
+
+CMD_DEBUGAR = """Diagnostique e resolva: {tema}
+
+**Problema:** [identificado]
+**Causa provável:** [1-2 linhas]
+**Solução:** [passos práticos]
+
+Seja direto ao ponto."""
+
+
+CMD_OTIMIZAR = """Otimize: {tema}
+
+**O que melhorar:**
+1. [Melhoria] → Ganho estimado
+2. [Melhoria] → Ganho estimado
+3. [Melhoria] → Ganho estimado
+
+**Por onde começar:** [prioridade]"""
+
+
+CMD_ESCALAR = """Como escalar: {tema}
+
+**Nível 1:** R$0-5k/mês → [o que fazer]
+**Nível 2:** R$5-20k/mês → [o que fazer]
+**Nível 3:** R$20k+/mês → [o que fazer]
+
+**Gargalo comum:** [e como resolver]"""
+
+
+CMD_PLANEJAR = """Plano pra: {tema}
+
+**Meta:** [clara e mensurável]
+
+**Semana 1:**
+• [ação]
+• [ação]
+
+**Semanas 2-4:**
+• [marco]
+
+**Recursos:** Tempo X h/semana, R$ X
+
+Seja prático e realista."""
+
+
+CMD_CRIAR = """Crie: {tema}
+
+**HOOK:** [frase de impacto pro início]
+
+**ROTEIRO:**
+[script pronto pra gravar, 3-5 linhas]
+
+**LEGENDA:**
+[texto pra postar]
+
+**HASHTAGS:** [5 relevantes]"""
+
+
+CMD_DEBATE = """Analise os dois lados: {tema}
+
+**A FAVOR:** [3 pontos]
+**CONTRA:** [3 pontos]
+**Minha opinião:** [veredicto]"""
+
+
+CMD_ANALISAR = """Analise: {tema}
+
+**Situação:** [resumo]
+**Pontos fortes:** [2-3]
+**Pontos fracos:** [2-3]
+**Recomendação:** [o que fazer]
+**Próximo passo:** [ação imediata]"""
+
+
+CMD_COMPLETO = """Explique de forma COMPLETA mas CLARA: {tema}
+
+Use:
+• Linguagem simples
+• Exemplos práticos
+• Passo a passo quando fizer sentido
+
+Organize bem mas não seja muito longo."""
+
+
+CMD_REFINAR = """Refine essa ideia/texto: {tema}
+
+**Original:** {tema}
+**Versão melhorada:** [mais clara e impactante]
+**O que mudou:** [em 1 linha]"""
+
+
+CMD_SIMPLES = """Responda em NO MÁXIMO 2 linhas: {tema}"""
+
+=============================================
+PASSO 4: Cria o arquivo api/auron/context.py
+=============================================
+
+"""
+OTTO - Gerenciamento de Contexto e Histórico
+Persiste conversas em JSON para não perder dados
+"""
+
+import os
+import json
+import re
+from datetime import datetime
+from typing import Dict, List, Any, Optional
+
+DATA_DIR = "data/conversations"
+os.makedirs(DATA_DIR, exist_ok=True)
+
+
+class ConversationContext:
+    """Gerencia histórico e contexto das conversas"""
+
+    def __init__(self):
+        self.conversations: Dict[str, List[dict]] = {}
+        self.user_contexts: Dict[str, dict] = {}
+        self._load_all()
+
+    def _get_filepath(self, conversation_id: str) -> str:
+        """Retorna path do arquivo JSON da conversa"""
+        safe_id = re.sub(r'[^\w\-]', '_', conversation_id)
+        return os.path.join(DATA_DIR, f"{safe_id}.json")
+
+    def _load_all(self):
+        """Carrega todas as conversas salvas"""
+        if not os.path.exists(DATA_DIR):
+            return
+
+        for filename in os.listdir(DATA_DIR):
+            if filename.endswith('.json'):
+                filepath = os.path.join(DATA_DIR, filename)
+                try:
+                    with open(filepath, 'r', encoding='utf-8') as f:
+                        data = json.load(f)
+                        conv_id = filename.replace('.json', '')
+                        self.conversations[conv_id] = data.get('history', [])
+                        self.user_contexts[conv_id] = data.get('context', {})
+                except:
+                    pass
+
+    def _save(self, conversation_id: str):
+        """Salva conversa em JSON"""
+        filepath = self._get_filepath(conversation_id)
+        data = {
+            'history': self.conversations.get(conversation_id, []),
+            'context': self.user_contexts.get(conversation_id, {}),
+            'updated_at': datetime.now().isoformat()
+        }
+        with open(filepath, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+
+    def get_history(self, conversation_id: str, limit: int = 12) -> List[dict]:
+        """Retorna histórico da conversa"""
+        if conversation_id not in self.conversations:
+            self.conversations[conversation_id] = []
+        return self.conversations[conversation_id][-limit:]
+
+    def get_context(self, conversation_id: str) -> dict:
+        """Retorna contexto do usuário"""
+        if conversation_id not in self.user_contexts:
+            self.user_contexts[conversation_id] = {}
+        return self.user_contexts[conversation_id]
+
+    def add_message(self, conversation_id: str, role: str, content: str):
+        """Adiciona mensagem ao histórico"""
+        if conversation_id not in self.conversations:
+            self.conversations[conversation_id] = []
+
+        self.conversations[conversation_id].append({
+            "role": role,
+            "content": content,
+            "timestamp": datetime.now().isoformat()
+        })
+
+        # Limita histórico em 50 mensagens
+        if len(self.conversations[conversation_id]) > 50:
+            self.conversations[conversation_id] = self.conversations[conversation_id][-50:]
+
+        self._save(conversation_id)
+
+    def extract_context(self, conversation_id: str, user_input: str):
+        """Extrai contexto da mensagem do usuário"""
+        context = self.get_context(conversation_id)
+        lower_input = user_input.lower()
+
+        # Detecta nicho
+        nichos = {
+            "maternidade": ["maternidade", "bebê", "bebe", "mãe", "mae", "gestante"],
+            "fitness": ["fitness", "academia", "treino", "musculação", "emagrecer"],
+            "pet": ["pet", "cachorro", "gato", "animal", "ração"],
+            "tech": ["tech", "tecnologia", "eletrônico", "gadget"],
+            "moda": ["moda", "roupa", "vestido", "calça", "blusa"],
+            "beleza": ["beleza", "maquiagem", "skincare", "cosmético"]
+        }
+
+        for nicho, keywords in nichos.items():
+            if any(kw in lower_input for kw in keywords):
+                context["nicho"] = nicho
+                break
+
+        # Detecta orçamento
+        if "r$" in lower_input or "reais" in lower_input:
+            nums = re.findall(r'\d+', user_input)
+            if nums:
+                context["orcamento"] = int(nums[0])
+
+        # Detecta canal
+        canais = ["instagram", "tiktok", "whatsapp", "shopee", "mercado livre"]
+        for canal in canais:
+            if canal in lower_input:
+                context["canal"] = canal
+                break
+
+        # Detecta nível
+        if any(x in lower_input for x in ["começando", "zero", "iniciante", "nunca"]):
+            context["nivel"] = "iniciante"
+        elif any(x in lower_input for x in ["experiência", "já vendo", "já faço"]):
+            context["nivel"] = "intermediario"
+
+        self.user_contexts[conversation_id] = context
+        self._save(conversation_id)
+
+    def clear(self, conversation_id: str):
+        """Limpa histórico de uma conversa"""
+        self.conversations[conversation_id] = []
+        self.user_contexts[conversation_id] = {}
+        self._save(conversation_id)
+
+
+# Instância global
+context_manager = ConversationContext()
+
+=============================================
+PASSO 5: Cria o arquivo api/auron/commands.py
+=============================================
+
+"""
+OTTO - Comandos
+Todos os /comandos do mentor
+"""
+
+import os
+from openai import OpenAI
+from typing import Dict, Any
+from .prompts import (
+    CMD_PRODUTOS, CMD_RAPIDO, CMD_VALIDAR, CMD_VARIANTES,
+    CMD_EXECUTAR, CMD_CONSERVADOR, CMD_BALANCEADO, CMD_AGRESSIVO,
+    CMD_DEBUGAR, CMD_OTIMIZAR, CMD_ESCALAR, CMD_PLANEJAR,
+    CMD_CRIAR, CMD_DEBATE, CMD_ANALISAR, CMD_COMPLETO,
+    CMD_REFINAR, CMD_SIMPLES
+)
+
+openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+
+class CommandExecutor:
+    """Executa comandos especiais do OTTO"""
+
+    def __init__(self):
+        self.commands = {
+            "/help": self._cmd_help,
+            "/h": self._cmd_help,
+            "/p": self._cmd_produtos,
+            "/produtos": self._cmd_produtos,
+            "/r": self._cmd_rapido,
+            "/rapido": self._cmd_rapido,
+            "/validar": self._cmd_validar,
+            "/v": self._cmd_variantes,
+            "/variantes": self._cmd_variantes,
+            "/executar": self._cmd_executar,
+            "/c": self._cmd_conservador,
+            "/conservador": self._cmd_conservador,
+            "/b": self._cmd_balanceado,
+            "/balanceado": self._cmd_balanceado,
+            "/a": self._cmd_agressivo,
+            "/agressivo": self._cmd_agressivo,
+            "/debugar": self._cmd_debugar,
+            "/otimizar": self._cmd_otimizar,
+            "/escalar": self._cmd_escalar,
+            "/planejar": self._cmd_planejar,
+            "/criar": self._cmd_criar,
+            "/create": self._cmd_criar,
+            "/debate": self._cmd_debate,
+            "/analisar": self._cmd_analisar,
+            "/analyze": self._cmd_analisar,
+            "/completo": self._cmd_completo,
+            "/refinar": self._cmd_refinar,
+            "/simples": self._cmd_simples,
+            "/champion": self._cmd_champion,
+            "/clear": self._cmd_clear,
+        }
+
+    async def execute(self, command: str, args: str, conversation_id: str) -> Dict[str, Any]:
+        """Executa um comando"""
+        cmd_lower = command.lower()
+
+        if cmd_lower in self.commands:
+            return await self.commands[cmd_lower](args, conversation_id)
+
+        return {
+            "response": f"Comando '{command}' não encontrado. Digita /help pra ver os comandos!",
+            "command": command,
+            "args": args
+        }
+
+    async def _call_gpt(self, prompt: str, temp: float = 0.7, max_tokens: int = 600) -> Dict[str, Any]:
+        """Helper pra chamar GPT"""
+        try:
+            response = openai_client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[{"role": "user", "content": prompt}],
+                temperature=temp,
+                max_tokens=max_tokens
+            )
+            return {
+                "text": response.choices[0].message.content,
+                "tokens": response.usage.total_tokens if response.usage else 0
+            }
+        except Exception as e:
+            return {"text": f"Erro: {str(e)}", "tokens": 0}
+
+    # === COMANDOS ===
+
+    async def _cmd_help(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        help_text = """**COMANDOS RÁPIDOS** ⚡
+
+`/r [tema]` → 3 ações pra fazer AGORA
+`/p [nicho]` → 5 produtos com preços
+`/v [ideia]` → 3 opções de estratégia
+`/validar [ideia]` → Analisa se vale a pena
+
+**ESTRATÉGIAS** 🎯
+`/c [tema]` → Modo seguro (baixo risco)
+`/b [tema]` → Modo equilibrado
+`/a [tema]` → Modo agressivo (alto retorno)
+
+**CRIAÇÃO** ✨
+`/criar [conteúdo]` → Gera roteiro/post
+`/planejar [objetivo]` → Plano completo
+
+**OUTROS** 🛠
+`/debugar [problema]` → Resolve erro
+`/escalar [negócio]` → Como crescer
+`/clear` → Limpa histórico
+
+Ou só conversa comigo que eu te ajudo! 😉"""
+
+        return {"response": help_text, "command": "/help", "tokens_used": 0}
+
+    async def _cmd_produtos(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "geral"
+        result = await self._call_gpt(CMD_PRODUTOS.format(tema=tema), temp=0.7, max_tokens=800)
+        return {
+            "response": result["text"] + "\n\nQuer que eu detalhe algum desses? 👆",
+            "command": "/produtos",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_rapido(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "começar a vender"
+        result = await self._call_gpt(CMD_RAPIDO.format(tema=tema), temp=0.7, max_tokens=500)
+        return {
+            "response": result["text"] + "\n\nBora começar pela primeira? 🚀",
+            "command": "/rapido",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_validar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "negócio"
+        result = await self._call_gpt(CMD_VALIDAR.format(tema=tema), temp=0.6, max_tokens=500)
+        return {
+            "response": result["text"] + "\n\nQuer que eu te ajude a dar o primeiro passo?",
+            "command": "/validar",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_variantes(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "estratégia"
+        result = await self._call_gpt(CMD_VARIANTES.format(tema=tema), temp=0.7, max_tokens=600)
+        return {
+            "response": result["text"] + "\n\nQual te interessou mais?",
+            "command": "/variantes",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_executar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "começar"
+        result = await self._call_gpt(CMD_EXECUTAR.format(tema=tema), temp=0.7, max_tokens=600)
+        return {
+            "response": result["text"] + "\n\nQuer começar agora? Posso te guiar no primeiro passo!",
+            "command": "/executar",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_conservador(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "negócio"
+        result = await self._call_gpt(CMD_CONSERVADOR.format(tema=tema), temp=0.6, max_tokens=500)
+        return {
+            "response": result["text"] + "\n\nQuer que eu detalhe algum passo?",
+            "command": "/conservador",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_balanceado(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "negócio"
+        result = await self._call_gpt(CMD_BALANCEADO.format(tema=tema), temp=0.7, max_tokens=500)
+        return {
+            "response": result["text"] + "\n\nFaz sentido pra você?",
+            "command": "/balanceado",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_agressivo(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "negócio"
+        result = await self._call_gpt(CMD_AGRESSIVO.format(tema=tema), temp=0.8, max_tokens=500)
+        return {
+            "response": result["text"] + "\n\n⚠️ Esse modo exige capital. Tá preparado?",
+            "command": "/agressivo",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_debugar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "problema"
+        result = await self._call_gpt(CMD_DEBUGAR.format(tema=tema), temp=0.6, max_tokens=500)
+        return {
+            "response": result["text"] + "\n\nResolveu?",
+            "command": "/debugar",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_otimizar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "processo"
+        result = await self._call_gpt(CMD_OTIMIZAR.format(tema=tema), temp=0.7, max_tokens=500)
+        return {
+            "response": result["text"] + "\n\nQuer que eu detalhe alguma melhoria?",
+            "command": "/otimizar",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_escalar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "negócio"
+        result = await self._call_gpt(CMD_ESCALAR.format(tema=tema), temp=0.7, max_tokens=600)
+        return {
+            "response": result["text"] + "\n\nEm qual nível você tá agora?",
+            "command": "/escalar",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_planejar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "objetivo"
+        result = await self._call_gpt(CMD_PLANEJAR.format(tema=tema), temp=0.6, max_tokens=700)
+        return {
+            "response": result["text"] + "\n\nBora começar?",
+            "command": "/planejar",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_criar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "conteúdo viral"
+        result = await self._call_gpt(CMD_CRIAR.format(tema=tema), temp=0.9, max_tokens=600)
+        return {
+            "response": result["text"] + "\n\nQuer que eu ajuste alguma coisa?",
+            "command": "/criar",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_debate(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "decisão"
+        result = await self._call_gpt(CMD_DEBATE.format(tema=tema), temp=0.7, max_tokens=500)
+        return {
+            "response": result["text"] + "\n\nO que você acha?",
+            "command": "/debate",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_analisar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "situação"
+        result = await self._call_gpt(CMD_ANALISAR.format(tema=tema), temp=0.6, max_tokens=600)
+        return {
+            "response": result["text"] + "\n\nQuer que eu aprofunde em algum ponto?",
+            "command": "/analisar",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_completo(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "tema"
+        result = await self._call_gpt(CMD_COMPLETO.format(tema=tema), temp=0.7, max_tokens=1000)
+        return {
+            "response": result["text"] + "\n\nFicou alguma dúvida?",
+            "command": "/completo",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_refinar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else ""
+        result = await self._call_gpt(CMD_REFINAR.format(tema=tema), temp=0.8, max_tokens=400)
+        return {
+            "response": result["text"],
+            "command": "/refinar",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_simples(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else ""
+        result = await self._call_gpt(CMD_SIMPLES.format(tema=tema), temp=0.5, max_tokens=100)
+        return {
+            "response": result["text"],
+            "command": "/simples",
+            "tokens_used": result["tokens"]
+        }
+
+    async def _cmd_champion(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        return {
+            "response": "Usa /v [ideia] primeiro pra gerar opções, depois /champion pra escolher a melhor! 👊",
+            "command": "/champion",
+            "tokens_used": 0
+        }
+
+    async def _cmd_clear(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        from .context import context_manager
+        context_manager.clear(conversation_id)
+        return {
+            "response": "✅ Histórico limpo! Bora começar do zero?",
+            "command": "/clear",
+            "tokens_used": 0
+        }
+
+
+# Instância global
+command_executor = CommandExecutor()
+
+=============================================
+PASSO 6: Cria o arquivo api/auron/engine.py
+=============================================
+
+"""
+OTTO - Engine Principal
+Orquestra chat e comandos
+"""
+
+import os
+import json
+from openai import OpenAI
+from typing import Dict, Any
+
+from .prompts import OTTO_SYSTEM_PROMPT, REFINE_PROMPT
+from .context import context_manager
+from .commands import command_executor
+
+deepseek_client = OpenAI(
+    api_key=os.getenv("DEEPSEEK_API_KEY"),
+    base_url="https://api.deepseek.com"
+)
+
+openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+
+class AuronEngine:
+    """
+    OTTO - Mentor Conversacional Inteligente
+    Versão refatorada e modular
+    """
+
+    async def refine_prompt(self, user_input: str, mode: str = "general") -> dict:
+        """Analisa contexto da conversa usando DeepSeek"""
+        try:
+            response = deepseek_client.chat.completions.create(
+                model="deepseek-chat",
+                messages=[
+                    {"role": "system", "content": REFINE_PROMPT},
+                    {"role": "user", "content": user_input}
+                ],
+                temperature=0.5,
+                max_tokens=300,
+                response_format={"type": "json_object"}
+            )
+
+            content = response.choices[0].message.content or "{}"
+            return json.loads(content)
+
+        except:
+            return {"one_line": user_input, "executive_brief": ""}
+
+    async def chat(
+        self, 
+        user_input: str, 
+        conversation_id: str = "default",
+        mode: str = "help",
+        use_refinement: bool = True
+    ) -> Dict[str, Any]:
+        """Chat conversacional com OTTO"""
+
+        # Pega histórico e contexto
+        history = context_manager.get_history(conversation_id)
+        context = context_manager.get_context(conversation_id)
+
+        # Refina input (opcional)
+        refined_data = None
+        if use_refinement:
+            refined_data = await self.refine_prompt(user_input)
+
+        # Monta mensagens
+        messages = [{"role": "system", "content": OTTO_SYSTEM_PROMPT}]
+
+        # Adiciona contexto do usuário
+        if context:
+            context_str = f"[Contexto do usuário: {json.dumps(context, ensure_ascii=False)}]"
+            messages.append({"role": "system", "content": context_str})
+
+        # Adiciona histórico
+        for msg in history:
+            messages.append({"role": msg["role"], "content": msg["content"]})
+
+        messages.append({"role": "user", "content": user_input})
+
+        try:
+            response = openai_client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=messages,
+                temperature=0.85,
+                max_tokens=600
+            )
+
+            assistant_message = response.choices[0].message.content
+
+            # Salva no histórico
+            context_manager.add_message(conversation_id, "user", user_input)
+            context_manager.add_message(conversation_id, "assistant", assistant_message)
+
+            # Extrai contexto
+            context_manager.extract_context(conversation_id, user_input)
+
+            return {
+                "response": assistant_message,
+                "refined_data": refined_data,
+                "mode": mode,
+                "conversation_id": conversation_id,
+                "tokens_used": response.usage.total_tokens if response.usage else 0
+            }
+
+        except Exception as e:
+            return {
+                "error": str(e),
+                "response": "Ops, deu um erro aqui. Manda de novo?",
+                "refined_data": refined_data
+            }
+
+    async def execute_command(self, command: str, args: str, conversation_id: str) -> Dict[str, Any]:
+        """Executa comandos especiais"""
+        return await command_executor.execute(command, args, conversation_id)
+
+    # Aliases para compatibilidade
+    async def chat_with_auron(self, *args, **kwargs):
+        return await self.chat(*args, **kwargs)
+
+=============================================
+PASSO 7: Atualiza o import no api/main.py
+=============================================
+
+Troca essa linha:
+from auron_engine import auron
+
+Por essa:
+from auron import auron
+
+=============================================
+PASSO 8: Cria a pasta data/conversations/
+=============================================
+
+Cria a pasta vazia: data/conversations/
+
+=============================================
+IMPORTANTE: NÃO MEXER EM:
+=============================================
+- Device profiles iPhone (DEVICE_PROFILES)
+- Componentes shadcn/ui
+- Qualquer coisa relacionada a processamento de vídeo iPhone
+
+=============================================
+FIM DAS INSTRUÇÕES
+=============================================

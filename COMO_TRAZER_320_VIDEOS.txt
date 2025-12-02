@@ -1,0 +1,43 @@
+═══════════════════════════════════════════════════════
+  COMO TRAZER OS 320 VÍDEOS DO VPS PARA O JADE X
+═══════════════════════════════════════════════════════
+
+SITUAÇÃO ATUAL:
+✅ VPS (JADE V8): 320 vídeos coletados (você viu nos logs)
+❌ JADE X (Replit): 0 vídeos (banco vazio)
+
+📍 Os vídeos estão NO SEU VPS, não aqui no Replit!
+
+═══════════════════════════════════════════════════════
+  PASSO A PASSO PARA SINCRONIZAR
+═══════════════════════════════════════════════════════
+
+1️⃣ No REPLIT (aqui):
+   - Clique em "Secrets" 🔒 (menu lateral)
+   - Copie o valor de: VPS_API_KEY
+   - Exemplo: abc123xyz456...
+
+2️⃣ No SEU VPS (terminal onde está rodando JADE V8):
+   
+   # Configure a variável com o MESMO valor
+   export VPS_API_KEY="cole_aqui_o_valor_que_copiou"
+
+3️⃣ No VPS, execute o script de sync:
+   
+   python3 sync_jade_v8.py
+
+4️⃣ Se funcionar, você verá:
+   ✅ Sync OK: 320 vídeos enviados
+   
+5️⃣ Abra esta URL para ver os 320 vídeos:
+   https://e761be7d-25dc-4c7b-bb78-e1c01cd7c5e8-00-ei7b3zh859gf.riker.replit.dev
+
+═══════════════════════════════════════════════════════
+  ERRO COMUM
+═══════════════════════════════════════════════════════
+
+Se aparecer "401 Unauthorized":
+❌ As chaves NÃO estão iguais
+✅ Copie novamente o valor EXATO dos Secrets do Replit
+
+═══════════════════════════════════════════════════════

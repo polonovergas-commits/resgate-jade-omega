@@ -1,0 +1,50 @@
+document.getElementById('jade_search_btn').onclick = async () => {
+  const q = document.getElementById('jade_q').value.trim();
+  const country = document.getElementById('jade_country').value;
+  if(!q){ alert('Digite URL, palavra-chave, nicho ou concorrente'); return; }
+
+  // show progress
+  document.getElementById('jade_progress').style.display='block';
+  const statusText = document.getElementById('jade_status_text');
+  const bar = document.getElementById('jade_bar_filler');
+  statusText.innerText = 'Triagem econômica (DeepSeek)...';
+  bar.style.width = '20%';
+
+  // call backend preview
+  try {
+    const resp = await fetch('/api/search_interactive', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ q, country })
+    });
+    const data = await resp.json();
+    bar.style.width = '70%';
+    statusText.innerText = `Preview pronto — custo estimado US$ ${data.estimated_cost_usd}`;
+    document.getElementById('jade_preview').style.display='block';
+    document.getElementById('jade_preview').innerText = `PREVIEW:\n${data.preview}\n\nTAGS: ${data.tags.join(', ')}\n\nCUSTO ESTIMADO: US$ ${data.estimated_cost_usd}`;
+    bar.style.width = '90%';
+
+    // confirm
+    if(confirm(`Preview pronto. Custo estimado US$ ${data.estimated_cost_usd}. Deseja confirmar e enfileirar a criação?`)) {
+      statusText.innerText = 'Enfileirando...';
+      bar.style.width = '95%';
+      // exemplo: chama sora_create (no backend, ainda stub)
+      const create = await fetch('/api/sora_create', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ prompt: data.preview, meta: { origin: q } })
+      });
+      const created = await create.json();
+      statusText.innerText = `Tarefa criada: ${created.task_id || created.task_id || 'queued'}`;
+      bar.style.width = '100%';
+      setTimeout(()=>{ document.getElementById('jade_progress').style.display='none'; bar.style.width='0%'; }, 1500);
+      alert('Tarefa enfileirada com sucesso. Verifique a galeria.');
+    } else {
+      statusText.innerText = 'Cancelado pelo usuário. Revise o prompt antes de criar.';
+      bar.style.width = '10%';
+    }
+  } catch (err) {
+    console.error(err);
+    alert('Erro ao executar busca interativa. Veja console.');
+    document.getElementById('jade_progress').style.display='none';
+    bar.style.width='0%';
+  }
+}

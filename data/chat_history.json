@@ -1,0 +1,105 @@
+{
+  "sessions": {
+    "2b2abd7e0597": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "oi",
+          "timestamp": "2025-11-26T03:07:50.195000"
+        },
+        {
+          "role": "assistant",
+          "content": "Oi! Vamos l\u00e1, aqui est\u00e3o algumas estrat\u00e9gias pr\u00e1ticas e acion\u00e1veis que funcionam bem no TikTok e Instagram para criar conte\u00fado viral:\n\n### 1. **Desafios e Trends**\n- **Participe de Desafios:** Fique de olho nas trends e desafios que est\u00e3o bombando. Use hashtags populares e crie sua vers\u00e3o.\n- **Crie Seu Pr\u00f3prio Desafio:** Pense em um desafio que se relacione com sua marca. Incentive seus seguidores a participar e compartilhar.\n\n### 2. **Conte\u00fado Aut\u00eantico e Relacion\u00e1vel**\n- **Mostre o Dia a Dia:** Crie v\u00eddeos mostrando os bastidores do seu trabalho. As pessoas adoram ver o lado humano e aut\u00eantico.\n- **Hist\u00f3rias Pessoais:** Compartilhe experi\u00eancias que conectem emocionalmente com seu p\u00fablico. Isso gera identifica\u00e7\u00e3o.\n\n### 3. **Efeito de Surpresa**\n- **Reviravoltas:** Comece um v\u00eddeo de uma maneira comum e adicione um elemento surpresa ou engra\u00e7ado no final. Isso incentiva o compartilhamento.\n- **Est\u00edmulos Visuais:** Utilize transi\u00e7\u00f5es r\u00e1pidas e efeitos visuais para manter o p\u00fablico engajado.\n\n### 4. **Use M\u00fasica e Sons Populares**\n- **Trilhas Sonoras:** Utilize m\u00fasicas que est\u00e3o em alta nas plataformas. Isso aumenta a chance de viraliza\u00e7\u00e3o, pois o algoritmo favorece conte\u00fados com sons populares.\n- **Crie Conte\u00fado Sincronizado:** Fa\u00e7a v\u00eddeos que sincronizem com a batida das m\u00fasicas, como dan\u00e7as ou a\u00e7\u00f5es engra\u00e7adas.\n\n### 5. **Colabora\u00e7\u00f5es**\n- **Parcerias com Influenciadores:** Colabore com criadores que tenham um p\u00fablico similar ao seu. Isso expande seu alcance.\n- **Duetos e Respostas:** Use a fun\u00e7\u00e3o de duetos no TikTok para interagir com outros criadores, respondendo a v\u00eddeos populares.\n\n### 6. **Aposte em Conte\u00fado Educativo**\n- **Dicas R\u00e1pidas:** Crie v\u00eddeos curtos ensinando algo \u00fatil. O conte\u00fado informativo tende a ser compartilhado.\n- **Tutoriais:** Ofere\u00e7a tutoriais r\u00e1pidos, mostrando como fazer algo passo a passo.\n\n### 7. **Use Hashtags Estrat\u00e9gicas**\n- **Hashtags Populares:** Utilize hashtags que estejam em alta, mas tamb\u00e9m inclua algumas espec\u00edficas do seu nicho.\n- **Mistura de Hashtags:** Combine hashtags amplas com outras mais espec\u00edficas para atingir diferentes p\u00fablicos.\n\n### 8. **Engajamento com o P\u00fablico**\n- **Perguntas e Respostas:** Crie posts onde os seguidores possam fazer perguntas. Responda com v\u00eddeos, gerando intera\u00e7\u00e3o.\n- **Enquetes e Caixas de Perguntas:** Use os Stories do Instagram para criar enquetes e caixas de perguntas, envolvendo o p\u00fablico.\n\n### 9. **Frequ\u00eancia e Consist\u00eancia**\n- **Poste Regularmente:** Manten",
+          "auron_used": false,
+          "timestamp": "2025-11-26T03:07:58.688662"
+        }
+      ],
+      "created_at": "2025-11-26T03:07:50.194993"
+    },
+    "5a5c22054fc2": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "N\u00e3o estou conseguindo gerar meu v\u00eddeo aqui no Jade",
+          "timestamp": "2025-11-26T10:52:58.958332"
+        },
+        {
+          "role": "assistant",
+          "content": "Para resolver a quest\u00e3o da gera\u00e7\u00e3o de v\u00eddeos na plataforma Jade e, ao mesmo tempo, otimizar sua cria\u00e7\u00e3o de conte\u00fado para TikTok e Instagram, siga estas etapas pr\u00e1ticas e acion\u00e1veis:\n\n### 1. Diagn\u00f3stico do Problema no Jade\n- **Etapas Seguidas**: Revise as etapas que voc\u00ea seguiu antes de encontrar o erro. Anote se houve algum passo espec\u00edfico que parece ter causado o problema.\n- **Mensagens de Erro**: Preste aten\u00e7\u00e3o \u00e0s mensagens de erro que aparecem. Elas podem fornecer pistas sobre o que est\u00e1 dando errado.\n- **Limites de Hardware**: Verifique se o seu computador atende aos requisitos m\u00ednimos da plataforma Jade, especialmente em rela\u00e7\u00e3o \u00e0 GPU e mem\u00f3ria RAM.\n- **Formato do V\u00eddeo**: Confirme se o formato (MP4, MOV, etc.), a dura\u00e7\u00e3o (idealmente at\u00e9 60 segundos para TikTok e Instagram) e o tipo de conte\u00fado (vertical ou quadrado) est\u00e3o adequados para a plataforma.\n\n### 2. Solu\u00e7\u00f5es T\u00e9cnicas\n- **Verifique os Logs**: Acesse os logs de erro no Jade para identificar a origem do problema.\n- **Testar com Projetos Menores**: Crie um projeto simples ou reduza a complexidade do v\u00eddeo para ver se ele gera corretamente. Isso ajuda a isolar o problema.\n- **Atualizar Drivers**: Certifique-se de que os drivers da sua GPU est\u00e3o atualizados. Isso pode resolver problemas de compatibilidade.\n- **Reinicializa\u00e7\u00e3o**: Reinicie a aplica\u00e7\u00e3o Jade e, se necess\u00e1rio, o computador. \u00c0s vezes, isso pode corrigir bugs tempor\u00e1rios.\n\n### 3. Estrat\u00e9gias de Conte\u00fado para TikTok/Instagram\n- **Tend\u00eancias e Desafios**: Utilize m\u00fasicas, dan\u00e7as ou desafios que est\u00e3o em alta. Pesquise as hashtags populares e integre-as em seus v\u00eddeos.\n- **Edi\u00e7\u00e3o Atraente**: Use cortes r\u00e1pidos, transi\u00e7\u00f5es din\u00e2micas e efeitos visuais para manter a aten\u00e7\u00e3o do p\u00fablico.\n- **Conte\u00fado Curto e Impactante**: Para TikTok, foque em v\u00eddeos de at\u00e9 15 segundos que transmitam uma mensagem clara e impactante rapidamente. Para Instagram, v\u00eddeos de at\u00e9 30 segundos s\u00e3o ideais para os Stories.\n- **Chamada para A\u00e7\u00e3o**: Sempre inclua uma chamada para a\u00e7\u00e3o (CTA). Pergunte aos espectadores para comentarem, compartilharem ou seguirem sua conta.\n- **Legendas Atraentes**: Utilize legendas que chamem a aten\u00e7\u00e3o e incentivem a intera\u00e7\u00e3o. Isso pode aumentar o engajamento e a viralidade do seu conte\u00fado.\n\n### Conclus\u00e3o\nAo seguir essas etapas para resolver problemas na gera\u00e7\u00e3o de v\u00eddeos no Jade e implementar estrat\u00e9gias eficazes para TikTok e Instagram, voc\u00ea poder\u00e1 melhorar tanto a qualidade da produ\u00e7\u00e3o quanto o engajamento do seu conte\u00fado. Se o problema persistir, considere entrar em contato com o suporte t\u00e9cnico da plataforma Jade",
+          "auron_used": true,
+          "hera_used": false,
+          "timestamp": "2025-11-26T10:53:15.968205"
+        }
+      ],
+      "created_at": "2025-11-26T10:52:58.958321"
+    },
+    "8d8b974fe493": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "N\u00e3o consigo baixar meus v\u00eddeos",
+          "timestamp": "2025-11-26T10:55:28.529930"
+        },
+        {
+          "role": "assistant",
+          "content": "Para resolver o problema de n\u00e3o conseguir baixar seus v\u00eddeos na plataforma JADE X, siga estas etapas:\n\n1. **Verifique a Conex\u00e3o**: Certifique-se de que sua conex\u00e3o com a internet est\u00e1 est\u00e1vel. \u00c0s vezes, uma conex\u00e3o fraca pode impedir o download.\n\n2. **Limpeza de Cache**: Tente limpar o cache do seu navegador ou aplicativo. Isso pode resolver problemas tempor\u00e1rios.\n\n3. **Atualiza\u00e7\u00e3o da Plataforma**: Confira se voc\u00ea est\u00e1 usando a vers\u00e3o mais recente da plataforma. Atualiza\u00e7\u00f5es podem corrigir bugs que afetam o download.\n\n4. **Formato do V\u00eddeo**: Verifique se o formato do v\u00eddeo \u00e9 compat\u00edvel com o download. Alguns formatos podem ter restri\u00e7\u00f5es.\n\n5. **Suporte T\u00e9cnico**: Se nada funcionar, entre em contato com o suporte da plataforma JADE X para assist\u00eancia espec\u00edfica.\n\n### Dicas para Criar V\u00eddeos Virais\n\n1. **Identifique Tend\u00eancias**: Fique de olho nas tend\u00eancias e desafios atuais do TikTok e Instagram. Use hashtags populares para aumentar a visibilidade.\n\n2. **Conte\u00fado Aut\u00eantico**: Crie v\u00eddeos que reflitam sua personalidade. Autenticidade ressoa bem com o p\u00fablico.\n\n3. **Dura\u00e7\u00e3o Curta**: Mantenha seus v\u00eddeos curtos e din\u00e2micos. O ideal \u00e9 entre 15 a 30 segundos.\n\n4. **Chamada para A\u00e7\u00e3o**: Inclua uma chamada para a\u00e7\u00e3o clara, como \u201ccurta\u201d, \u201ccomente\u201d ou \u201ccompartilhe\u201d.\n\n5. **Edi\u00e7\u00e3o Criativa**: Use cortes r\u00e1pidos, transi\u00e7\u00f5es interessantes e m\u00fasicas populares para manter o engajamento.\n\n6. **Colabora\u00e7\u00f5es**: Parcerias com outros criadores podem ampliar seu alcance. \n\nSe precisar de mais ajuda ou dicas espec\u00edficas, estou \u00e0 disposi\u00e7\u00e3o!",
+          "auron_used": false,
+          "hera_used": false,
+          "timestamp": "2025-11-26T10:55:34.586082"
+        }
+      ],
+      "created_at": "2025-11-26T10:55:28.529917"
+    },
+    "56a6411883f8": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "quero palafra chave para buscar achadinhos nos estados unidos e na china",
+          "timestamp": "2025-11-27T14:01:52.362659"
+        },
+        {
+          "role": "assistant",
+          "content": "Claro! Aqui est\u00e3o algumas palavras-chave e estrat\u00e9gias pr\u00e1ticas para buscar \"achadinhos\" nos Estados Unidos e na China que podem ser aplicadas no TikTok e Instagram:\n\n### Palavras-Chave para Pesquisar\n1. **Achadinhos EUA**:\n   - #AchadinhosEUA\n   - #ComprasEUA\n   - #EUAAchadinhos\n   - #DescontosEUA\n   - #AchadosNosEUA\n   - #Promo\u00e7\u00f5esEUA\n   - #ImportadosEUA\n\n2. **Achadinhos China**:\n   - #AchadinhosChina\n   - #ComprasChina\n   - #ChinaAchadinhos\n   - #DescontosChina\n   - #AchadosNaChina\n   - #Promo\u00e7\u00f5esChina\n   - #ImportadosChina\n\n### Estrat\u00e9gias para TikTok e Instagram\n1. **Conte\u00fado Visual Atraente**:\n   - Crie v\u00eddeos curtos mostrando os achadinhos em a\u00e7\u00e3o. Use transi\u00e7\u00f5es r\u00e1pidas e m\u00fasica envolvente para chamar a aten\u00e7\u00e3o.\n   - Fa\u00e7a \"unboxings\" de produtos comprados, mostrando a experi\u00eancia de compra e como o produto funciona.\n\n2. **Desafios e Tend\u00eancias**:\n   - Participe de desafios populares e adapte-os ao tema de achadinhos. Por exemplo, um desafio de mostrar o que voc\u00ea conseguiu comprar por menos de $10.\n   - Utilize m\u00fasicas e efeitos sonoros que est\u00e3o em alta para aumentar a visibilidade do seu conte\u00fado.\n\n3. **Dicas e Truques**:\n   - Compartilhe dicas de como encontrar os melhores achados, como usar aplicativos de desconto ou seguir perfis espec\u00edficos.\n   - Mostre compara\u00e7\u00f5es de pre\u00e7os entre o que \u00e9 vendido nos EUA/China e o que \u00e9 vendido no Brasil.\n\n4. **Colabora\u00e7\u00f5es**:\n   - Fa\u00e7a colabora\u00e7\u00f5es com influenciadores que j\u00e1 falam sobre compras internacionais ou que t\u00eam um p\u00fablico interessado em moda e produtos de beleza.\n   - Crie v\u00eddeos em conjunto, onde um influenciador mostra os achados e voc\u00ea faz a compara\u00e7\u00e3o com produtos locais.\n\n5. **Hashtags Estrat\u00e9gicas**:\n   - Use hashtags relevantes e populares para aumentar o alcance. Combine as suas palavras-chave com hashtags em alta do momento.\n   - Monitore quais hashtags est\u00e3o trazendo mais visualiza\u00e7\u00f5es e engajamento, e ajuste sua estrat\u00e9gia.\n\n6. **S\u00e9ries de Conte\u00fado**:\n   - Crie s\u00e9ries de v\u00eddeos, como \"Achadinhos da Semana\", onde voc\u00ea apresenta novos produtos a cada semana.\n   - Fa\u00e7a uma s\u00e9rie de \"Top 5\" onde voc\u00ea lista os melhores achados com um tema espec\u00edfico, como moda, eletr\u00f4nicos, etc.\n\n7. **Engajamento com o P\u00fablico**:\n   - Pergunte ao p\u00fablico sobre suas experi\u00eancias de compras e pe\u00e7a para que compartilhem os achadinhos deles nos coment\u00e1rios.\n   - Realize en",
+          "auron_used": false,
+          "hera_used": false,
+          "timestamp": "2025-11-27T14:01:59.997177"
+        }
+      ],
+      "created_at": "2025-11-27T14:01:52.362642"
+    },
+    "2f2dfb7a4557": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "quero palafra chave para buscar achadinhos nos estados unidos e na china mais em ingles como seria quero saber o que ta vendendo la fora no nicho maternidade",
+          "timestamp": "2025-11-27T14:02:54.219204"
+        },
+        {
+          "role": "assistant",
+          "content": "Claro! Aqui est\u00e1 uma explica\u00e7\u00e3o objetiva de cada um dos pontos que voc\u00ea mencionou:\n\n### 1) Buscar v\u00eddeos virais no TikTok/Instagram:\n- Utilize ferramentas como **TrendTok** ou **TikTok Analytics** para identificar tend\u00eancias e v\u00eddeos virais.\n- Pesquise hashtags relevantes como **#maternidade**, **#mam\u00e3e**, **#babytrend** e **#parenting**.\n- Siga contas influentes do nicho de maternidade e observe quais posts t\u00eam mais engajamento.\n\n### 2) Ver m\u00e9tricas reais (views, likes, engajamento):\n- Use plataformas como **HypeAuditor** ou **Social Blade** para acessar m\u00e9tricas de contas.\n- No pr\u00f3prio TikTok e Instagram, verifique os dados de engajamento nos posts e v\u00eddeos, como visualiza\u00e7\u00f5es, curtidas, coment\u00e1rios e compartilhamentos.\n- Analise a taxa de engajamento (likes + coment\u00e1rios / seguidores) para medir a efic\u00e1cia do conte\u00fado.\n\n### 3) Gerar v\u00eddeo similar com IA MiniMax por $0.25:\n- Acesse a plataforma **MiniMax** e fa\u00e7a o upload do v\u00eddeo ou insira o link do v\u00eddeo viral que voc\u00ea deseja emular.\n- A IA gerar\u00e1 um conte\u00fado similar com base nas tend\u00eancias identificadas.\n- O custo \u00e9 de apenas $0.25 por v\u00eddeo gerado, tornando a cria\u00e7\u00e3o de conte\u00fados eficazes acess\u00edvel.\n\n### Palavras-chave para buscar achadinhos nos EUA e na China (nicho maternidade):\n- **Baby Products**\n- **Maternity Wear**\n- **Parenting Tips**\n- **Baby Care Trends**\n- **Motherhood Essentials**\n- **Infant Gadgets**\n- **Pregnancy Advice**\n- **Newborn Essentials**\n\n### Estrat\u00e9gias pr\u00e1ticas para TikTok/Instagram:\n1. **Desafios e Trends**: Participe de desafios que estejam em alta e adapte-os para o nicho de maternidade.\n2. **Conte\u00fados Educativos**: Crie v\u00eddeos curtos com dicas \u00fateis sobre maternidade para engajar sua audi\u00eancia.\n3. **Testemunhos e Hist\u00f3rias**: Compartilhe experi\u00eancias reais de m\u00e3es, isso gera conex\u00e3o emocional.\n4. **Colabora\u00e7\u00f5es**: Trabalhe com influenciadores do nicho para expandir seu alcance.\n\nEssas estrat\u00e9gias podem ajudar a identificar e criar conte\u00fado que ressoe com seu p\u00fablico-alvo no nicho de maternidade. Boa sorte!",
+          "auron_used": false,
+          "hera_used": false,
+          "timestamp": "2025-11-27T14:03:00.355893"
+        }
+      ],
+      "created_at": "2025-11-27T14:02:54.219193"
+    },
+    "b568bef11535": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "quero palafra chave para buscar achadinhos nos estados unidos e na china em ingles",
+          "timestamp": "2025-11-27T14:03:22.282016"
+        },
+        {
+          "role": "assistant",
+          "content": "Claro! Vamos criar um prompt detalhado para gerar um v\u00eddeo viral sobre achadinhos nos Estados Unidos e na China.\n\n**Tema Principal:** \"Achadinhos Surpreendentes: Descobertas Incr\u00edveis nos Estados Unidos e na China\"\n\n**Estilo Visual:** Imagens vibrantes e din\u00e2micas, com cortes r\u00e1pidos entre diferentes locais e produtos. Utilize uma mistura de v\u00eddeos curtos de unboxings, imagens de produtos inusitados e paisagens ic\u00f4nicas dos dois pa\u00edses. Inclua anima\u00e7\u00f5es para destacar os produtos e suas caracter\u00edsticas.\n\n**P\u00fablico-Alvo:** Jovens adultos de 18 a 35 anos, interessados em compras, tend\u00eancias e cultura pop, que buscam dicas de produtos \u00fanicos e criativos.\n\n**Emo\u00e7\u00e3o Desejada:** Surpresa e entusiasmo. O v\u00eddeo deve fazer o p\u00fablico sentir que est\u00e1 prestes a descobrir algo incr\u00edvel e que n\u00e3o pode perder as oportunidades de compra.\n\n**Dura\u00e7\u00e3o Sugerida:** 60 a 90 segundos.\n\n**Prompt Pronto para Uso:**\n\n\"Crie um v\u00eddeo viral com o tema 'Achadinhos Surpreendentes: Descobertas Incr\u00edveis nos Estados Unidos e na China'. Utilize um estilo visual vibrante e din\u00e2mico, com cortes r\u00e1pidos e anima\u00e7\u00f5es que destacam produtos inusitados. O p\u00fablico-alvo s\u00e3o jovens adultos de 18 a 35 anos, que adoram novidades e tend\u00eancias. O v\u00eddeo deve evocar emo\u00e7\u00f5es de surpresa e entusiasmo, fazendo o p\u00fablico sentir que est\u00e1 prestes a descobrir algo incr\u00edvel. A dura\u00e7\u00e3o ideal \u00e9 de 60 a 90 segundos.\" \n\nEspero que esse prompt ajude a criar um v\u00eddeo incr\u00edvel!",
+          "auron_used": false,
+          "hera_used": false,
+          "timestamp": "2025-11-27T14:03:26.527390"
+        }
+      ],
+      "created_at": "2025-11-27T14:03:22.282009"
+    }
+  }
+}

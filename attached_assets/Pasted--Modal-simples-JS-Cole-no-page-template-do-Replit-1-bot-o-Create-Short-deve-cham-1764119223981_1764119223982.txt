@@ -1,0 +1,67 @@
+<!-- Modal simples + JS. Cole no page template do Replit -->
+<!-- 1) botão "Create Short" deve chamar startCreateShort(video_url) -->
+<div id="soraModal" style="display:none; position:fixed; left:0; top:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.6); align-items:center; justify-content:center;">
+  <div style="background:#0b0b0b; color:#fff; padding:20px; max-width:760px; width:92%; border-radius:8px;">
+    <h3>Preview do Prompt / Estimativa de custo</h3>
+    <pre id="soraPrompt" style="white-space:pre-wrap; max-height:320px; overflow:auto; background:#060606; padding:12px; border-radius:6px;"></pre>
+    <p style="margin-top:8px">Estimativa: <b id="soraCost">$0.00</b></p>
+    <div style="display:flex; gap:8px;">
+      <button id="confirmSoraBtn" style="background:#00ff99; padding:8px 12px; border:none; border-radius:6px;">Confirmar e Enviar</button>
+      <button id="editSoraBtn" style="background:#222; color:#fff; padding:8px 12px; border:none; border-radius:6px;">Editar</button>
+      <button id="closeSoraBtn" style="background:#333; color:#fff; padding:8px 12px; border:none; border-radius:6px;">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+async function startCreateShort(videoUrl){
+  // 1) Solicita ao backend para criar prompt
+  const resp = await fetch("/api/create_short_safe", {
+    method: "POST",
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ video_url: videoUrl, prefer_deepseek: true })
+  });
+  const j = await resp.json();
+  if(j.status === "blocked"){
+    alert("Custo estimado excede limite: $" + j.estimated_cost_usd);
+    return;
+  }
+  if(j.status !== "ready_for_confirmation"){
+    alert("Erro ao gerar prompt: " + JSON.stringify(j));
+    return;
+  }
+  // 2) mostrar modal com preview
+  document.getElementById("soraPrompt").innerText = j.prompt_preview;
+  document.getElementById("soraCost").innerText = "$" + (j.estimated_cost_usd || 0);
+  document.getElementById("soraModal").style.display = "flex";
+
+  // 3) handlers
+  document.getElementById("confirmSoraBtn").onclick = async () => {
+    // enviar confirm
+    const send = await fetch("/api/create_short_confirm", {
+      method: "POST",
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ prompt: j.prompt_preview, cost_limit: j.estimated_cost_usd + 0.1 })
+    });
+    const r = await send.json();
+    if(r.status === "sent"){
+      alert("Task enviada! task_id: " + r.task.task_id);
+      document.getElementById("soraModal").style.display = "none";
+    } else {
+      alert("Erro ao enviar: " + JSON.stringify(r));
+    }
+  };
+  document.getElementById("closeSoraBtn").onclick = () => {
+    document.getElementById("soraModal").style.display = "none";
+  };
+  document.getElementById("editSoraBtn").onclick = () => {
+    // permitir editar manualmente (simples prompt text editor)
+    const newPrompt = prompt("Edite o prompt antes de enviar:", j.prompt_preview);
+    if(newPrompt !== null){
+      document.getElementById("soraPrompt").innerText = newPrompt;
+      // recalcular custo no backend opcional (não implementado aqui)
+    }
+  };
+}
+</script>

@@ -1,0 +1,46 @@
+{
+  "market-scan": {
+    "enabled": true,
+    "name": "Market Scanner",
+    "cost_per_use": 0.02,
+    "description": "Escaneia TikTok/Instagram para encontrar videos virais"
+  },
+  "sora_jack": {
+    "enabled": false,
+    "name": "SORA Video AI",
+    "cost_per_use": 0.15,
+    "description": "Gera videos com IA MiniMax",
+    "requires_confirmation": true,
+    "updated_at": "2025-11-26T02:48:46.348651"
+  },
+  "agent-chat": {
+    "enabled": true,
+    "name": "AI Agent",
+    "cost_per_use": 0.01,
+    "description": "Assistente IA para estrategias"
+  },
+  "tutorial": {
+    "enabled": true,
+    "name": "Tutorial In-App",
+    "cost_per_use": 0,
+    "description": "Guia passo-a-passo"
+  },
+  "gallery": {
+    "enabled": true,
+    "name": "Video Gallery",
+    "cost_per_use": 0,
+    "description": "Galeria de videos processados"
+  },
+  "keyword-gen": {
+    "enabled": true,
+    "name": "Keyword Generator",
+    "cost_per_use": 0.005,
+    "description": "Gera keywords virais"
+  },
+  "deepseek-triage": {
+    "enabled": true,
+    "name": "DeepSeek Triage",
+    "cost_per_use": 0.002,
+    "description": "Triagem inicial com DeepSeek"
+  }
+}

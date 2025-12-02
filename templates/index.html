@@ -1,0 +1,2083 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JADE X — Plataforma de Inteligencia Viral</title>
+  <link rel="icon" href="/static/logos/jadex_center.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --accent: #00FF99;
+      --accent-dark: #00D684;
+    }
+    html, body { height: 100%; margin: 0; scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: #e6eef2;
+      -webkit-font-smoothing: antialiased;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #00FF99 0%, #00D684 50%, #00AA66 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-gradient {
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,255,153,0.08) 0%, transparent 60%),
+                  linear-gradient(180deg, #0A0A0A 0%, #050505 100%);
+    }
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #041014;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 40px rgba(0,255,153,0.4);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.4);
+    }
+    .feature-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s;
+    }
+    .feature-card:hover {
+      border-color: rgba(0,255,153,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .glow-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,255,153,0.5), transparent);
+    }
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 0%, #888 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .status-bar {
+      height: 8px;
+      background: #111;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .mode-btn.active {
+      background: rgba(0,255,153,0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .chip-hot { background: var(--accent); color: #041014; }
+    .chip-warm { background: #3b82f6; color: #fff; }
+    .chip-cold { background: #3f3f46; color: #9ca3af; }
+    .result-card:hover { transform: translateX(4px); border-color: rgba(0,255,153,0.3); }
+    .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+    .toast { padding: 14px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; animation: slideIn 0.3s ease; }
+    .toast-success { background: var(--accent); color: #041014; }
+    .toast-error { background: #ef4444; color: #fff; }
+    .toast-info { background: #27272a; color: #fff; border: 1px solid #3f3f46; }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 100; }
+    .modal-overlay.active { display: flex; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+    .tab-btn { color: #71717a; background: transparent; }
+    .tab-btn:hover { color: #a1a1aa; background: rgba(255,255,255,0.05); }
+    .tab-btn.active { color: var(--accent); background: rgba(0,255,153,0.1); }
+    .keyword-card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s; }
+    .keyword-card:hover { border-color: rgba(0,255,153,0.3); transform: translateX(4px); }
+    .chat-msg { max-width: 85%; padding: 12px 16px; border-radius: 16px; }
+    .chat-user { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #041014; margin-left: auto; border-bottom-right-radius: 4px; }
+    .chat-agent { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); margin-right: auto; border-bottom-left-radius: 4px; }
+    .video-card { position: relative; overflow: hidden; border-radius: 12px; background: #111; aspect-ratio: 9/16; }
+    .video-card:hover .video-overlay { opacity: 1; }
+    .video-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; opacity: 0; transition: opacity 0.3s; }
+    .tutorial-step { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 20px; }
+    .tutorial-step:hover { border-color: rgba(0,255,153,0.2); }
+    .cost-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .cost-badge.low { background: rgba(0,255,153,0.15); color: #00FF99; }
+    .cost-badge.medium { background: rgba(59,130,246,0.15); color: #3b82f6; }
+    .cost-badge.high { background: rgba(239,68,68,0.15); color: #ef4444; }
+    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,153,0.4); } 50% { box-shadow: 0 0 20px 5px rgba(0,255,153,0.2); } }
+    .pulse-glow { animation: pulse-glow 2s infinite; }
+    
+    .action-btn { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .action-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 25px rgba(0,255,153,0.15); }
+    .action-btn:active { transform: translateY(0) scale(0.98); }
+    .action-btn .icon { transition: transform 0.3s ease; }
+    .action-btn:hover .icon { transform: scale(1.15) rotate(-5deg); }
+    
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .animate-shimmer { animation: shimmer 1.5s infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .modal-content { animation: scaleIn 0.25s ease-out; }
+    
+    .floating-btn { transition: all 0.2s ease; }
+    .floating-btn:hover { transform: translateY(-3px); }
+    .floating-btn:active { transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+
+  <!-- PAGINA DE APRESENTACAO -->
+  <div id="landingPage">
+    <!-- Navegacao -->
+    <nav class="fixed top-0 left-0 right-0 z-50">
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="glass rounded-2xl px-6 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="/static/logos/jadex_logo_transparent.png" alt="JADE X" class="h-10 object-contain" />
+          </div>
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#features" class="text-sm text-zinc-400 hover:text-white transition-colors">Recursos</a>
+            <a href="/sobre" class="text-sm text-zinc-400 hover:text-white transition-colors">Sobre</a>
+            <a href="#pricing" class="text-sm text-zinc-400 hover:text-white transition-colors">Precos</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="btn-secondary px-4 py-2 rounded-lg text-sm">Entrar</button>
+            <button onclick="enterDashboard()" class="btn-primary px-5 py-2 rounded-lg text-sm">Comecar</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center pt-24">
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-zinc-400 mb-8">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Alimentado por Inteligencia Artificial
+          </div>
+          <h1 class="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+            <span class="text-white">Inteligencia Viral</span><br>
+            <span class="gradient-text">Para Criadores</span>
+          </h1>
+          <p class="text-xl text-zinc-400 mb-8 leading-relaxed">
+            A plataforma completa para analise de conteudo viral, geracao de videos com IA e inteligencia de mercado. Encontre tendencias, replique vencedores e escale seu sucesso.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button onclick="enterDashboard()" class="btn-primary px-8 py-4 rounded-xl text-base flex items-center gap-2">
+              Comecar gratis
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </button>
+            <button class="btn-secondary px-8 py-4 rounded-xl text-base flex items-center gap-2">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              Ver demonstracao
+            </button>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="floating">
+            <img src="/static/logos/jadex_logo_transparent.png" alt="JADE X" class="w-full max-w-md mx-auto drop-shadow-2xl" style="filter: drop-shadow(0 0 80px rgba(0,255,153,0.4));" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estatisticas -->
+    <section class="py-20 border-t border-zinc-900">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="stat-number">50M+</div>
+            <p class="text-zinc-500 mt-2">Videos Analisados</p>
+          </div>
+          <div class="text-center">
+            <div class="stat-number">99%</div>
+            <p class="text-zinc-500 mt-2">Taxa de Precisao</p>
+          </div>
+          <div class="text-center">
+            <div class="stat-number">10K+</div>
+            <p class="text-zinc-500 mt-2">Usuarios Ativos</p>
+          </div>
+          <div class="text-center">
+            <div class="stat-number">24/7</div>
+            <p class="text-zinc-500 mt-2">Monitoramento em Tempo Real</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recursos -->
+    <section id="features" class="py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold text-white mb-4">Recursos Poderosos</h2>
+          <p class="text-xl text-zinc-400 max-w-2xl mx-auto">Tudo que voce precisa para dominar a criacao de conteudo viral e analise de mercado.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="feature-card rounded-2xl p-8">
+            <div class="w-14 h-14 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Scanner de Mercado</h3>
+            <p class="text-zinc-400">Escaneie TikTok, Instagram e mais. Encontre conteudo viral com analise de velocidade e pontuacao de engajamento.</p>
+          </div>
+          <div class="feature-card rounded-2xl p-8">
+            <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Geracao de Video com IA</h3>
+            <p class="text-zinc-400">Crie videos prontos para viralizar com MiniMax AI. Transforme ideias em conteudo profissional em minutos.</p>
+          </div>
+          <div class="feature-card rounded-2xl p-8">
+            <div class="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Assistente IA</h3>
+            <p class="text-zinc-400">Obtenha insights estrategicos com GPT-4. Otimize sua estrategia de conteudo com recomendacoes de IA.</p>
+          </div>
+          <div class="feature-card rounded-2xl p-8">
+            <div class="w-14 h-14 rounded-xl bg-amber-500/10 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Analise de Velocidade</h3>
+            <p class="text-zinc-400">Acompanhe views por hora, taxas de engajamento e potencial viral com analises em tempo real.</p>
+          </div>
+          <div class="feature-card rounded-2xl p-8">
+            <div class="w-14 h-14 rounded-xl bg-pink-500/10 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Geracao de Copy</h3>
+            <p class="text-zinc-400">Gere hooks virais, legendas e roteiros com DeepSeek AI. Otimizado para engajamento.</p>
+          </div>
+          <div class="feature-card rounded-2xl p-8">
+            <div class="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Controle de Custos</h3>
+            <p class="text-zinc-400">Protecao de orcamento com limites diarios, confirmacao de custo e modo de simulacao para testes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-24 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-emerald-500/5 to-transparent"></div>
+      <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+        <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Pronto para viralizar?</h2>
+        <p class="text-xl text-zinc-400 mb-10">Comece a analisar tendencias e criar conteudo vencedor hoje. Sem necessidade de cartao de credito.</p>
+        <button onclick="enterDashboard()" class="btn-primary px-10 py-5 rounded-xl text-lg">
+          Comecar gratuitamente
+        </button>
+      </div>
+    </section>
+
+    <!-- Rodape -->
+    <footer class="border-t border-zinc-900 py-12">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-3">
+            <img src="/static/logos/jadex_logo_transparent.png" alt="JADE X" class="h-8 object-contain" />
+          </div>
+          <div class="flex items-center gap-6 text-sm text-zinc-500">
+            <a href="#" class="hover:text-white transition-colors">Privacidade</a>
+            <a href="#" class="hover:text-white transition-colors">Termos</a>
+            <a href="#" class="hover:text-white transition-colors">Contato</a>
+          </div>
+          <p class="text-sm text-zinc-600">© 2024 JADE X. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboardPage" style="display: none;">
+    <!-- Header do Dashboard -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-2 lg:px-4 py-2 lg:py-3">
+      <div class="max-w-[1440px] mx-auto glass rounded-xl lg:rounded-2xl px-3 lg:px-5 py-2 lg:py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2 lg:gap-4 cursor-pointer" onclick="goToLanding()">
+          <img src="/static/logos/jadex_logo_transparent.png" alt="JADE X" class="h-7 lg:h-10 object-contain" />
+        </div>
+        <div class="flex items-center gap-2 lg:gap-4">
+          <div id="openaiStatus" class="hidden sm:flex items-center gap-2 px-2 lg:px-3 py-1 lg:py-1.5 rounded-full glass text-xs lg:text-sm">
+            <div class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></div>
+            <span class="text-zinc-400">Verificando...</span>
+          </div>
+          <label class="flex items-center gap-1 lg:gap-2 px-2 lg:px-3 py-1 lg:py-1.5 rounded-lg glass cursor-pointer">
+            <input type="checkbox" id="simModeHeader" class="w-3 lg:w-4 h-3 lg:h-4 rounded text-emerald-500" onchange="toggleSimMode()">
+            <span class="text-[10px] lg:text-xs text-zinc-400">Sim</span>
+          </label>
+          <button onclick="goToLanding()" class="px-2 lg:px-4 py-1 lg:py-2 rounded-lg text-xs lg:text-sm text-zinc-400 hover:text-white transition-colors">
+            Sair
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteudo do Dashboard -->
+    <main class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 pt-20 lg:pt-24 pb-24 lg:pb-8 px-3 lg:px-4">
+      <!-- Barra Lateral -->
+      <aside class="col-span-1 lg:col-span-3 space-y-3 lg:space-y-4 order-2 lg:order-1">
+        <div class="p-5 glass rounded-2xl">
+          <h3 class="font-semibold text-white mb-4">Modo de Busca</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="sidebarModeKeyword" class="mode-btn p-3 rounded-lg text-center active" onclick="setSidebarMode('keyword')">
+              <svg class="w-5 h-5 mx-auto mb-1 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              <div class="text-xs">Palavra-chave</div>
+            </button>
+            <button id="sidebarModeUrl" class="mode-btn p-3 rounded-lg text-center" onclick="setSidebarMode('url')">
+              <svg class="w-5 h-5 mx-auto mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <div class="text-xs">URL</div>
+            </button>
+            <button id="sidebarModeNiche" class="mode-btn p-3 rounded-lg text-center" onclick="setSidebarMode('niche')">
+              <svg class="w-5 h-5 mx-auto mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              <div class="text-xs">Nicho</div>
+            </button>
+            <button id="sidebarModeCompetitor" class="mode-btn p-3 rounded-lg text-center" onclick="setSidebarMode('competitor')">
+              <svg class="w-5 h-5 mx-auto mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <div class="text-xs">Concorrente</div>
+            </button>
+          </div>
+
+          <div class="mt-5">
+            <label class="text-xs text-zinc-500">O que buscar</label>
+            <input id="searchInput" class="w-full mt-2 p-3 rounded-lg bg-black/30 border border-zinc-800 focus:border-emerald-500 outline-none text-white" placeholder="Digite palavra-chave, nicho, @perfil..." />
+          </div>
+
+          <div class="mt-4 flex items-center gap-3">
+            <div class="flex-1">
+              <label class="text-xs text-zinc-500">Max itens</label>
+              <input id="maxItems" type="number" min="5" max="100" value="20" class="w-full mt-1 p-2 rounded-lg bg-black/30 border border-zinc-800 text-center text-white" />
+            </div>
+            <div class="flex-1">
+              <label class="text-xs text-zinc-500">Orcamento $</label>
+              <input id="budget" type="number" min="0" step="0.1" value="0.50" class="w-full mt-1 p-2 rounded-lg bg-black/30 border border-zinc-800 text-center text-white" />
+            </div>
+          </div>
+
+          <button id="searchBtn" onclick="runSearch()" class="w-full mt-5 py-3 rounded-lg btn-primary font-semibold">
+            ⚡ BUSCAR VIRAIS
+          </button>
+        </div>
+
+        <div class="p-5 glass rounded-2xl">
+          <h4 class="font-semibold text-white mb-3">Acoes Rapidas</h4>
+          <div class="space-y-2">
+            <button onclick="openVideoModal()" class="action-btn w-full p-3 rounded-lg bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/30 hover:border-purple-500/60 text-left flex items-center gap-3">
+              <span class="icon text-xl">🎬</span>
+              <div class="flex-1">
+                <div class="text-sm font-medium text-white">Criar Video Viral</div>
+                <div class="text-xs text-purple-400/70">MiniMax AI</div>
+              </div>
+              <span class="cost-badge low">~$0.20</span>
+            </button>
+            <button onclick="openCopyModal()" class="action-btn w-full p-3 rounded-lg bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/30 hover:border-blue-500/60 text-left flex items-center gap-3">
+              <span class="icon text-xl">✍️</span>
+              <div class="flex-1">
+                <div class="text-sm font-medium text-white">Gerar Copy</div>
+                <div class="text-xs text-blue-400/70">DeepSeek AI</div>
+              </div>
+              <span class="cost-badge low">~$0.01</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 glass rounded-2xl">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-zinc-500">Gasto Hoje</span>
+            <span id="dailySpent" class="text-xs font-bold text-emerald-400">$0.00 / $1.00</span>
+          </div>
+          <div class="status-bar">
+            <div id="budgetBar" class="h-full rounded" style="width:0%; background: linear-gradient(90deg, #00FF99, #00D684)"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Conteudo Principal -->
+      <section class="col-span-1 lg:col-span-6 space-y-4 lg:space-y-5 order-1 lg:order-2">
+        <div class="p-6 glass rounded-2xl">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-2xl font-bold text-white">Inteligencia Viral</h2>
+              <p class="text-sm text-zinc-500 mt-1">Encontre videos que estao bombando e replique os vencedores.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="exportResults()" class="px-3 py-1.5 rounded-lg bg-black/30 border border-zinc-800 text-xs text-zinc-400 hover:text-white">Exportar</button>
+              <button onclick="clearResults()" class="px-3 py-1.5 rounded-lg bg-black/30 border border-zinc-800 text-xs text-zinc-400 hover:text-white">Limpar</button>
+            </div>
+          </div>
+
+          <div id="resultsArea" class="space-y-3">
+            <div class="text-center py-16">
+              <div class="text-5xl mb-4 opacity-30">📡</div>
+              <p class="text-zinc-500">Nenhuma busca ainda.</p>
+              <p class="text-zinc-600 text-sm mt-1">Digite uma palavra-chave e clique em "BUSCAR VIRAIS"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scanner Duplo: Marketplace + Redes Sociais -->
+        <div id="jade_search_box" class="p-4 lg:p-5 glass rounded-2xl">
+          
+          <div class="flex gap-2 mb-4">
+            <button onclick="setChannel('social')" id="channelSocial" class="channel-btn flex-1 py-2.5 lg:py-3 rounded-lg bg-purple-500/20 border border-purple-500/50 text-xs lg:text-sm font-semibold text-purple-400 transition-all">
+              <span class="flex items-center justify-center gap-1">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                <span class="hidden sm:inline">Viral</span>
+              </span>
+            </button>
+            <button onclick="setChannel('marketplace')" id="channelMarketplace" class="channel-btn flex-1 py-2.5 lg:py-3 rounded-lg bg-black/30 border border-zinc-700 text-xs lg:text-sm font-semibold text-zinc-400 transition-all hover:border-zinc-500">
+              <span class="flex items-center justify-center gap-1">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                <span class="hidden sm:inline">Vendas</span>
+              </span>
+            </button>
+            <button onclick="setChannel('crossover')" id="channelCrossover" class="channel-btn flex-1 py-2.5 lg:py-3 rounded-lg bg-black/30 border border-zinc-700 text-xs lg:text-sm font-semibold text-zinc-400 transition-all hover:border-zinc-500">
+              <span class="flex items-center justify-center gap-1">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                <span class="hidden sm:inline">Ouro</span>
+              </span>
+            </button>
+          </div>
+
+          <div id="socialPanel">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs text-zinc-500">Fonte:</span>
+              <div class="flex gap-1">
+                <button onclick="setSocialSource('tiktok', event)" class="social-src active px-2 py-1 rounded text-xs bg-black/40 border border-pink-500/50 text-pink-400 flex items-center gap-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                  TikTok
+                </button>
+                <button onclick="setSocialSource('instagram', event)" class="social-src px-2 py-1 rounded text-xs bg-black/40 border border-zinc-700 text-zinc-400 flex items-center gap-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                  Insta
+                </button>
+                <button onclick="setSocialSource('youtube', event)" class="social-src px-2 py-1 rounded text-xs bg-black/40 border border-zinc-700 text-zinc-400 flex items-center gap-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  YT
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-xs text-zinc-500">Periodo:</span>
+              <div class="flex gap-1">
+                <button onclick="selectMaxDays(7)" data-days="7" class="days-btn active px-2 py-1 rounded text-xs bg-black/40 border border-jade/50 text-jade">7d</button>
+                <button onclick="selectMaxDays(14)" data-days="14" class="days-btn px-2 py-1 rounded text-xs bg-black/40 border border-zinc-700 text-zinc-400">14d</button>
+                <button onclick="selectMaxDays(30)" data-days="30" class="days-btn px-2 py-1 rounded text-xs bg-black/40 border border-zinc-700 text-zinc-400">30d</button>
+              </div>
+            </div>
+            <p class="text-[11px] text-zinc-600 mb-3">Videos virais, trends, engajamento alto</p>
+          </div>
+
+          <div id="marketplacePanel" style="display:none;">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs text-zinc-500">Fonte:</span>
+              <div class="flex gap-1 flex-wrap">
+                <button onclick="setMarketSource('tiktokshop')" class="market-src active px-2 py-1 rounded text-xs bg-black/40 border border-orange-500/50 text-orange-400 flex items-center gap-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                  Shop
+                </button>
+                <button onclick="setMarketSource('amazon')" class="market-src px-2 py-1 rounded text-xs bg-black/40 border border-zinc-700 text-zinc-400 flex items-center gap-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.12 17.12 0 01-5.51-3.457c-.096-.09-.134-.18-.026-.235zM6.87 15.365c.195.18.39.133.577-.143.57-.838.996-1.39 1.274-1.652.272-.26.628-.51 1.065-.75.436-.238.96-.432 1.573-.58.39-.093.802-.14 1.237-.14.832 0 1.554.15 2.166.445.612.296 1.09.673 1.44 1.13.35.46.607.958.773 1.492.165.534.248 1.075.248 1.625v.15c0 .476-.058.928-.174 1.357-.117.43-.278.833-.485 1.21-.207.378-.453.72-.738 1.028-.285.31-.59.578-.916.804-.325.225-.668.408-1.028.547-.36.14-.727.24-1.1.3-.374.062-.75.092-1.127.092-.378 0-.758-.03-1.14-.092-.383-.062-.757-.16-1.12-.295-.365-.135-.712-.31-1.04-.527-.33-.217-.633-.47-.91-.76a5.323 5.323 0 01-.716-.95 5.172 5.172 0 01-.485-1.075 5.592 5.592 0 01-.248-1.152 7.107 7.107 0 01-.058-.945c0-.594.068-1.17.203-1.727.135-.557.34-1.073.614-1.55.275-.475.615-.894 1.02-1.255.405-.36.87-.646 1.396-.856a4.63 4.63 0 011.74-.33c.42 0 .81.05 1.17.15.36.1.68.234.965.4.285.167.532.36.74.58.21.22.38.456.51.707l-.73.78c-.14-.23-.31-.437-.51-.62-.2-.183-.42-.34-.66-.47-.24-.13-.5-.23-.78-.3-.28-.07-.57-.105-.87-.105-.45 0-.86.08-1.23.24-.37.16-.69.38-.96.66-.27.28-.49.61-.66.99-.17.38-.29.79-.36 1.23-.07.44-.105.9-.105 1.38 0 .48.035.94.105 1.38.07.44.19.85.36 1.23.17.38.39.71.66.99.27.28.59.5.96.66.37.16.78.24 1.23.24.68 0 1.26-.13 1.74-.4.48-.267.85-.62 1.11-1.06.26-.44.42-.93.48-1.47.06-.54.04-1.09-.06-1.65-.1-.56-.29-1.08-.57-1.56-.28-.48-.64-.89-1.08-1.23-.44-.34-.94-.6-1.5-.78-.56-.18-1.16-.27-1.8-.27-.76 0-1.45.12-2.07.36-.62.24-1.16.57-1.62.99-.46.42-.83.91-1.11 1.47-.28.56-.48 1.15-.6 1.77-.12.62-.14 1.26-.06 1.92.08.66.26 1.28.54 1.86.28.58.66 1.1 1.14 1.56.48.46 1.05.82 1.71 1.08.66.26 1.4.39 2.22.39.76 0 1.46-.1 2.1-.3.64-.2 1.21-.47 1.71-.81.5-.34.93-.74 1.29-1.2.36-.46.64-.95.84-1.47.2-.52.32-1.06.36-1.62.04-.56 0-1.13-.12-1.71z"/></svg>
+                  Amazon
+                </button>
+                <button onclick="setMarketSource('shopee')" class="market-src px-2 py-1 rounded text-xs bg-black/40 border border-zinc-700 text-zinc-400 flex items-center gap-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 4.8c1.768 0 3.2 1.432 3.2 3.2 0 .53-.13 1.03-.358 1.47l2.12 2.12a.4.4 0 010 .566l-.566.566a.4.4 0 01-.566 0l-2.12-2.12c-.44.228-.94.358-1.47.358-.53 0-1.03-.13-1.47-.358l-2.12 2.12a.4.4 0 01-.566 0l-.566-.566a.4.4 0 010-.566l2.12-2.12A3.17 3.17 0 018.8 8c0-1.768 1.432-3.2 3.2-3.2zm0 1.6c-.883 0-1.6.717-1.6 1.6s.717 1.6 1.6 1.6 1.6-.717 1.6-1.6-.717-1.6-1.6-1.6zm-4.8 7.2h9.6c.22 0 .4.18.4.4v5.6c0 .22-.18.4-.4.4H7.2c-.22 0-.4-.18-.4-.4V14c0-.22.18-.4.4-.4z"/></svg>
+                  Shopee
+                </button>
+                <button onclick="setMarketSource('mercadolivre')" class="market-src px-2 py-1 rounded text-xs bg-black/40 border border-zinc-700 text-zinc-400 flex items-center gap-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm6.2 6.2c.6.6.6 1.6 0 2.2L13.4 13l4.8 4.6c.6.6.6 1.6 0 2.2-.6.6-1.6.6-2.2 0L11.2 15l-4.8 4.8c-.6.6-1.6.6-2.2 0-.6-.6-.6-1.6 0-2.2l4.8-4.6-4.8-4.6c-.6-.6-.6-1.6 0-2.2.6-.6 1.6-.6 2.2 0l4.8 4.6 4.8-4.6c.6-.6 1.6-.6 2.2 0z"/></svg>
+                  ML
+                </button>
+              </div>
+            </div>
+            <p class="text-[11px] text-zinc-600 mb-3">Produtos mais vendidos, rankings, avaliacoes</p>
+          </div>
+
+          <div id="crossoverPanel" style="display:none;">
+            <div class="p-3 rounded-lg bg-gradient-to-r from-purple-500/10 to-orange-500/10 border border-yellow-500/30 mb-3">
+              <div class="flex items-center gap-2 mb-1">
+                <svg class="w-5 h-5 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span class="text-xs font-semibold text-yellow-400">OURO: Produtos que VENDEM e VIRALIZAM</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Cruza dados de vendas com viralidade para encontrar oportunidades unicas</p>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-4 gap-1 lg:gap-2 mb-3">
+            <button onclick="setSearchMode('keyword')" id="modeKeyword" class="search-mode-btn active p-2 rounded-lg border border-emerald-500 bg-emerald-500/10 text-center transition-all">
+              <svg class="w-4 h-4 mx-auto mb-0.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              <div class="text-[9px] lg:text-[10px] text-emerald-400">Produto</div>
+            </button>
+            <button onclick="setSearchMode('url')" id="modeUrl" class="search-mode-btn p-2 rounded-lg border border-zinc-700 bg-black/30 text-center transition-all hover:border-zinc-500">
+              <svg class="w-4 h-4 mx-auto mb-0.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <div class="text-[9px] lg:text-[10px] text-zinc-400">URL</div>
+            </button>
+            <button onclick="setSearchMode('niche')" id="modeNiche" class="search-mode-btn p-2 rounded-lg border border-zinc-700 bg-black/30 text-center transition-all hover:border-zinc-500">
+              <svg class="w-4 h-4 mx-auto mb-0.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <div class="text-[9px] lg:text-[10px] text-zinc-400">Nicho</div>
+            </button>
+            <button onclick="setSearchMode('competitor')" id="modeCompetitor" class="search-mode-btn p-2 rounded-lg border border-zinc-700 bg-black/30 text-center transition-all hover:border-zinc-500">
+              <svg class="w-4 h-4 mx-auto mb-0.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <div class="text-[9px] lg:text-[10px] text-zinc-400">Concorrente</div>
+            </button>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row gap-2 mb-3">
+            <input id="jade_q" placeholder="Nome do produto, nicho ou URL..." class="flex-1 p-2.5 rounded-lg bg-black/30 border border-zinc-800 focus:border-emerald-500 outline-none text-white text-sm" />
+            <div class="flex gap-2">
+              <select id="jade_country" class="flex-1 sm:flex-none p-2.5 rounded-lg bg-black/30 border border-zinc-800 text-white text-sm">
+                <option value="BR">BR</option>
+                <option value="US">US</option>
+                <option value="CN">CN</option>
+              </select>
+              <button id="jade_search_btn" class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg btn-primary font-semibold text-sm">Buscar</button>
+            </div>
+          </div>
+          
+          <div id="jade_progress" style="display:none;">
+            <div class="bar" style="height:8px;width:100%;background:#222;border-radius:999px;overflow:hidden">
+              <div id="jade_bar_filler" style="width:0%;height:100%;background:linear-gradient(90deg,#00ff99,#00d4b8);transition:width 0.3s"></div>
+            </div>
+            <div id="jade_status_text" class="text-xs text-zinc-400 mt-2"></div>
+          </div>
+          
+          <div id="jade_preview_cards" style="display:none;" class="mt-4 space-y-3"></div>
+        </div>
+
+        <div class="p-5 glass rounded-2xl">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-white">Analise de Velocidade</h3>
+            <span class="px-2 py-1 rounded-full bg-emerald-500 text-xs font-semibold text-black">TEMPO REAL</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 lg:gap-4">
+            <div class="p-2 lg:p-4 rounded-lg lg:rounded-xl bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border border-emerald-500/20 text-center">
+              <div id="kpiReplicate" class="text-xl lg:text-3xl font-bold text-emerald-400">0</div>
+              <div class="text-[10px] lg:text-xs text-zinc-400 mt-0.5 lg:mt-1">REPLICAR</div>
+              <div class="text-[10px] lg:text-xs text-emerald-500/70 hidden sm:block">Bombando!</div>
+            </div>
+            <div class="p-2 lg:p-4 rounded-lg lg:rounded-xl bg-gradient-to-br from-blue-500/10 to-blue-500/5 border border-blue-500/20 text-center">
+              <div id="kpiAnalyze" class="text-xl lg:text-3xl font-bold text-blue-400">0</div>
+              <div class="text-[10px] lg:text-xs text-zinc-400 mt-0.5 lg:mt-1">ANALISAR</div>
+              <div class="text-[10px] lg:text-xs text-blue-500/70 hidden sm:block">Crescendo</div>
+            </div>
+            <div class="p-2 lg:p-4 rounded-lg lg:rounded-xl bg-gradient-to-br from-zinc-500/10 to-zinc-500/5 border border-zinc-500/20 text-center">
+              <div id="kpiSkip" class="text-xl lg:text-3xl font-bold text-zinc-500">0</div>
+              <div class="text-[10px] lg:text-xs text-zinc-400 mt-0.5 lg:mt-1">IGNORAR</div>
+              <div class="text-[10px] lg:text-xs text-zinc-600 hidden sm:block">Baixa tracao</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 glass rounded-2xl">
+          <h3 class="font-semibold text-white mb-4">Velocidade por Hora</h3>
+          <div style="height: 180px;">
+            <canvas id="velocityChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Barra Lateral Direita -->
+      <aside class="col-span-1 lg:col-span-3 space-y-3 lg:space-y-4 order-3">
+        <div class="p-5 glass rounded-2xl">
+          <h4 class="font-semibold text-white mb-4">Status do Sistema</h4>
+          <div class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-sm mb-2">
+                <span class="text-zinc-400">VIDEO (KINETIC)</span>
+                <span class="text-emerald-400 text-xs font-medium">Ativo</span>
+              </div>
+              <div class="status-bar">
+                <div class="h-full rounded" style="width:85%; background: linear-gradient(90deg, #00FF99, #00D684)"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-sm mb-2">
+                <span class="text-zinc-400">IA (COGNITIVE)</span>
+                <span class="text-blue-400 text-xs font-medium">Ativo</span>
+              </div>
+              <div class="status-bar">
+                <div class="h-full rounded" style="width:75%; background: linear-gradient(90deg, #3b82f6, #60a5fa)"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-sm mb-2">
+                <span class="text-zinc-400">MERCADO</span>
+                <span class="text-amber-400 text-xs font-medium">Ativo</span>
+              </div>
+              <div class="status-bar">
+                <div class="h-full rounded" style="width:60%; background: linear-gradient(90deg, #f59e0b, #fbbf24)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 glass rounded-2xl">
+          <h4 class="font-semibold text-white mb-4">Conexoes de API</h4>
+          <div class="space-y-3" id="apiList">
+            <div id="apiOpenAI" class="flex items-center justify-between p-3 rounded-lg bg-black/20">
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-zinc-600"></div>
+                <span class="text-sm text-zinc-300">OpenAI</span>
+              </div>
+              <span class="text-xs text-zinc-500">—</span>
+            </div>
+            <div id="apiDeepSeek" class="flex items-center justify-between p-3 rounded-lg bg-black/20">
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-zinc-600"></div>
+                <span class="text-sm text-zinc-300">DeepSeek</span>
+              </div>
+              <span class="text-xs text-zinc-500">—</span>
+            </div>
+            <div id="apiMiniMax" class="flex items-center justify-between p-3 rounded-lg bg-black/20">
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-zinc-600"></div>
+                <span class="text-sm text-zinc-300">MiniMax</span>
+              </div>
+              <span class="text-xs text-zinc-500">—</span>
+            </div>
+            <div id="apiApify" class="flex items-center justify-between p-3 rounded-lg bg-black/20">
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-zinc-600"></div>
+                <span class="text-sm text-zinc-300">Apify</span>
+              </div>
+              <span class="text-xs text-zinc-500">—</span>
+            </div>
+          </div>
+          <button onclick="testAPIs()" class="w-full mt-4 py-2.5 rounded-lg bg-black/30 border border-zinc-800 text-sm font-medium text-zinc-400 hover:text-white transition-colors">
+            🔄 Testar APIs
+          </button>
+        </div>
+
+        <div id="agent_chat" class="p-4 glass rounded-2xl">
+          <div class="flex items-center gap-2 mb-3">
+            <button onclick="switchChatMode('help')" id="chatModeHelp" class="chat-mode-btn active flex-1 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-xs text-emerald-400 font-medium">💬 Duvidas</button>
+            <button onclick="switchChatMode('create')" id="chatModeCreate" class="chat-mode-btn flex-1 py-2 rounded-lg bg-black/30 border border-zinc-700 text-xs text-zinc-400 font-medium">🎬 Criar</button>
+            <button onclick="toggleHera()" id="heraToggle" class="py-2 px-3 rounded-lg text-xs font-medium" style="background:#333;color:#888;border:1px solid #555;">🧠 HERA</button>
+          </div>
+          <div id="agent_log" class="h-[120px] overflow-auto bg-black/40 rounded-lg p-3 mb-3 text-sm" style="color:#cfc;"></div>
+          <div class="flex gap-2">
+            <input id="agent_in" class="flex-1 p-2 rounded-lg bg-black/30 border border-zinc-800 focus:border-emerald-500 outline-none text-white text-xs" placeholder="Pergunte ao agente..." />
+            <button id="agent_send" class="px-3 py-2 rounded-lg btn-primary text-xs font-semibold">Enviar</button>
+          </div>
+        </div>
+
+        <div class="p-5 glass rounded-2xl" id="videoGalleryPanel" style="display:none;">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-semibold text-white">Videos Gerados</h4>
+            <button onclick="clearGallery()" class="text-xs text-zinc-500 hover:text-white">Limpar</button>
+          </div>
+          <div id="videoGallery" class="grid grid-cols-2 gap-2"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- TABS DE NAVEGACAO INFERIOR -->
+    <nav class="fixed bottom-0 left-0 right-0 z-50 px-2 lg:px-4 py-2 lg:py-3">
+      <div class="max-w-[900px] mx-auto glass rounded-xl lg:rounded-2xl px-1 lg:px-2 py-1.5 lg:py-2 flex items-center justify-around">
+        <button onclick="switchTab('radar')" class="tab-btn active flex flex-col items-center gap-0.5 lg:gap-1 px-2 lg:px-4 py-1.5 lg:py-2 rounded-lg lg:rounded-xl transition-all" id="tabRadar">
+          <span class="text-lg lg:text-xl">📡</span>
+          <span class="text-[10px] lg:text-xs">Radar</span>
+        </button>
+        <button onclick="switchTab('gallery')" class="tab-btn flex flex-col items-center gap-0.5 lg:gap-1 px-2 lg:px-4 py-1.5 lg:py-2 rounded-lg lg:rounded-xl transition-all" id="tabGallery">
+          <span class="text-lg lg:text-xl">🎬</span>
+          <span class="text-[10px] lg:text-xs">Gallery</span>
+        </button>
+        <button onclick="switchTab('keywords')" class="tab-btn flex flex-col items-center gap-0.5 lg:gap-1 px-2 lg:px-4 py-1.5 lg:py-2 rounded-lg lg:rounded-xl transition-all" id="tabKeywords">
+          <span class="text-lg lg:text-xl">🔑</span>
+          <span class="text-[10px] lg:text-xs">Keys</span>
+        </button>
+        <button onclick="switchTab('agent')" class="tab-btn flex flex-col items-center gap-0.5 lg:gap-1 px-2 lg:px-4 py-1.5 lg:py-2 rounded-lg lg:rounded-xl transition-all" id="tabAgent">
+          <span class="text-lg lg:text-xl">🤖</span>
+          <span class="text-[10px] lg:text-xs">Agent</span>
+        </button>
+        <button onclick="switchTab('tutorial')" class="tab-btn flex flex-col items-center gap-0.5 lg:gap-1 px-2 lg:px-4 py-1.5 lg:py-2 rounded-lg lg:rounded-xl transition-all" id="tabTutorial">
+          <span class="text-lg lg:text-xl">📚</span>
+          <span class="text-[10px] lg:text-xs">Help</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- PAINEL GALLERY (fullscreen overlay) -->
+    <div id="panelGallery" class="fixed inset-0 z-40 bg-black/95 backdrop-blur-sm pt-20 pb-20 px-4 overflow-y-auto" style="display:none;">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Galeria de Videos</h2>
+            <p class="text-sm text-zinc-500 mt-1">Seus videos gerados e processados</p>
+          </div>
+          <button onclick="refreshGalleryAPI()" class="px-4 py-2 rounded-lg glass text-sm text-zinc-400 hover:text-white">🔄 Atualizar</button>
+        </div>
+        <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div id="gallery_container" class="col-span-full">
+            <div class="text-center py-16">
+              <div class="text-5xl mb-4 opacity-30">🎬</div>
+              <p class="text-zinc-500">Carregando galeria...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINEL KEYWORDS -->
+    <div id="panelKeywords" class="fixed inset-0 z-40 bg-black/95 backdrop-blur-sm pt-20 pb-20 px-4 overflow-y-auto" style="display:none;">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl font-bold text-white">Gerador de Keywords Virais</h2>
+          <p class="text-sm text-zinc-500 mt-1">Descubra keywords de alto potencial para seu conteudo</p>
+        </div>
+        <div class="glass rounded-2xl p-6 mb-6">
+          <label class="text-sm text-zinc-400 mb-2 block">Palavra-semente</label>
+          <input id="keywordSeed" class="w-full p-4 rounded-lg bg-black/30 border border-zinc-800 focus:border-emerald-500 outline-none text-white text-lg" placeholder="Ex: fitness, receitas, viagem..." />
+          <div class="grid grid-cols-2 gap-4 mt-4">
+            <div>
+              <label class="text-xs text-zinc-500">Categoria</label>
+              <select id="keywordCategory" class="w-full mt-1 p-3 rounded-lg bg-black/30 border border-zinc-800 text-white">
+                <option value="viral">Viral</option>
+                <option value="trending">Trending</option>
+                <option value="evergreen">Evergreen</option>
+                <option value="niche">Nicho</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-zinc-500">Quantidade</label>
+              <input id="keywordCount" type="number" value="10" min="5" max="20" class="w-full mt-1 p-3 rounded-lg bg-black/30 border border-zinc-800 text-white text-center" />
+            </div>
+          </div>
+          <button onclick="generateKeywords()" class="w-full mt-5 py-4 rounded-lg btn-primary font-semibold text-lg">
+            🔑 GERAR KEYWORDS (~$0.005)
+          </button>
+        </div>
+        <div id="keywordsResults" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- PAINEL AGENT CHAT -->
+    <div id="panelAgent" class="fixed inset-0 z-40 bg-black/95 backdrop-blur-sm pt-20 pb-24 px-4 overflow-hidden flex flex-col" style="display:none;">
+      <div class="max-w-2xl mx-auto flex-1 flex flex-col w-full">
+        <div class="text-center mb-4">
+          <h2 class="text-2xl font-bold text-white">AI Agent</h2>
+          <p class="text-sm text-zinc-500">Assistente de estrategias e insights</p>
+        </div>
+        <div id="chatMessages" class="flex-1 overflow-y-auto space-y-4 mb-4 p-4 glass rounded-2xl">
+          <div class="text-center py-8 text-zinc-500">
+            <div class="text-4xl mb-3">🤖</div>
+            <p>Ola! Sou seu assistente JADE.</p>
+            <p class="text-sm mt-1">Pergunte sobre estrategias virais, analise de conteudo, ou dicas de crescimento.</p>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="flex items-center gap-3 mb-3">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="useAuron" class="w-4 h-4 rounded text-emerald-500">
+              <span class="text-xs text-zinc-400">Refinar com AURON (+$0.002)</span>
+            </label>
+          </div>
+          <div class="flex gap-3">
+            <input id="chatInput" class="flex-1 p-4 rounded-lg bg-black/30 border border-zinc-800 focus:border-emerald-500 outline-none text-white" placeholder="Digite sua pergunta..." onkeydown="if(event.key==='Enter')sendAgentChat()" />
+            <button onclick="sendAgentChat()" class="px-6 py-4 rounded-lg btn-primary font-semibold">
+              Enviar
+            </button>
+          </div>
+          <p class="text-xs text-zinc-600 mt-2 text-center">Custo por mensagem: ~$0.01</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINEL TUTORIAL -->
+    <div id="panelTutorial" class="fixed inset-0 z-40 bg-black/95 backdrop-blur-sm pt-20 pb-20 px-4 overflow-y-auto" style="display:none;">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl font-bold text-white">Tutorial JADE X</h2>
+          <p class="text-sm text-zinc-500 mt-1">Aprenda a usar todas as funcionalidades</p>
+        </div>
+        <div id="tutorialSteps" class="space-y-4"></div>
+        <div class="mt-8 p-6 glass rounded-2xl">
+          <h3 class="font-semibold text-white mb-4">💡 Dicas Pro</h3>
+          <div id="tutorialTips" class="space-y-2"></div>
+        </div>
+        
+        <div class="mt-6 p-6 glass rounded-2xl">
+          <h3 class="font-semibold text-white mb-4">🚀 Quick Launch Templates</h3>
+          <div id="quickLaunchTemplates" class="grid grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmacao de Custo (Profissional) -->
+  <div id="costConfirmModal" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm items-center justify-center" style="display:none;">
+    <div class="bg-[#0f0f10] rounded-2xl max-w-md w-full mx-4 border border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-zinc-800/50 bg-gradient-to-r from-emerald-500/5 to-transparent">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 id="costModalTitle" class="font-semibold text-white">Confirmar Acao</h3>
+            <p class="text-xs text-zinc-500">Revise antes de continuar</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="costModalMessage" class="text-sm text-zinc-300 leading-relaxed"></p>
+        <div id="costModalDetails" class="p-4 rounded-xl bg-black/40 border border-zinc-800/50 space-y-2" style="display:none;">
+          <div class="text-xs text-zinc-500 mb-2">Detalhes</div>
+          <pre id="costModalPreview" class="text-xs text-zinc-400 whitespace-pre-wrap max-h-24 overflow-auto"></pre>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between">
+          <span class="text-sm text-emerald-300">Custo estimado</span>
+          <span id="costModalAmount" class="text-lg font-bold text-emerald-400">$0.00</span>
+        </div>
+      </div>
+      <div class="p-5 border-t border-zinc-800/50 flex gap-3">
+        <button id="costModalCancel" class="flex-1 py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium transition-colors">
+          Cancelar
+        </button>
+        <button id="costModalConfirm" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-semibold transition-colors">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modais -->
+  <div id="modalConfirm" class="modal-overlay">
+    <div class="glass rounded-2xl max-w-lg w-full mx-4">
+      <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+        <h3 class="font-semibold text-white">Confirmar Geracao</h3>
+        <button onclick="closeModal()" class="text-zinc-500 hover:text-white text-xl">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
+          <span class="text-emerald-400 font-medium">Custo Estimado</span>
+          <span id="modalCost" class="text-emerald-400 font-bold text-xl">$0.20</span>
+        </div>
+        <div>
+          <div class="text-xs text-zinc-500 mb-2">Prompt (editavel)</div>
+          <textarea id="modalPrompt" class="w-full p-3 rounded-lg bg-black/30 border border-zinc-800 h-32 resize-none text-sm text-white"></textarea>
+        </div>
+      </div>
+      <div class="p-5 border-t border-zinc-800 flex gap-3">
+        <button onclick="closeModal()" class="flex-1 py-3 rounded-lg bg-black/30 border border-zinc-800 font-medium text-zinc-400">Cancelar</button>
+        <button onclick="confirmGeneration()" class="flex-1 py-3 rounded-lg btn-primary font-semibold">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="videoModal" class="modal-overlay" onclick="if(event.target===this)closeVideoModal()">
+    <div class="modal-content rounded-2xl max-w-xl w-full mx-4" style="background: #0A0A0A; border: 1px solid rgba(139,92,246,0.3);">
+      <div class="p-5 border-b border-purple-500/20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+            <span class="text-xl">🎬</span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-white">Criar Video Viral</h3>
+            <p class="text-xs text-purple-400/70">Geracao automatizada com IA</p>
+          </div>
+        </div>
+        <button onclick="closeVideoModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs text-purple-300/80 mb-2 font-medium">Descricao do Video</label>
+          <textarea id="videoDescription" class="w-full p-3 rounded-xl bg-black border border-purple-500/20 focus:border-purple-500/50 outline-none h-24 resize-none text-sm text-white placeholder-zinc-600" placeholder="Ex: Uma mulher sorridente mostrando um produto de skincare com luz natural..."></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-purple-300/80 mb-2 font-medium">Estilo</label>
+            <select id="videoStyle" class="w-full p-3 rounded-xl bg-black border border-purple-500/20 text-sm text-white cursor-pointer">
+              <option value="ugc">UGC Organico</option>
+              <option value="cinematic">Cinematico</option>
+              <option value="tiktok">Estilo TikTok</option>
+              <option value="product">Produto Clean</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-purple-300/80 mb-2 font-medium">Duracao</label>
+            <select id="videoDuration" class="w-full p-3 rounded-xl bg-black border border-purple-500/20 text-sm text-white cursor-pointer">
+              <option value="5">5 segundos</option>
+              <option value="10">10 segundos</option>
+              <option value="15">15 segundos</option>
+              <option value="30">30 segundos</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-xl bg-purple-500/5 border border-purple-500/20">
+          <input type="checkbox" id="videoHashBust" checked class="w-5 h-5 rounded accent-purple-500">
+          <div>
+            <span class="text-sm text-white font-medium">Hash Busting</span>
+            <p class="text-xs text-purple-300/50">Evita deteccao de conteudo duplicado</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/30 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">💎</span>
+            <span class="text-purple-200">Custo Estimado</span>
+          </div>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 font-bold text-2xl">~$0.20</span>
+        </div>
+      </div>
+      <div class="p-5 border-t border-purple-500/20 flex gap-3">
+        <button onclick="closeVideoModal()" class="flex-1 py-3 rounded-xl bg-white/5 hover:bg-white/10 font-medium text-zinc-400 hover:text-white transition-all floating-btn">Cancelar</button>
+        <button onclick="generateVideo()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-400 hover:to-pink-400 font-semibold text-white shadow-lg shadow-purple-500/25 transition-all floating-btn">
+          🚀 Gerar Video
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="copyModal" class="modal-overlay" onclick="if(event.target===this)closeCopyModal()">
+    <div class="modal-content rounded-2xl max-w-xl w-full mx-4" style="background: #0A0A0A; border: 1px solid rgba(59,130,246,0.3);">
+      <div class="p-5 border-b border-blue-500/20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+            <span class="text-xl">✍️</span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-white">Gerar Copy Viral</h3>
+            <p class="text-xs text-blue-400/70">Texto otimizado para conversao</p>
+          </div>
+        </div>
+        <button onclick="closeCopyModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs text-blue-300/80 mb-2 font-medium">Produto/Servico</label>
+          <input id="copyProduct" class="w-full p-3 rounded-xl bg-black border border-blue-500/20 focus:border-blue-500/50 outline-none text-sm text-white placeholder-zinc-600" placeholder="Ex: Serum de vitamina C para pele oleosa..." />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-blue-300/80 mb-2 font-medium">Tipo de Copy</label>
+            <select id="copyType" class="w-full p-3 rounded-xl bg-black border border-blue-500/20 text-sm text-white cursor-pointer">
+              <option value="hook">Hook Viral</option>
+              <option value="caption">Legenda Instagram</option>
+              <option value="cta">CTA Vendas</option>
+              <option value="story">Script Stories</option>
+              <option value="full">Copy Completa</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-blue-300/80 mb-2 font-medium">Tom</label>
+            <select id="copyTone" class="w-full p-3 rounded-xl bg-black border border-blue-500/20 text-sm text-white cursor-pointer">
+              <option value="urgente">Urgente</option>
+              <option value="amigavel">Amigavel</option>
+              <option value="profissional">Profissional</option>
+              <option value="provocativo">Provocativo</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-blue-300/80 mb-2 font-medium">Publico Alvo (opcional)</label>
+          <input id="copyAudience" class="w-full p-3 rounded-xl bg-black border border-blue-500/20 focus:border-blue-500/50 outline-none text-sm text-white placeholder-zinc-600" placeholder="Ex: Mulheres 25-40 que buscam skincare acessivel..." />
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-xl bg-blue-500/5 border border-blue-500/20">
+          <input type="checkbox" id="copyAuron" class="w-5 h-5 rounded accent-blue-500">
+          <div>
+            <span class="text-sm text-white font-medium">Refinar com AURON</span>
+            <p class="text-xs text-blue-300/50">Otimizacao avancada do prompt (+$0.002)</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/30 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">💎</span>
+            <span class="text-blue-200">Custo Estimado</span>
+          </div>
+          <span id="copyCostDisplay" class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 font-bold text-2xl">~$0.01</span>
+        </div>
+      </div>
+      <div class="p-5 border-t border-blue-500/20 flex gap-3">
+        <button onclick="closeCopyModal()" class="flex-1 py-3 rounded-xl bg-white/5 hover:bg-white/10 font-medium text-zinc-400 hover:text-white transition-all floating-btn">Cancelar</button>
+        <button onclick="generateCopy()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-400 hover:to-cyan-400 font-semibold text-white shadow-lg shadow-blue-500/25 transition-all floating-btn">
+          ✨ Gerar Copy
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="copyResultModal" class="modal-overlay" onclick="if(event.target===this)closeCopyResult()">
+    <div class="modal-content rounded-2xl max-w-xl w-full mx-4" style="background: #0A0A0A; border: 1px solid rgba(16,185,129,0.3);">
+      <div class="p-5 border-b border-emerald-500/20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+            <span class="text-xl">✨</span>
+          </div>
+          <h3 class="font-semibold text-white">Copy Gerada</h3>
+        </div>
+        <button onclick="closeCopyResult()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors">&times;</button>
+      </div>
+      <div class="p-5">
+        <div id="copyResultContent" class="p-4 rounded-xl bg-black border border-emerald-500/20 text-white whitespace-pre-wrap min-h-[120px]"></div>
+      </div>
+      <div class="p-5 border-t border-emerald-500/20 flex gap-3">
+        <button onclick="copyCopyResult()" class="flex-1 py-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 font-medium text-emerald-400 transition-all floating-btn">
+          📋 Copiar
+        </button>
+        <button onclick="closeCopyResult()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all floating-btn">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+<script>
+  let searchMode = 'keyword';
+  let simulationMode = false;
+  let searchResults = [];
+  let pendingData = null;
+  let dailySpent = 0;
+  let dailyLimit = 1.00;
+  let velocityChart = null;
+
+  function enterDashboard() {
+    document.getElementById('landingPage').style.display = 'none';
+    document.getElementById('dashboardPage').style.display = 'block';
+    initDashboard();
+  }
+
+  function goToLanding() {
+    document.getElementById('dashboardPage').style.display = 'none';
+    document.getElementById('landingPage').style.display = 'block';
+  }
+
+  function initDashboard() {
+    loadSettings();
+    loadGallery();
+    initChart();
+    testAPIs();
+    loadBudgetStatus();
+    loadTutorial();
+  }
+
+  async function loadBudgetStatus() {
+    try {
+      const resp = await fetch('/api/budget');
+      const data = await resp.json();
+      
+      const budgetEl = document.createElement('div');
+      budgetEl.id = 'budgetIndicator';
+      budgetEl.className = 'fixed top-4 right-4 z-50 glass rounded-xl px-4 py-2 text-sm';
+      
+      let color = 'text-emerald-400';
+      let icon = '💰';
+      if (data.exceeded) { color = 'text-red-500'; icon = '🚫'; }
+      else if (data.critical) { color = 'text-red-400'; icon = '⚠️'; }
+      else if (data.warning) { color = 'text-amber-400'; icon = '⚡'; }
+      
+      budgetEl.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span>${icon}</span>
+          <span class="${color} font-medium">$${data.daily_total.toFixed(2)}</span>
+          <span class="text-zinc-500">/</span>
+          <span class="text-zinc-400">$${data.daily_limit.toFixed(2)}</span>
+          ${data.simulation_mode ? '<span class="ml-2 px-2 py-0.5 bg-purple-500/20 text-purple-400 text-xs rounded">SIMULACAO</span>' : ''}
+        </div>
+        <div class="w-full h-1 mt-2 rounded-full bg-zinc-800 overflow-hidden">
+          <div class="h-full rounded-full transition-all" style="width:${Math.min(data.percent_used, 100)}%;background:${data.exceeded ? '#ef4444' : data.critical ? '#f97316' : data.warning ? '#eab308' : '#00FF99'}"></div>
+        </div>
+      `;
+      
+      const existing = document.getElementById('budgetIndicator');
+      if (existing) existing.remove();
+      document.getElementById('dashboardPage').appendChild(budgetEl);
+      
+      if (data.exceeded) showToast('Budget diario excedido! Operacoes bloqueadas.', 'error');
+      else if (data.critical) showToast('Atencao: 95% do budget usado', 'warning');
+    } catch (e) { console.log('Budget status error:', e); }
+  }
+
+  async function loadTutorial() {
+    try {
+      const resp = await fetch('/api/tutorial');
+      const data = await resp.json();
+      
+      const stepsEl = document.getElementById('tutorialSteps');
+      const tipsEl = document.getElementById('tutorialTips');
+      
+      if (stepsEl && data.steps) {
+        stepsEl.innerHTML = data.steps.map((step, i) => `
+          <div class="p-5 glass rounded-xl flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center text-lg font-bold">${step.id}</div>
+            <div class="flex-1">
+              <h4 class="font-semibold text-white">${step.title}</h4>
+              <p class="text-sm text-zinc-400 mt-1">${step.description}</p>
+              <p class="text-xs text-zinc-500 mt-2">💡 ${step.tip}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      if (tipsEl && data.tips) {
+        tipsEl.innerHTML = data.tips.map(tip => `
+          <div class="text-sm text-zinc-400">• ${tip}</div>
+        `).join('');
+      }
+      
+      const quickEl = document.getElementById('quickLaunchTemplates');
+      if (quickEl && data.quick_starts) {
+        quickEl.innerHTML = data.quick_starts.map(q => `
+          <button onclick="runQuickLaunch('${q.action}')" class="p-3 rounded-lg bg-black/30 border border-zinc-800 hover:border-emerald-500 transition-all text-left">
+            <div class="font-medium text-white text-sm">${q.name}</div>
+            <div class="text-xs text-emerald-500 mt-1">~$${q.cost.toFixed(2)}</div>
+          </button>
+        `).join('');
+      }
+    } catch (e) { console.log('Tutorial load error:', e); }
+  }
+
+  async function runQuickLaunch(action) {
+    showToast(`Iniciando ${action}...`, 'info');
+    try {
+      const resp = await fetch('/api/simulate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: action })
+      });
+      const data = await resp.json();
+      showToast(`Template ${action} executado!`, 'success');
+    } catch (e) {
+      showToast('Erro ao executar template', 'error');
+    }
+  }
+
+  function initChart() {
+    const ctx = document.getElementById('velocityChart');
+    if (!ctx) return;
+    velocityChart = new Chart(ctx.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+        datasets: [{
+          label: 'VpH',
+          data: [0, 0, 0, 0, 0, 0],
+          borderColor: '#00FF99',
+          backgroundColor: 'rgba(0,255,153,0.1)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 0,
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#71717a', font: { size: 10 } } },
+          y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#71717a', font: { size: 10 } } }
+        }
+      }
+    });
+  }
+
+  function setMode(mode, btn) {
+    searchMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  async function runSearch() {
+    const query = document.getElementById('searchInput').value.trim();
+    if (!query) { showToast('Digite algo para buscar', 'error'); return; }
+
+    const btn = document.getElementById('searchBtn');
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Buscando...';
+    document.getElementById('resultsArea').innerHTML = '<div class="text-center py-10"><div class="animate-spin w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full mx-auto"></div><p class="text-zinc-500 mt-3">Escaneando...</p></div>';
+
+    try {
+      const maxItems = parseInt(document.getElementById('maxItems').value) || 20;
+      const budget = parseFloat(document.getElementById('budget').value) || 0.50;
+
+      if (simulationMode) {
+        await new Promise(r => setTimeout(r, 1500));
+        searchResults = generateFakeResults(maxItems);
+      } else {
+        const resp = await fetch('/api/run-scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: searchMode, input: query, maxItems: maxItems, budget_usd: budget, preferCheerio: true })
+        });
+        const data = await resp.json();
+        if (data.results) {
+          searchResults = data.results.map(r => ({
+            ...r,
+            velocity_per_hour: r.velocity_per_hour || r.vph || Math.floor((r.views || 0) / Math.max(r.hours_since || 1, 1)),
+            decision: r.decision || (r.velocity_per_hour > 5000 ? 'REPLICATE' : (r.velocity_per_hour > 2000 ? 'ANALYZE' : 'SKIP'))
+          }));
+        } else { searchResults = []; }
+      }
+      renderResults();
+      updateKPIs();
+      updateChart();
+      showToast(`${searchResults.length} resultados encontrados`, 'success');
+    } catch (err) {
+      showToast('Erro: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '⚡ BUSCAR VIRAIS';
+    }
+  }
+
+  function generateFakeResults(count) {
+    const results = [];
+    const authors = ['@trendmaster', '@viralqueen', '@contentpro', '@digitalcreator'];
+    const captions = ['Voce PRECISA ver isso!', 'O segredo que ninguem conta', 'Testei e olha o resultado...'];
+    for (let i = 0; i < count; i++) {
+      const views = Math.floor(Math.random() * 5000000) + 10000;
+      const hours = Math.floor(Math.random() * 72) + 1;
+      const vph = Math.floor(views / hours);
+      results.push({
+        id: 'sim_' + i,
+        author: authors[Math.floor(Math.random() * authors.length)],
+        caption: captions[Math.floor(Math.random() * captions.length)],
+        views: views,
+        velocity_per_hour: vph,
+        video_url: 'https://tiktok.com/sim/' + i,
+        decision: vph > 5000 ? 'REPLICATE' : (vph > 2000 ? 'ANALYZE' : 'SKIP')
+      });
+    }
+    return results.sort((a, b) => b.velocity_per_hour - a.velocity_per_hour);
+  }
+
+  function renderResults() {
+    const container = document.getElementById('resultsArea');
+    if (searchResults.length === 0) {
+      container.innerHTML = '<div class="text-center py-10 text-zinc-500">Nenhum resultado encontrado.</div>';
+      return;
+    }
+    container.innerHTML = searchResults.map(r => {
+      const chipClass = r.decision === 'REPLICATE' ? 'chip-hot' : (r.decision === 'ANALYZE' ? 'chip-warm' : 'chip-cold');
+      const chipText = r.decision === 'REPLICATE' ? '🔥 HOT' : (r.decision === 'ANALYZE' ? '📈 QUENTE' : '❄️ FRIO');
+      return `
+        <div class="p-4 glass rounded-xl result-card flex justify-between items-start gap-4 transition-all">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-1 rounded-full text-xs font-semibold ${chipClass}">${chipText}</span>
+              <span class="text-xs text-zinc-500">${r.author || ''}</span>
+            </div>
+            <p class="text-sm text-white truncate">${r.caption || 'Sem legenda'}</p>
+            <div class="flex items-center gap-3 mt-3">
+              ${r.decision !== 'SKIP' ? `<button onclick="createViralVideo('${r.id}')" class="px-3 py-1.5 rounded-lg btn-primary text-xs font-medium">CRIAR VIDEO</button>` : ''}
+              <button class="px-3 py-1.5 rounded-lg bg-black/30 border border-zinc-800 text-xs text-zinc-400">Analisar</button>
+            </div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="text-lg font-bold ${r.velocity_per_hour > 5000 ? 'text-emerald-400' : 'text-zinc-400'}">${formatNumber(r.velocity_per_hour)}</div>
+            <div class="text-xs text-zinc-500">VpH</div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function updateKPIs() {
+    document.getElementById('kpiReplicate').textContent = searchResults.filter(r => r.decision === 'REPLICATE').length;
+    document.getElementById('kpiAnalyze').textContent = searchResults.filter(r => r.decision === 'ANALYZE').length;
+    document.getElementById('kpiSkip').textContent = searchResults.filter(r => r.decision === 'SKIP').length;
+  }
+
+  function updateChart() {
+    if (!velocityChart || searchResults.length === 0) return;
+    const avgVph = searchResults.reduce((sum, r) => sum + r.velocity_per_hour, 0) / searchResults.length;
+    velocityChart.data.datasets[0].data = [avgVph * 0.7, avgVph * 0.85, avgVph, avgVph * 1.1, avgVph * 0.95, avgVph * 0.8];
+    velocityChart.update();
+  }
+
+  async function createShort(id) {
+    const result = searchResults.find(r => r.id === id);
+    if (!result) return;
+    showToast('Preparando...', 'info');
+    try {
+      if (simulationMode) {
+        await new Promise(r => setTimeout(r, 1000));
+        pendingData = { prompt: `Criar video viral: "${result.caption}"`, cost: 0.20 };
+      } else {
+        const resp = await fetch('/api/create_short_safe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ video_url: result.video_url, prefer_deepseek: true }) });
+        const data = await resp.json();
+        if (data.status !== 'ready_for_confirmation') { showToast('Erro ao preparar', 'error'); return; }
+        pendingData = { prompt: data.prompt_preview, cost: data.estimated_cost_usd };
+      }
+      document.getElementById('modalCost').textContent = '$' + pendingData.cost.toFixed(2);
+      document.getElementById('modalPrompt').value = pendingData.prompt || '';
+      document.getElementById('modalConfirm').classList.add('active');
+    } catch (err) { showToast('Erro: ' + err.message, 'error'); }
+  }
+
+  async function confirmGeneration() {
+    if (!pendingData) return;
+    const prompt = document.getElementById('modalPrompt').value.trim();
+    if (!prompt) { showToast('Prompt vazio!', 'error'); return; }
+    closeModal();
+    showToast('Gerando video...', 'info');
+    try {
+      if (simulationMode) {
+        await new Promise(r => setTimeout(r, 3000));
+        addToGallery({ url: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4', title: 'Video Simulado' });
+        showToast('Video gerado (simulacao)!', 'success');
+      } else {
+        const resp = await fetch('/api/create_short_confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: prompt, cost_limit: pendingData.cost + 0.1 }) });
+        const data = await resp.json();
+        if (data.status === 'completed' && data.video_url) {
+          dailySpent += pendingData.cost;
+          updateBudgetDisplay();
+          saveSettings();
+          addToGallery({ url: data.video_url, title: 'Video JADE' });
+          showToast('Video gerado com sucesso!', 'success');
+        } else { showToast('Erro na geracao', 'error'); }
+      }
+    } catch (err) { showToast('Erro: ' + err.message, 'error'); }
+    pendingData = null;
+  }
+
+  function addToGallery(video) {
+    let gallery = JSON.parse(localStorage.getItem('jadeVideos') || '[]');
+    gallery.unshift(video);
+    if (gallery.length > 10) gallery = gallery.slice(0, 10);
+    localStorage.setItem('jadeVideos', JSON.stringify(gallery));
+    loadGallery();
+  }
+
+  function loadGallery() {
+    const gallery = JSON.parse(localStorage.getItem('jadeVideos') || '[]');
+    const panel = document.getElementById('videoGalleryPanel');
+    const container = document.getElementById('videoGallery');
+    if (!panel || !container) return;
+    if (gallery.length === 0) { panel.style.display = 'none'; return; }
+    panel.style.display = 'block';
+    container.innerHTML = gallery.map(v => `<div class="relative rounded-lg overflow-hidden bg-black cursor-pointer group"><video src="${v.url}" class="w-full aspect-video object-cover" muted></video></div>`).join('');
+  }
+
+  async function clearGallery() { 
+    const confirmed = await showCostConfirm({
+      title: 'Limpar Galeria',
+      message: 'Todos os videos da galeria serao removidos. Esta acao nao pode ser desfeita.',
+      cost: 0
+    });
+    if (confirmed) { localStorage.removeItem('jadeVideos'); loadGallery(); showToast('Galeria limpa', 'info'); }
+  }
+
+  async function testAPIs() {
+    const apis = ['OpenAI', 'DeepSeek', 'MiniMax', 'Apify'];
+    apis.forEach(api => {
+      const el = document.getElementById('api' + api);
+      if (el) {
+        el.querySelector('div:first-child div').className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        el.querySelector('span:last-child').textContent = 'Testando...';
+      }
+    });
+    try {
+      const resp = await fetch('/api/health');
+      const data = await resp.json();
+      const statuses = { OpenAI: data.apis?.openai, DeepSeek: data.apis?.deepseek, MiniMax: data.apis?.minimax, Apify: data.apis?.apify };
+      apis.forEach(api => {
+        const el = document.getElementById('api' + api);
+        if (el) {
+          const ok = statuses[api];
+          el.querySelector('div:first-child div').className = 'w-2 h-2 rounded-full ' + (ok ? 'bg-emerald-400' : 'bg-red-400');
+          el.querySelector('span:last-child').textContent = ok ? 'Ativo' : 'Erro';
+          el.querySelector('span:last-child').className = 'text-xs ' + (ok ? 'text-emerald-400' : 'text-red-400');
+        }
+      });
+      const openaiOk = statuses.OpenAI;
+      document.getElementById('openaiStatus').innerHTML = `<div class="w-2 h-2 rounded-full ${openaiOk ? 'bg-emerald-400' : 'bg-red-400'}"></div><span class="${openaiOk ? 'text-emerald-400' : 'text-red-400'}">OpenAI: ${openaiOk ? 'Conectado' : 'Erro'}</span>`;
+    } catch (err) { console.error(err); }
+  }
+
+  function toggleSimMode() { simulationMode = document.getElementById('simModeHeader').checked; saveSettings(); showToast(simulationMode ? 'Modo simulacao ativado' : 'Modo real ativado', 'info'); }
+  function updateBudgetDisplay() {
+    const el = document.getElementById('dailySpent');
+    const bar = document.getElementById('budgetBar');
+    if (el) el.textContent = `$${dailySpent.toFixed(2)} / $${dailyLimit.toFixed(2)}`;
+    if (bar) bar.style.width = Math.min((dailySpent / dailyLimit) * 100, 100) + '%';
+  }
+  function loadSettings() {
+    const saved = localStorage.getItem('jadeSettings');
+    if (saved) { const s = JSON.parse(saved); simulationMode = s.simulationMode || false; dailyLimit = s.dailyLimit || 1.00; dailySpent = s.dailySpent || 0; const today = new Date().toDateString(); if (s.lastDate !== today) dailySpent = 0; }
+    const simCheckbox = document.getElementById('simModeHeader');
+    if (simCheckbox) simCheckbox.checked = simulationMode;
+    updateBudgetDisplay();
+  }
+  function saveSettings() { localStorage.setItem('jadeSettings', JSON.stringify({ simulationMode, dailyLimit, dailySpent, lastDate: new Date().toDateString() })); }
+  function closeModal() { document.getElementById('modalConfirm').classList.remove('active'); }
+  
+  let costModalResolve = null;
+  function showCostConfirm(options = {}) {
+    return new Promise((resolve) => {
+      costModalResolve = resolve;
+      const modal = document.getElementById('costConfirmModal');
+      document.getElementById('costModalTitle').textContent = options.title || 'Confirmar Acao';
+      document.getElementById('costModalMessage').textContent = options.message || 'Deseja continuar?';
+      document.getElementById('costModalAmount').textContent = '$' + (options.cost || 0).toFixed(3);
+      
+      const detailsDiv = document.getElementById('costModalDetails');
+      if (options.details) {
+        document.getElementById('costModalPreview').textContent = options.details;
+        detailsDiv.style.display = 'block';
+      } else {
+        detailsDiv.style.display = 'none';
+      }
+      
+      modal.style.display = 'flex';
+      
+      document.getElementById('costModalConfirm').onclick = () => {
+        modal.style.display = 'none';
+        if (costModalResolve) costModalResolve(true);
+      };
+      document.getElementById('costModalCancel').onclick = () => {
+        modal.style.display = 'none';
+        if (costModalResolve) costModalResolve(false);
+      };
+    });
+  }
+  
+  function showToast(msg, type = 'info') { const c = document.getElementById('toastContainer'); const t = document.createElement('div'); t.className = 'toast toast-' + type; t.textContent = msg; c.appendChild(t); setTimeout(() => t.remove(), 4000); }
+  function formatNumber(n) { if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M'; if (n >= 1000) return (n / 1000).toFixed(1) + 'K'; return n?.toString() || '0'; }
+  function exportResults() { if (searchResults.length === 0) { showToast('Nada para exportar', 'error'); return; } const csv = 'Autor,Legenda,Views,VpH,Decisao\n' + searchResults.map(r => `"${r.author}","${r.caption}",${r.views},${r.velocity_per_hour},${r.decision}`).join('\n'); const blob = new Blob([csv], { type: 'text/csv' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'jade-resultados.csv'; a.click(); showToast('Exportado com sucesso!', 'success'); }
+  function clearResults() { searchResults = []; renderResults(); updateKPIs(); showToast('Resultados limpos', 'info'); }
+
+  // ============ CRIAR VIDEO VIRAL - HANDLER ROBUSTO ============
+  let selectedVideo = null;
+  
+  async function createViralTask(selected) {
+    try {
+      let description = selected.prompt || "";
+      
+      // 1) Se vier URL -> analise primeiro
+      if (selected.video_url && !description) {
+        showLoader("Analisando video para gerar descricao...");
+        const resp = await fetch('/api/analyze_video', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ video_url: selected.video_url })
+        });
+        hideLoader();
+        if (!resp.ok) {
+          return showToast("Falha na analise do video.", 'error');
+        }
+        const job = await resp.json();
+        description = job.description || job.summary || "";
+        if (!description) {
+          return showToast("Descricao insuficiente gerada pela analise.", 'error');
+        }
+      }
+      
+      // 2) Estimar custo ANTES de confirmar
+      let est = { cost_usd: 0.35 };
+      try {
+        const costResp = await fetch('/api/estimate_cost', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: description, strategy: 'sora_jack' })
+        });
+        if (costResp.ok) {
+          est = await costResp.json();
+        }
+      } catch (e) {
+        console.warn("Erro ao estimar custo:", e);
+      }
+      
+      // 3) Modal de preview/confirm - SEMPRE MOSTRA ANTES DE GASTAR
+      const confirmed = await showCostConfirm({
+        title: 'Criar Video Viral',
+        message: 'Revise a descricao do video antes de confirmar a criacao.',
+        cost: est.cost_usd,
+        details: description
+      });
+      if (!confirmed) return;
+      
+      // 4) Enfileirar criacao SOMENTE apos confirmacao
+      showLoader("Enviando tarefa para criacao (sora_jack)...");
+      const createResp = await fetch('/api/sora_create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          prompt: description, 
+          meta: { origin: selected.video_url || selected.id } 
+        })
+      });
+      hideLoader();
+      
+      if (!createResp.ok) {
+        return showToast("Falha ao enfileirar criacao.", 'error');
+      }
+      
+      const res = await createResp.json();
+      
+      if (res.status === 'completed' && res.video_url) {
+        addToGallery({ url: res.video_url, title: 'Video JADE - ' + new Date().toLocaleString() });
+        dailySpent += res.cost_usd || 0.35;
+        updateBudgetDisplay();
+        saveSettings();
+        showToast("Video criado com sucesso!", 'success');
+      } else if (res.status === 'processing') {
+        showToast("Tarefa enviada. ID: " + res.task_id, 'info');
+      } else if (res.status === 'budget_exceeded') {
+        showToast("Limite diario de gastos atingido!", 'error');
+      } else {
+        showToast("Criado: " + (res.task_id || "OK"), 'success');
+      }
+      
+    } catch (err) {
+      hideLoader();
+      console.error(err);
+      showToast("Erro inesperado: " + (err.message || err), 'error');
+    }
+  }
+  
+  // Wrapper para chamar do resultado de busca
+  function createViralVideo(id) {
+    const result = searchResults.find(r => r.id === id);
+    if (!result) {
+      showToast("Resultado nao encontrado", 'error');
+      return;
+    }
+    createViralTask({
+      id: result.id,
+      video_url: result.video_url,
+      title: result.caption || result.title || '',
+      prompt: ''
+    });
+  }
+  
+  // Loader overlay
+  let loaderOverlay = null;
+  function showLoader(msg) {
+    if (!loaderOverlay) {
+      loaderOverlay = document.createElement('div');
+      loaderOverlay.className = 'fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50';
+      loaderOverlay.innerHTML = `
+        <div class="text-center">
+          <div class="w-12 h-12 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p id="loaderMsg" class="text-white text-lg">${msg}</p>
+        </div>
+      `;
+      document.body.appendChild(loaderOverlay);
+    } else {
+      document.getElementById('loaderMsg').textContent = msg;
+      loaderOverlay.style.display = 'flex';
+    }
+  }
+  
+  function hideLoader() {
+    if (loaderOverlay) {
+      loaderOverlay.style.display = 'none';
+    }
+  }
+
+  // ============ NAVEGACAO POR TABS ============
+  let currentTab = 'radar';
+  let chatSessionId = null;
+  
+  function switchTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+    
+    ['Gallery', 'Keywords', 'Agent', 'Tutorial'].forEach(p => {
+      const panel = document.getElementById('panel' + p);
+      if (panel) panel.style.display = 'none';
+    });
+    
+    if (tab === 'radar') {
+      return;
+    }
+    
+    const panelMap = { gallery: 'Gallery', keywords: 'Keywords', agent: 'Agent', tutorial: 'Tutorial' };
+    const panel = document.getElementById('panel' + panelMap[tab]);
+    if (panel) {
+      panel.style.display = tab === 'agent' ? 'flex' : 'block';
+      if (tab === 'gallery') refreshGalleryAPI();
+      if (tab === 'tutorial') loadTutorial();
+    }
+  }
+
+  // ============ GALERIA DE VIDEOS ============
+  async function refreshGalleryAPI() {
+    const grid = document.getElementById('galleryGrid');
+    grid.innerHTML = '<div class="col-span-full text-center py-8"><div class="w-8 h-8 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto"></div></div>';
+    
+    try {
+      const resp = await fetch('/api/videos');
+      const data = await resp.json();
+      
+      if (!data.videos || data.videos.length === 0) {
+        grid.innerHTML = `
+          <div class="text-center py-16 col-span-full">
+            <div class="text-5xl mb-4 opacity-30">🎬</div>
+            <p class="text-zinc-500">Nenhum video ainda.</p>
+            <p class="text-zinc-600 text-sm mt-1">Videos gerados aparecerao aqui</p>
+          </div>`;
+        return;
+      }
+      
+      grid.innerHTML = data.videos.map(v => `
+        <div class="video-card">
+          ${v.url ? `<video src="${v.url}" class="w-full h-full object-cover" muted></video>` : 
+                   `<div class="w-full h-full flex items-center justify-center text-4xl opacity-30">🎬</div>`}
+          <div class="video-overlay">
+            <span class="px-2 py-1 rounded-full text-xs ${v.status === 'completed' ? 'bg-emerald-500 text-black' : 'bg-amber-500 text-black'}">${v.status || 'pending'}</span>
+            <button onclick="replicateVideo('${v.id}')" class="px-4 py-2 rounded-lg btn-primary text-xs font-semibold">Replicar</button>
+            <button onclick="analyzeVideo('${v.id}')" class="px-4 py-2 rounded-lg glass text-xs text-white">Analisar</button>
+            <button onclick="deleteVideo('${v.id}')" class="text-xs text-red-400 hover:text-red-300">Deletar</button>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      grid.innerHTML = '<div class="col-span-full text-center text-red-400">Erro ao carregar galeria</div>';
+    }
+  }
+
+  async function replicateVideo(videoId) {
+    try {
+      const resp = await fetch('/api/videos/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ video_id: videoId, action: 'replicate', confirm_cost: false })
+      });
+      const data = await resp.json();
+      
+      if (data.requires_confirmation) {
+        const confirmed = await showCostConfirm({
+          title: 'Replicar Video',
+          message: 'Este video sera replicado com tratamento anti-deteccao.',
+          cost: data.estimated_cost_usd
+        });
+        if (!confirmed) return;
+        
+        const confirmResp = await fetch('/api/videos/action', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ video_id: videoId, action: 'replicate', confirm_cost: true })
+        });
+        const confirmData = await confirmResp.json();
+        showToast(`Video em fila! Job: ${confirmData.new_job_id}`, 'success');
+        dailySpent += confirmData.cost_spent_usd || 0.15;
+        updateBudgetDisplay();
+        saveSettings();
+      }
+    } catch (err) {
+      showToast('Erro: ' + err.message, 'error');
+    }
+  }
+
+  async function analyzeVideo(videoId) {
+    try {
+      const resp = await fetch('/api/videos/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ video_id: videoId, action: 'analyze', confirm_cost: false })
+      });
+      const data = await resp.json();
+      
+      if (data.requires_confirmation) {
+        const confirmed = await showCostConfirm({
+          title: 'Analisar Video',
+          message: 'O video sera analisado por IA para extrair insights e metricas.',
+          cost: data.estimated_cost_usd
+        });
+        if (!confirmed) return;
+        
+        const confirmResp = await fetch('/api/videos/action', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ video_id: videoId, action: 'analyze', confirm_cost: true })
+        });
+        const confirmData = await confirmResp.json();
+        alert(`Analise:\n\nViral Score: ${confirmData.analysis?.viral_score || '-'}\nHooks: ${(confirmData.analysis?.hooks_detected || []).join(', ')}\n\nRecomendacoes:\n${(confirmData.analysis?.recommendations || []).join('\n')}`);
+        dailySpent += confirmData.cost_spent_usd || 0.01;
+        updateBudgetDisplay();
+        saveSettings();
+      }
+    } catch (err) {
+      showToast('Erro: ' + err.message, 'error');
+    }
+  }
+
+  async function deleteVideo(videoId) {
+    const deleteConfirmed = await showCostConfirm({
+      title: 'Deletar Video',
+      message: 'Este video sera removido permanentemente.',
+      cost: 0
+    });
+    if (!deleteConfirmed) return;
+    try {
+      await fetch('/api/videos/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ video_id: videoId, action: 'delete' })
+      });
+      showToast('Video deletado', 'info');
+      refreshGalleryAPI();
+    } catch (err) {
+      showToast('Erro: ' + err.message, 'error');
+    }
+  }
+
+  // ============ GERADOR DE KEYWORDS ============
+  async function generateKeywords() {
+    const seed = document.getElementById('keywordSeed').value.trim();
+    if (!seed) { showToast('Digite uma palavra-semente', 'error'); return; }
+    
+    const category = document.getElementById('keywordCategory').value;
+    const count = parseInt(document.getElementById('keywordCount').value) || 10;
+    const resultsDiv = document.getElementById('keywordsResults');
+    
+    try {
+      const resp = await fetch('/api/keyword_gen', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ seed, category, count, confirm_cost: false })
+      });
+      const preview = await resp.json();
+      
+      if (preview.requires_confirmation) {
+        const confirmed = await showCostConfirm({
+          title: 'Gerar Keywords',
+          message: `Serao geradas ${count} keywords virais baseadas na sua palavra-semente.`,
+          cost: preview.estimated_cost_usd
+        });
+        if (!confirmed) return;
+      }
+      
+      resultsDiv.innerHTML = '<div class="text-center py-8"><div class="w-8 h-8 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto"></div><p class="text-zinc-500 mt-3">Gerando keywords...</p></div>';
+      
+      const confirmResp = await fetch('/api/keyword_gen', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ seed, category, count, confirm_cost: true })
+      });
+      const data = await confirmResp.json();
+      
+      if (data.keywords && data.keywords.length > 0) {
+        resultsDiv.innerHTML = data.keywords.map(k => `
+          <div class="keyword-card p-4 rounded-xl flex items-center justify-between">
+            <div>
+              <span class="text-white font-medium">${k.keyword}</span>
+              <div class="flex gap-3 mt-1">
+                <span class="text-xs text-zinc-500">Volume: ${k.search_volume}</span>
+                <span class="text-xs text-zinc-500">Competicao: ${k.competition}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center ${k.viral_potential >= 80 ? 'bg-emerald-500/20 text-emerald-400' : k.viral_potential >= 60 ? 'bg-blue-500/20 text-blue-400' : 'bg-zinc-500/20 text-zinc-400'}">
+                ${k.viral_potential}
+              </div>
+              <button onclick="copyKeyword('${k.keyword}')" class="p-2 rounded-lg glass text-xs">📋</button>
+            </div>
+          </div>
+        `).join('');
+        
+        dailySpent += data.cost_spent_usd || 0.005;
+        updateBudgetDisplay();
+        saveSettings();
+        showToast(`${data.keywords.length} keywords geradas!`, 'success');
+      } else {
+        resultsDiv.innerHTML = '<div class="text-center py-8 text-zinc-500">Nenhuma keyword gerada</div>';
+      }
+    } catch (err) {
+      resultsDiv.innerHTML = '';
+      showToast('Erro: ' + err.message, 'error');
+    }
+  }
+
+  function copyKeyword(kw) {
+    navigator.clipboard.writeText(kw);
+    showToast('Keyword copiada!', 'success');
+  }
+
+  // ============ AGENT CHAT ============
+  async function sendAgentChat() {
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+    if (!message) return;
+    
+    const useAuron = document.getElementById('useAuron').checked;
+    const messagesDiv = document.getElementById('chatMessages');
+    
+    messagesDiv.innerHTML += `<div class="chat-msg chat-user">${message}</div>`;
+    input.value = '';
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    
+    try {
+      const resp = await fetch('/api/agent/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, session_id: chatSessionId, use_auron: useAuron, confirm_cost: false })
+      });
+      const preview = await resp.json();
+      
+      if (preview.requires_confirmation) {
+        chatSessionId = preview.session_id;
+        const confirmed = await showCostConfirm({
+          title: 'Enviar Mensagem',
+          message: useAuron ? 'Sua mensagem sera refinada com IA avancada antes de enviar.' : 'Sua mensagem sera processada pela IA.',
+          cost: preview.estimated_cost_usd
+        });
+        if (!confirmed) {
+          messagesDiv.innerHTML += `<div class="chat-msg chat-agent text-zinc-500 italic">Mensagem cancelada</div>`;
+          return;
+        }
+      }
+      
+      messagesDiv.innerHTML += `<div class="chat-msg chat-agent"><div class="w-4 h-4 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></div></div>`;
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      
+      const confirmResp = await fetch('/api/agent/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, session_id: chatSessionId, use_auron: useAuron, confirm_cost: true })
+      });
+      const data = await confirmResp.json();
+      
+      messagesDiv.lastChild.remove();
+      
+      let responseHtml = data.response || 'Sem resposta';
+      if (data.auron_brief) {
+        responseHtml = `<div class="text-xs text-emerald-400 mb-2 pb-2 border-b border-emerald-500/20">🔮 AURON: ${data.auron_brief.substring(0, 100)}...</div>` + responseHtml;
+      }
+      
+      messagesDiv.innerHTML += `<div class="chat-msg chat-agent">${responseHtml}</div>`;
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      
+      chatSessionId = data.session_id;
+      dailySpent += data.cost_spent_usd || 0.01;
+      updateBudgetDisplay();
+      saveSettings();
+    } catch (err) {
+      messagesDiv.innerHTML += `<div class="chat-msg chat-agent text-red-400">Erro: ${err.message}</div>`;
+    }
+  }
+
+  // ============ TUTORIAL ============
+  async function loadTutorial() {
+    const stepsDiv = document.getElementById('tutorialSteps');
+    const tipsDiv = document.getElementById('tutorialTips');
+    
+    try {
+      const resp = await fetch('/api/tutorial');
+      const data = await resp.json();
+      
+      stepsDiv.innerHTML = data.steps.map((step, i) => `
+        <div class="tutorial-step">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold flex-shrink-0">${step.id}</div>
+            <div class="flex-1">
+              <h4 class="font-semibold text-white mb-1">${step.title}</h4>
+              <p class="text-sm text-zinc-400 mb-2">${step.description}</p>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-emerald-400">👉 ${step.action}</span>
+              </div>
+              ${step.warning ? `<div class="mt-2 text-xs text-amber-400">⚠️ ${step.warning}</div>` : ''}
+              ${step.tip ? `<div class="mt-2 text-xs text-blue-400">💡 ${step.tip}</div>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      
+      tipsDiv.innerHTML = data.tips.map(tip => `
+        <div class="flex items-start gap-2 text-sm text-zinc-400">
+          <span class="text-emerald-400">✓</span>
+          <span>${tip}</span>
+        </div>
+      `).join('');
+    } catch (err) {
+      stepsDiv.innerHTML = '<div class="text-center text-red-400">Erro ao carregar tutorial</div>';
+    }
+  }
+
+  // ============ MODAL DE CUSTO APRIMORADO ============
+  let pendingCostAction = null;
+  
+  function showCostModal(action, cost, details, onConfirm) {
+    pendingCostAction = onConfirm;
+    document.getElementById('modalCost').textContent = '$' + cost.toFixed(2);
+    document.getElementById('modalPrompt').value = details || '';
+    document.getElementById('modalConfirm').classList.add('active');
+  }
+
+  // Override initDashboard to load tutorial on first visit
+  const originalInitDashboard = initDashboard;
+  initDashboard = function() {
+    originalInitDashboard();
+    const firstVisit = !localStorage.getItem('jadeFirstVisit');
+    if (firstVisit) {
+      localStorage.setItem('jadeFirstVisit', 'done');
+      setTimeout(() => switchTab('tutorial'), 500);
+    }
+  };
+
+  function refreshGalleryAPI() {
+    loadGallery();
+  }
+
+  function openVideoModal() {
+    document.getElementById('videoModal').classList.add('active');
+  }
+  
+  function closeVideoModal() {
+    document.getElementById('videoModal').classList.remove('active');
+  }
+  
+  function openCopyModal() {
+    document.getElementById('copyModal').classList.add('active');
+    document.getElementById('copyAuron').addEventListener('change', updateCopyCost);
+  }
+  
+  function closeCopyModal() {
+    document.getElementById('copyModal').classList.remove('active');
+  }
+  
+  function updateCopyCost() {
+    const useAuron = document.getElementById('copyAuron').checked;
+    const cost = useAuron ? '~$0.012' : '~$0.01';
+    document.getElementById('copyCostDisplay').textContent = cost;
+  }
+  
+  async function generateVideo() {
+    const description = document.getElementById('videoDescription').value.trim();
+    const style = document.getElementById('videoStyle').value;
+    const duration = document.getElementById('videoDuration').value;
+    const hashBust = document.getElementById('videoHashBust').checked;
+    
+    if (!description) {
+      showToast('Digite uma descricao para o video', 'error');
+      return;
+    }
+    
+    closeVideoModal();
+    showToast('Gerando video... isso pode levar alguns minutos', 'info');
+    
+    try {
+      const resp = await fetch('/api/generate/video', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: description,
+          style: style,
+          duration: parseInt(duration),
+          hash_bust: hashBust,
+          confirm_cost: true
+        })
+      });
+      
+      const data = await resp.json();
+      
+      if (data.error) {
+        showToast('Erro: ' + data.error, 'error');
+      } else if (data.simulated) {
+        showToast('Modo simulado: Video seria gerado com sucesso', 'success');
+      } else {
+        showToast('Video gerado com sucesso!', 'success');
+        dailySpent += data.cost_spent_usd || 0.20;
+        updateBudgetDisplay();
+        loadGallery();
+      }
+    } catch (err) {
+      showToast('Erro: ' + err.message, 'error');
+    }
+  }
+  
+  let lastGeneratedCopy = '';
+  
+  async function generateCopy() {
+    const product = document.getElementById('copyProduct').value.trim();
+    const copyType = document.getElementById('copyType').value;
+    const tone = document.getElementById('copyTone').value;
+    const audience = document.getElementById('copyAudience').value.trim();
+    const useAuron = document.getElementById('copyAuron').checked;
+    
+    if (!product) {
+      showToast('Digite o produto ou servico', 'error');
+      return;
+    }
+    
+    closeCopyModal();
+    showToast('Gerando copy...', 'info');
+    
+    try {
+      const resp = await fetch('/api/generate/copy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          product: product,
+          copy_type: copyType,
+          tone: tone,
+          audience: audience,
+          use_auron: useAuron,
+          confirm_cost: true
+        })
+      });
+      
+      const data = await resp.json();
+      
+      if (data.error) {
+        showToast('Erro: ' + data.error, 'error');
+      } else {
+        lastGeneratedCopy = data.copy || data.response || 'Copy gerada com sucesso';
+        document.getElementById('copyResultContent').textContent = lastGeneratedCopy;
+        document.getElementById('copyResultModal').classList.add('active');
+        
+        dailySpent += data.cost_spent_usd || 0.01;
+        updateBudgetDisplay();
+        showToast('Copy gerada!', 'success');
+      }
+    } catch (err) {
+      showToast('Erro: ' + err.message, 'error');
+    }
+  }
+  
+  function closeCopyResult() {
+    document.getElementById('copyResultModal').classList.remove('active');
+  }
+  
+  function copyCopyResult() {
+    navigator.clipboard.writeText(lastGeneratedCopy);
+    showToast('Copy copiada!', 'success');
+  }
+</script>
+<script src="/static/js/interactive_search.js"></script>
+<script src="/static/js/gallery_loader.js"></script>
+<script src="/static/js/agent_chat.js"></script>
+</body>
+</html>

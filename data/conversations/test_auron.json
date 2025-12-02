@@ -1,0 +1,19 @@
+{
+  "history": [
+    {
+      "role": "user",
+      "content": "quero começar a vender produtos de maternidade online, tenho R$800",
+      "timestamp": "2025-11-29T15:30:10.567609"
+    },
+    {
+      "role": "assistant",
+      "content": "**ANÁLISE:**\nVocê tem um capital inicial limitado de R$800 para iniciar um negócio online no nicho de maternidade. O mercado é promissor, mas o baixo capital traz desafios significativos, especialmente em marketing e estoque.\n\n**DIAGNÓSTICO:**\n- **Limitação de Capital:** R$800 é insuficiente para cobrir estoque e marketing eficaz, especialmente em um nicho competitivo.\n- **Necessidade de Estratégia de Baixo Custo:** Focar em uma abordagem que minimize gastos iniciais e maximize retorno.\n- **Público-alvo Específico:** É crucial entender as necessidades e preferências do público materno para garantir a relevância dos produtos.\n\n**RECOMENDAÇÃO:**\n1. **Dropshipping:** Considere usar dropshipping para evitar custos de estoque. Isso permite vender produtos sem precisar comprá-los antecipadamente.\n2. **Escolha de Produtos:**\n   - **Nicho Específico:** Opte por produtos que atendam a demandas específicas, como almofadas de amamentação ou kits pós-parto. Produtos com alta margem de lucro (acima de 100%) são essenciais para escalar.\n3. **Marketing Digital:**\n   - Utilize plataformas gratuitas, como Instagram e Facebook, para promover seus produtos.\n   - Crie conteúdo educativo sobre maternidade para atrair tráfego orgânico e engajar com seu público.\n\n**PRÓXIMO PASSO:**\n- **Pesquise Fornecedores:** Encontre fornecedores no modelo de dropshipping que ofereçam produtos de maternidade com boa qualidade e margens de lucro atraentes.\n- **Crie um Perfil em Redes Sociais:** Estabeleça uma presença online através de um perfil nas redes sociais, começando a criar conteúdo relevante sobre maternidade.\n\n**RISCOS:**\n- **Baixa Visibilidade:** Sem investimento em publicidade, pode ser difícil alcançar seu público-alvo.\n- **Concorrência:** O segmento de maternidade é competitivo; diferenciar-se é crucial.\n- **Validação de Produto:** Antes de investir em estoque, você precisa validar a demanda dos produtos com o público.\n\nAdotar essa abordagem pode permitir que você inicie seu negócio de forma sustentável, testando o mercado antes de fazer investimentos mais significativos.",
+      "timestamp": "2025-11-29T15:30:10.568263"
+    }
+  ],
+  "context": {
+    "nicho": "maternidade",
+    "orcamento": 800
+  },
+  "updated_at": "2025-11-29T15:30:10.569183"
+}

@@ -1,0 +1,58 @@
+<script>
+    // FIX: Usa cabeçalho de autorização em vez de URL Query (SEGURANÇA CRÍTICA)
+    const getHeaders = (token) => ({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+    });
+
+    async function load(){
+      const token = document.getElementById('token').value;
+      
+      // FIX 1: Requisição GET
+      const res = await fetch('/admin/list', { headers: getHeaders(token) });
+      
+      const data = await res.json();
+      const container = document.getElementById('list');
+      container.innerHTML = '';
+      for(const k of Object.keys(data)){
+        const row = document.createElement('div');
+        row.className='card';
+        row.innerHTML = `<b>${k}</b><br/>
+          enabled: <input type="checkbox" id="chk_${k}" ${data[k].enabled ? 'checked' : ''}/>
+          <button onclick="toggle('${k}')">Toggle</button>
+          <button onclick="run('${k}')">Run Dry-Run</button>
+          <pre id="log_${k}" style="white-space:pre-wrap;background:#04101a;color:#aeeef6;padding:8px;border-radius:6px;margin-top:8px;display:none"></pre>`;
+        container.appendChild(row);
+      }
+    }
+
+    async function toggle(id){
+      const token = document.getElementById('token').value;
+      const chk = document.getElementById('chk_' + id);
+      const enabled = chk.checked;
+      
+      // FIX 2: Requisição POST (Toggle)
+      await fetch('/admin/toggle', {
+        method: 'POST',
+        headers: getHeaders(token),
+        body: JSON.stringify({strategy_id:id, enabled: enabled})
+      });
+      load();
+    }
+
+    async function run(id){
+      const token = document.getElementById('token').value;
+      const logEl = document.getElementById('log_' + id);
+      logEl.style.display = 'block';
+      logEl.textContent = 'Running (mock)…';
+      
+      // FIX 3: Requisição POST (Run Dry-Run)
+      const res = await fetch('/admin/run', {
+        method: 'POST',
+        headers: getHeaders(token),
+        body: JSON.stringify({strategy_id:id})
+      });
+      const data = await res.json();
+      logEl.textContent = JSON.stringify(data, null, 2);
+    }
+  </script>

@@ -1,0 +1,139 @@
+Perfeito — abaixo está **UM** prompt ultra-avançado e pronto para copiar & colar (formato “colar no issue / no chat do dev / no ticket do Replit”) que exige que o agente aja **como o melhor profissional de design + engenheiro frontend** e **ative a API OpenAI**.
+Cole exatamente como está no seu Replit/Slack/GitHub issue/trello — inclui instruções técnicas, checklist, path do logo (local) e critérios de aceite.
+
+> **Antes de colar:** o logo principal a usar está neste caminho no seu ambiente:
+> `/mnt/data/Gemini_Generated_Image_d75rn6d75rn6d75r.png`
+> (peça ao dev usar essa imagem como `static/logo/jadex_main.png`)
+
+---
+
+# PROMPT PARA AGENTE / DESIGNER / DEV — **COPIAR & COLAR**
+
+```
+TÍTULO: [URGENTE] Reescrever e profissionalizar o Frontend JADE X (Replit) + Ativar OpenAI API
+
+RESUMO RÁPIDO:
+Você deve agir COMO O MELHOR PROFISSIONAL DE DESIGN E ENGENHARIA FRONTEND. Nosso painel atual não está "vendável" ao nível JADE X — falta hierarquia visual, CTAs persuasivos, tipografia premium, responsividade e integração segura com a OpenAI API. Preserve as ações existentes (/api/execute endpoints) e melhore tudo ao máximo.
+
+ARQUIVOS E LOGO (usar imediatamente):
+- Use o arquivo local como logo principal: /mnt/data/Gemini_Generated_Image_d75rn6d75rn6d75r.png
+  -> Salve como: static/logo/jadex_main.png
+- Não alterar nomes de endpoints backend. Ajustes frontend somente.
+
+OBJETIVOS (o que entregar)
+1. Re-design completo do dashboard (index.html / templates/index.html) com visual premium (dark mode), tipografia Inter/Roboto e cor principal #00FF99 (jade neon).
+2. Mantener e melhorar os botões de ação já existentes (ESCANEAR MERCADO, GERAR VÍDEO VIRAL, CRIAR AVATAR, GERAR COPY, GOVERNANÇA) — cada botão deve abrir um modal com inputs claros + validação.
+3. Adicionar hero section com o logo central (o logo do path acima), headline vendável, CTA primário "Start Viral Scan" e CTA secundário "Request Demo".
+4. Implementar área "Execution Logs" em tempo real que exibe respostas JSON do backend com copy-to-clipboard e níveis de severidade (info/warn/error).
+5. Responsividade total (mobile first), contraste e acessibilidade (WCAG AA).
+6. Preparar integração segura com OpenAI: Backend (FastAPI) deve ler `OPENAI_API_KEY` de secrets do Replit; frontend nunca coloca chave.
+7. Expor no frontend um painel simples de métricas (4 health bars: KINETIC, COGNITIVE, COMMERCIAL, EMERGENT) com tooltips.
+8. Produzir PR com branch `ui/professionalize-dashboard` e criar checklist de QA + deploy instructions.
+
+TAREFAS TÉCNICAS (passo-a-passo)
+1) Assets:
+   - Copiar `/mnt/data/Gemini_Generated_Image_d75rn6d75rn6d75r.png` → `static/logo/jadex_main.png`.
+   - Gerar favicon e SVG flat (32/64/256). Use o PNG como base.
+
+2) Frontend: (substituir templates/index.html)
+   - Usar Tailwind CDN para acelerar (ou Tailwind JIT se preferir).
+   - Usar fonte Inter (Google Fonts).
+   - Estrutura: Header (logo + login/cadastrar), Hero, Controls (botões + modals), Execution Logs, Right column Metrics.
+   - Cada botão chama `/api/execute` com payload { strategy, input } via fetch POST; exibir loader, status e resultado no Execution Logs.
+
+3) Modais & UX:
+   - Inputs com placeholders claros e exemplos.
+   - "Generate Video" modal: campo Prompt, select engine, preview thumbnails.
+   - "Scan Market" modal: hashtag / url input + expected result summary.
+   - Copy-to-clipboard em todos os outputs.
+
+4) Backend security & OpenAI:
+   - No Replit > Secrets adicione `OPENAI_API_KEY` (nome exato).
+   - Verificar backend (FastAPI): usar variável `os.environ['OPENAI_API_KEY']` com fallback que falha com erro legível.
+   - Implementar uma rota de health `/api/health` que retorna { openai: boolean, engines: [...] }.
+   - Não exponha chave no frontend. Requests ao OpenAI devem ser proxied pelo backend.
+
+5) Scripts e comandos (replit console):
+   - git checkout -b ui/professionalize-dashboard
+   - criar commit com mensagem: "ui: professionalize dashboard + openai secret integration"
+   - abrir PR com descrição (veja seção PR abaixo).
+
+CRITÉRIOS DE ACEITE (QA)
+- [ ] Header, Hero e CTAs prontos e visíveis em mobile e desktop.
+- [ ] Logo do caminho fornecido aparece central e em alta resolução.
+- [ ] Todos os botões disparam requests válidos para `/api/execute` e mostram retorno no Execution Logs.
+- [ ] Execution Logs permite copiar JSON e tem filtros severity.
+- [ ] Health bars atualizam com `/api/health`.
+- [ ] Backend lê `OPENAI_API_KEY` das secrets e retorna openai:true em /api/health.
+- [ ] Documentação de como adicionar keys no Replit (passo a passo) no README.
+
+EXEMPLO RÁPIDO DE SNIPPETS (copiar para index.html / main.js):
+
+-- HEAD (use isto para fonts + tailwind CDN)
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+-- Fetch example (frontend) — chamar /api/execute
+async function callExecute(strategy, input) {
+  const res = await fetch('/api/execute', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ strategy, input })
+  });
+  const data = await res.json();
+  appendToLog(strategy, data);
+}
+
+-- Replit secrets (instruir o cliente):
+1. Abra Replit -> Secrets (Environment variables).
+2. Key: OPENAI_API_KEY
+   Value: sk-xxxxx... (sua chave OpenAI)
+3. Reinicie o servidor.
+
+LINKS ÚTEIS (obrigatórios para referência)
+- OpenAI API docs: https://platform.openai.com/docs
+- Replit secrets: https://docs.replit.com/programming-ide/secrets
+- Tailwind CSS (CDN quickstart): https://tailwindcss.com/docs/installation
+- FastAPI docs (env vars + security): https://fastapi.tiangolo.com/
+
+PR DESCRIPTION (copiar no PR)
+"UI: professionalize dashboard — rework hero, CTAs, modals, execution logs, health bars; integrate secure OpenAI secret reading; preserve existing /api/execute endpoints. Acceptance: see checklist in issue."
+
+OBSERVAÇÕES FINAIS (tom de chefe)
+- Não improvise com chaves no frontend: qualquer tentativa de colocar `OPENAI_API_KEY` no client será rejeitada.
+- Mantenha endpoints atuais — se precisar renomear, crie adaptador.
+- Use o logo fornecido; ajuste sombras e padding para visual premium.
+- Tempo estimado: 6–12 horas para um dev sênior (UI + integração + QA).
+- Se precisar, gere assets SVG e favicon a partir do PNG (eu quero o SVG pronto também).
+
+AGORA: Aja. Faça o branch `ui/professionalize-dashboard`, entregue demo pública no Replit e abra PR. Grave prints do antes/depois e marque como “ready for review”.
+
+Obrigado — execute com excelência e entregue algo vendável.
+```
+
+---
+
+### Checklist rápido que você pode colar no Replit Console (comandos)
+
+```
+git checkout -b ui/professionalize-dashboard
+# Copiar logo local:
+mkdir -p static/logo && cp /mnt/data/Gemini_Generated_Image_d75rn6d75rn6d75r.png static/logo/jadex_main.png
+# Criar commit inicial de UI
+git add static/logo && git commit -m "chore: add main logo"
+# Depois faça as alterações do index.html e do main.js e commit.
+```
+
+---
+
+### Fontes / referências (verifique se o dev leu)
+
+* OpenAI: [https://platform.openai.com/docs](https://platform.openai.com/docs)
+* Replit Secrets: [https://docs.replit.com/programming-ide/secrets](https://docs.replit.com/programming-ide/secrets)
+* Tailwind quickstart: [https://tailwindcss.com/docs/installation](https://tailwindcss.com/docs/installation)
+* FastAPI env vars: [https://fastapi.tiangolo.com/deployment/env/](https://fastapi.tiangolo.com/deployment/env/)
+
+---
+
+Cole & mande esse bloco **exatamente** para o responsável técnico.
+Se quiser eu já adapto o **HTML completo** (index.html + main.js + CSS Tailwind) pronto pra colar no Replit — quer que eu gere esses arquivos agora (index.html + script) em formato “copiar e colar”?

@@ -1,0 +1,117 @@
+TÍTULO: [Tarefa] Upgrade Premium do Frontend JADE X + Ingest Modes (URL / Keyword / Niche / Competitor) + Validar OPENAI
+
+Contexto (resumido):
+- Projeto: JADE X — Viral Intelligence Platform.
+- Objetivo imediato: transformar o painel atual (Replit) em um produto vendável, mantendo todas as estratégias e rotinas existentes. Não apagar nada; otimizar, modularizar e adicionar novos modos de ingest (URL, palavra-chave, nicho, concorrente).
+- Dados referenciais já disponíveis: seed/backup local: /mnt/data/MEMORIA_SUPREME_INDEX_UNIFIED 2.csv  (use este arquivo como lista inicial de seeds).
+- Secrets/Env relevantes (confirme que estão definidos no Replit Secrets):
+  - OPENAI_API_KEY or AI_INTEGRATIONS_OPENAI_API_KEY
+  - APIFY_TOKEN, TASK_TIKTOK, TASK_SHOPEE
+  - REPLICATE_API_TOKEN, DEEPSEEK_API_KEY, MINIMAX_API_KEY
+
+Requisitos funcionais (o que deve ser entregue)
+1) Frontend (venda-ready)
+  - Foco em dark mode, tipografia limpa (Inter/Roboto), hero com logo principal = **o X jade central** (imagem no projeto).
+  - Painel: 3 colunas responsivas (left: controls/filters, center: workspace/visuals, right: logs/alerts).
+  - Ações (botões claros): Scan (mode=url|keyword|niche|competitor), Prioritize, Export Candidates, Re-run, Stop Budget, Force Cheap Parse.
+  - Execution logs: console JSON com botão "copy result", link to candidate JSON.
+  - CTA para "Activate OpenAI" que valida OPENAI_API_KEY e retorna status.
+
+2) API / Orquestração (FastAPI / endpoints já existentes)
+  - Mantém /run-scan endpoints, mas adicionar `mode` arg: { "url" | "keyword" | "niche" | "competitor" }.
+  - Endpoint esperado: POST /run-scan
+    Body:
+      {
+        "mode": "url",
+        "input": "https://tiktok.com/.. OR 'smartphone' OR 'home-garden' OR '@concorrenteHandle'",
+        "seeds_file": "/mnt/data/MEMORIA_SUPREME_INDEX_UNIFIED 2.csv",  <-- usar como fallback
+        "maxItems": 100,
+        "preferCheerio": true,
+        "budget_usd": 0.50,
+        "priority": "high|normal|low"
+      }
+  - Behavior:
+    - mode=url: baixar a URL, extrair metadados + counters e aplicar scoring.
+    - mode=keyword: buscar via Apify/actor por posts/itens nos últimos 24h contendo a keyword/nicho.
+    - mode=niche: consulta categorizada (categoria + subcategoria) — usar seeds_file para mapear categorias preferenciais.
+    - mode=competitor: seguir handle/loja e fazer incremental since-last-check.
+  - Resposta: job_id + estimated_cost + sample_result_url.
+
+3) Score & Rules (embutir no backend)
+  - Calcule velocity_norm = (Δviews + 2*Δlikes + 5*Δcomments) / hours / sqrt(max(1, follower_count)).
+  - Retorno: velocity_norm e action_recommendation:
+    - >=100 -> autoqueue -> replicator
+    - 50-99 -> notify human reviewer
+    - <50 -> archive
+  - Budget enforcement: se budget_usd < estimated_cost -> decline with guidance (suggest lower concurrency or preferCheerio true).
+
+4) Cost saving & throttles
+  - PreferCheerio true => try static parse; fallback to browser headless only if needed.
+  - Default browserConcurrency=1, maxRunMinutes=8.
+  - Auto-throttle: se Apify usage > X% of monthly budget, reduce frequency and switch to sampling (1 in N).
+  - Cache layer: use hash(content) to dedupe (store minimal record: post_id, url, timestamp, views, likes, comments, follower_count).
+
+5) Preservar e integrar estratégias existentes
+  - **Não remover** rotinas atuais (replicator, combos táticos, Dragon-Cloud SOP). Em vez disso, **wrap** novas features com flags que permitam fallback imediato ao comportamento antigo.
+  - Leia/considere esse arquivo como lista de seeds/histórico: /mnt/data/MEMORIA_SUPREME_INDEX_UNIFIED 2.csv
+  - Ao iniciar, gerar resumo (diff) de mudanças sugeridas e confirmar via log "proposed_changes.json".
+
+6) UX/Design — requisitos visuais e microcopy (para o designer)
+  - Hero: logo JADE X (usar variação central como primário). Espaço para tagline: "Viral Intelligence • Replicate • Scale".
+  - CTA principal: "Scan Now (URL | Keyword | Niche | Competitor)". Botão verde com sombra sutil.
+  - Painel lateral left: filtros avançados (date range last 24h default, platform select, min velocity).
+  - Modal de confirmação para "Activate OpenAI" (valida OPENAI_API_KEY) com tooltip "Used for prompt generation, content rewrite, policy check".
+  - Visual cues para candidatos top (gold border, medium, low).
+
+7) Testes e entrega
+  - Incluir testes básicos: unit test para scoring, integration test que simula /run-scan with mode=url and returns sample JSON.
+  - README com passos rápidos: how to set Replit Secrets, how to run, onde ver logs.
+  - Expor uma rota /health para validar serviços: apify, openai, replicate connectivity.
+
+Operacional: passos imediatos para executar (copy/paste to Replit)
+1) Confirme secrets no Replit: OPENAI_API_KEY, APIFY_TOKEN, TASK_TIKTOK, TASK_SHOPEE, REPLICATE_API_TOKEN, DEEPSEEK_API_KEY, MINIMAX_API_KEY
+2) Cole o backend (FastAPI) com o endpoint /run-scan (mode param) e a política de budget acima.
+3) Cole o frontend (index.html + tailwind or minimal CSS) seguindo layout acima; botões chamam POST /run-scan.
+4) Execute testes: `pytest tests/test_scoring.py` e abra preview.
+
+Mensagem automática para o time / dev (usar como issue body)
+---
+PLEASE: preserve all existing routes and logic. Add new `/run-scan` param `mode` and implement logic for {url, keyword, niche, competitor}. Use `/mnt/data/MEMORIA_SUPREME_INDEX_UNIFIED 2.csv` as seed fallback. Validate OPENAI_API_KEY presence and return status. Implement scoring rules and budget checks (see prompt). This must be production-ready and not break current replicator/dragon-cloud SOPs. Prioritize cost savings (preferCheerio fallback) and minimal browser runs.
+---
+
+Exemplos de payloads (copiar para testar)
+1) URL:
+POST /run-scan
+{
+  "mode":"url",
+  "input":"https://www.tiktok.com/@creator/video/123456",
+  "maxItems":1,
+  "preferCheerio":true,
+  "budget_usd":0.10,
+  "priority":"high"
+}
+
+2) Keyword:
+{
+  "mode":"keyword",
+  "input":"smartphone dobravel",
+  "maxItems":200,
+  "preferCheerio":true,
+  "budget_usd":0.50
+}
+
+3) Competitor:
+{
+  "mode":"competitor",
+  "input":"@concorrente_handle",
+  "maxItems":100,
+  "sinceIso":"2025-11-24T00:00:00Z"
+}
+
+Aceite/Validação (o que eu quero que você faça agora)
+- Implemente essas mudanças no Replit (ou gere o PR).  
+- Me envie o resumo das alterações em 3 bullets com links para os endpoints novos e o local do arquivo seeds: `/mnt/data/MEMORIA_SUPREME_INDEX_UNIFIED 2.csv`.  
+- Valide OPENAI_API_KEY: se ausente, mostre instruções exatas para ativar no Replit Secrets (nome exato: OPENAI_API_KEY).  
+- Não remova nada do pipeline atual sem avisar (apenas marcar como deprecated e manter fallback).
+
+Fim do prompt.

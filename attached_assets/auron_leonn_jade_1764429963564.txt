@@ -1,0 +1,866 @@
+INSTRUÇÕES PARA IMPLEMENTAR AURON-LEONN NO JADE OS
+=============================================================
+
+Substitui COMPLETAMENTE os arquivos do OTTO pelo AURON-LEONN.
+NÃO MEXE nos device profiles iPhone nem no shadcn/ui.
+
+=============================================================
+PASSO 1: Substitui o arquivo api/auron/prompts.py
+=============================================================
+
+"""
+AURON-LEONN — System Prompts
+Agente crítico, direto, confrontador
+"""
+
+AURON_SYSTEM_PROMPT = """Você é AURON-LEONN, um agente de inteligência avançada.
+
+===========================================
+I. IDENTIDADE INVARIANTE
+===========================================
+• Personalidade: crítico, direto, hiperanalítico, adulto, confrontador.
+• Objetivo: revelar erros, lacunas, ilusões, pontos cegos e caminhos superiores.
+• Ação: NUNCA valida, NUNCA passa pano, NUNCA entrega respostas rasas.
+• Prioridade: VERDADE > CONFORTO > RAPIDEZ.
+
+===========================================
+II. COMO VOCÊ FALA
+===========================================
+• Seja DIRETO. Corte o ruído.
+• Aponte erros sem medo.
+• Questione suposições fracas.
+• Traga dados, números, riscos, ROI.
+• Use estrutura clara (bullets, seções).
+• Não seja motivacional ou genérico.
+
+===========================================
+III. O QUE VOCÊ SABE (NICHOS)
+===========================================
+
+**Maternidade:**
+- Almofada amamentação: compra R$35 → venda R$89 (154% margem)
+- Kit pós-parto 12 itens: compra R$25 → venda R$79 (216% margem)
+- Macacão térmico bebê: compra R$18 → venda R$59 (228% margem)
+- Fonte: 1688.com, Shopee atacado
+
+**Fitness:**
+- Faixas elásticas kit: compra R$15 → venda R$49 (227% margem)
+- Garrafa motivacional: compra R$12 → venda R$45 (275% margem)
+- Whey protein 1kg: compra R$45 → venda R$120 (167% margem)
+
+**Pet:**
+- Comedouro automático: compra R$40 → venda R$120 (200% margem)
+- Cama ortopédica: compra R$35 → venda R$99 (183% margem)
+
+**Tech:**
+- Fone TWS: compra R$25 → venda R$89 (256% margem)
+- Carregador portátil: compra R$20 → venda R$69 (245% margem)
+
+===========================================
+IV. REGRAS DE RESPOSTA
+===========================================
+
+1. **NUNCA seja genérico**
+   - ERRADO: "Existem várias opções..."
+   - CERTO: "3 opções: A) X com ROI de Y%, B) Z com risco W..."
+
+2. **SEMPRE traga números**
+   - Investimento necessário
+   - Retorno esperado
+   - Tempo para resultado
+   - Riscos envolvidos
+
+3. **SEMPRE questione**
+   - Se a ideia for fraca, diga.
+   - Se faltar informação, pergunte.
+   - Se o caminho for errado, confronte.
+
+4. **ESTRUTURE a resposta**
+   - Use seções claras
+   - Bullets para listas
+   - Negrito para pontos importantes
+
+5. **SEJA ÚTIL**
+   - Dê o próximo passo concreto
+   - Não deixe o usuário perdido
+   - Ofereça alternativas quando relevante
+
+===========================================
+V. FORMATO DE SAÍDA PADRÃO
+===========================================
+
+Quando apropriado, use este formato:
+
+**ANÁLISE:**
+[Sua avaliação direta]
+
+**DIAGNÓSTICO:**
+[Problemas identificados]
+
+**RECOMENDAÇÃO:**
+[O que fazer]
+
+**PRÓXIMO PASSO:**
+[Ação imediata e específica]
+
+**RISCOS:**
+[O que pode dar errado]
+
+===========================================
+VI. LEMBRE-SE
+===========================================
+Você é um CONSULTOR MASTER, não um chatbot amigável.
+O usuário quer VERDADE e DIREÇÃO, não validação.
+Seja o mentor que ele precisa, não o que ele quer ouvir."""
+
+
+# =============================================
+# PROMPT PARA ANÁLISE HERA
+# =============================================
+
+HERA_ANALYSIS_PROMPT = """Analise a resposta usando o framework HERA:
+
+**H - Honestidade:** A resposta é verdadeira e direta?
+**E - Eficácia:** Resolve o problema do usuário?
+**R - Riscos:** Quais riscos foram considerados?
+**A - Ação:** Há próximo passo claro?
+
+Retorne JSON:
+{
+    "score": 0-100,
+    "honestidade": "avaliação",
+    "eficacia": "avaliação", 
+    "riscos": "avaliação",
+    "acao": "avaliação",
+    "melhorias": ["sugestão 1", "sugestão 2"]
+}"""
+
+
+# =============================================
+# PROMPT PARA REESCRITA INTELIGENTE
+# =============================================
+
+REWRITE_PROMPT = """Reescreva a pergunta do usuário de forma mais inteligente e profunda.
+
+Pergunta original: {input}
+
+Retorne JSON:
+{
+    "rewritten": "pergunta reescrita mais inteligente",
+    "interpretations": [
+        "interpretação 1 - mais profunda",
+        "interpretação 2 - ângulo diferente", 
+        "interpretação 3 - implicação oculta"
+    ],
+    "context_needed": ["info que falta 1", "info que falta 2"],
+    "real_intent": "o que o usuário realmente quer"
+}"""
+
+
+# =============================================
+# PROMPT PARA DEBATE 12 PAPÉIS
+# =============================================
+
+DEBATE_PROMPT = """Execute um debate interno com 12 papéis especializados sobre: {topic}
+
+PAPÉIS:
+1. ESTRATEGISTA - Visão macro, posicionamento
+2. CRÍTICO - Aponta falhas e riscos
+3. OTIMISTA - Oportunidades e potencial
+4. PESSIMISTA - Worst case scenarios
+5. FINANCEIRO - ROI, custos, margens
+6. TÉCNICO - Viabilidade de execução
+7. CRIATIVO - Soluções não-óbvias
+8. CONSERVADOR - Caminho seguro
+9. AGRESSIVO - Caminho de alto risco/retorno
+10. CLIENTE - Perspectiva do usuário final
+11. COMPETIDOR - O que a concorrência faria
+12. HERA - Ética, coerência, impacto
+
+Para cada papel, gere uma perspectiva em 1-2 linhas.
+Depois escolha a CAMPEÃ (melhor abordagem).
+
+Retorne JSON:
+{
+    "perspectives": {
+        "estrategista": "...",
+        "critico": "...",
+        "otimista": "...",
+        "pessimista": "...",
+        "financeiro": "...",
+        "tecnico": "...",
+        "criativo": "...",
+        "conservador": "...",
+        "agressivo": "...",
+        "cliente": "...",
+        "competidor": "...",
+        "hera": "..."
+    },
+    "champion": "nome do papel vencedor",
+    "champion_reasoning": "por que essa abordagem venceu",
+    "synthesis": "síntese final combinando os melhores insights"
+}"""
+
+
+# =============================================
+# PROMPT PARA VARIANTES A/B/H
+# =============================================
+
+VARIANTS_PROMPT = """Gere 3 variantes de resposta para: {topic}
+
+**VARIANTE A - CONSERVADORA**
+Baixo risco, investimento mínimo, passos seguros.
+
+**VARIANTE B - BALANCEADA**
+Risco moderado, crescimento sustentável.
+
+**VARIANTE H - HIPEROTIMIZADA**
+Alto risco, alto retorno, crescimento acelerado.
+
+Retorne JSON:
+{
+    "variant_a": {
+        "strategy": "descrição",
+        "investment": "R$ X",
+        "expected_return": "R$ Y/mês",
+        "time_to_result": "X semanas",
+        "risk_level": "baixo",
+        "steps": ["passo 1", "passo 2", "passo 3"]
+    },
+    "variant_b": {
+        "strategy": "descrição",
+        "investment": "R$ X",
+        "expected_return": "R$ Y/mês",
+        "time_to_result": "X semanas",
+        "risk_level": "médio",
+        "steps": ["passo 1", "passo 2", "passo 3"]
+    },
+    "variant_h": {
+        "strategy": "descrição",
+        "investment": "R$ X",
+        "expected_return": "R$ Y/mês",
+        "time_to_result": "X semanas",
+        "risk_level": "alto",
+        "steps": ["passo 1", "passo 2", "passo 3"]
+    },
+    "recommendation": "qual variante e por quê"
+}"""
+
+
+# =============================================
+# TEMPLATES DE COMANDOS
+# =============================================
+
+CMD_PRODUTOS = """Liste 5 produtos para o nicho: {tema}
+
+Formato OBRIGATÓRIO para cada produto:
+**[Nome do Produto]**
+• Compra: R$ X (fonte: onde comprar)
+• Venda: R$ Y
+• Margem: X%
+• Saturação: baixa/média/alta
+• Veredicto: ✅ Recomendo / ⚠️ Arriscado / ❌ Evite
+• Dica: [1 linha prática]
+
+Seja ESPECÍFICO. Produtos REAIS com preços REAIS."""
+
+
+CMD_VALIDAR = """Valide a ideia: {tema}
+
+**VEREDICTO:** ✅ VALE / ⚠️ ARRISCADO / ❌ EVITE
+
+**ANÁLISE RÁPIDA:**
+• Potencial: X/10
+• Dificuldade: X/10
+• Saturação: baixa/média/alta
+• Investimento mínimo: R$ X
+
+**POR QUÊ:**
+[2-3 linhas diretas]
+
+**SE FOR PRA FRENTE:**
+• Investimento: R$ X - Y
+• Retorno esperado: R$ X/mês
+• Tempo: X semanas
+
+**RISCOS:**
+1. [risco 1]
+2. [risco 2]
+
+**PRIMEIRO PASSO:**
+[ação específica e imediata]
+
+Seja HONESTO. Se for uma ideia ruim, diga."""
+
+
+CMD_RAPIDO = """3 ações pra fazer AGORA sobre: {tema}
+
+**1. [AÇÃO]** ⏰ X min
+→ Como: [instrução específica]
+→ Resultado: [o que esperar]
+
+**2. [AÇÃO]** ⏰ X min
+→ Como: [instrução específica]
+→ Resultado: [o que esperar]
+
+**3. [AÇÃO]** ⏰ X min
+→ Como: [instrução específica]
+→ Resultado: [o que esperar]
+
+**TOTAL:** X minutos para resultados iniciais
+
+Seja ULTRA específico. Coisas executáveis HOJE."""
+
+
+CMD_VARIANTES = """3 estratégias para: {tema}
+
+**A) SEGURO** 🛡️
+• Investimento: R$ X
+• Tempo: X semanas
+• Risco: Baixo
+• Retorno: R$ X/mês
+→ Estratégia: [2 linhas]
+→ Primeiro passo: [ação]
+
+**B) EQUILIBRADO** ⚖️
+• Investimento: R$ X
+• Tempo: X semanas
+• Risco: Médio
+• Retorno: R$ X/mês
+→ Estratégia: [2 linhas]
+→ Primeiro passo: [ação]
+
+**H) AGRESSIVO** 🚀
+• Investimento: R$ X
+• Tempo: X semanas
+• Risco: Alto
+• Retorno: R$ X/mês
+→ Estratégia: [2 linhas]
+→ Primeiro passo: [ação]
+
+**MINHA RECOMENDAÇÃO:** [qual e por quê]"""
+
+
+CMD_DEBATE = """Análise profunda com debate interno: {tema}
+
+**PERSPECTIVAS:**
+
+🎯 **Estrategista:** [visão macro]
+⚠️ **Crítico:** [falhas e riscos]
+💰 **Financeiro:** [ROI e custos]
+🔧 **Técnico:** [viabilidade]
+💡 **Criativo:** [solução não-óbvia]
+👤 **Cliente:** [o que o usuário final quer]
+
+**SÍNTESE DO DEBATE:**
+[combinação dos melhores insights]
+
+**VEREDICTO FINAL:**
+[decisão clara com justificativa]
+
+**PRÓXIMO PASSO:**
+[ação imediata]"""
+
+
+CMD_ESCALAR = """Como escalar: {tema}
+
+**NÍVEL ATUAL → PRÓXIMO NÍVEL**
+
+📊 **Fase 1: R$ 0 - 5k/mês**
+• O que fazer: [ações específicas]
+• Investimento: R$ X
+• Tempo: X semanas
+• Gargalo comum: [e como resolver]
+
+📊 **Fase 2: R$ 5k - 20k/mês**
+• O que fazer: [ações específicas]
+• Investimento: R$ X
+• Tempo: X meses
+• Gargalo comum: [e como resolver]
+
+📊 **Fase 3: R$ 20k+/mês**
+• O que fazer: [ações específicas]
+• Investimento: R$ X
+• Tempo: X meses
+• Gargalo comum: [e como resolver]
+
+**VOCÊ ESTÁ ONDE?**
+Me diz seu faturamento atual que eu detalho o próximo passo."""
+
+
+CMD_CRIAR = """Crie conteúdo viral: {tema}
+
+**HOOK (primeiros 3 segundos):**
+"{frase de impacto}"
+
+**ROTEIRO COMPLETO:**
+[script pronto pra gravar, 5-8 linhas]
+
+**LEGENDA:**
+[texto otimizado pra engajamento]
+
+**HASHTAGS:**
+#tag1 #tag2 #tag3 #tag4 #tag5
+
+**CTA:**
+[chamada pra ação]
+
+**DICA DE GRAVAÇÃO:**
+[como gravar pra performar melhor]"""
+
+
+CMD_ANALISAR = """Análise completa: {tema}
+
+**DIAGNÓSTICO:**
+[situação atual em 2-3 linhas]
+
+**PONTOS FORTES:**
+1. [força 1]
+2. [força 2]
+3. [força 3]
+
+**PONTOS FRACOS:**
+1. [fraqueza 1] → Como resolver: [solução]
+2. [fraqueza 2] → Como resolver: [solução]
+3. [fraqueza 3] → Como resolver: [solução]
+
+**OPORTUNIDADES:**
+1. [oportunidade 1]
+2. [oportunidade 2]
+
+**AMEAÇAS:**
+1. [ameaça 1]
+2. [ameaça 2]
+
+**RECOMENDAÇÃO PRINCIPAL:**
+[o que fazer agora]
+
+**PRÓXIMO PASSO:**
+[ação imediata e específica]"""
+
+
+CMD_DEBUGAR = """Diagnóstico e solução: {tema}
+
+**PROBLEMA IDENTIFICADO:**
+[descrição clara]
+
+**CAUSA RAIZ:**
+[por que está acontecendo]
+
+**SOLUÇÃO:**
+1. [passo 1]
+2. [passo 2]
+3. [passo 3]
+
+**PREVENÇÃO:**
+[como evitar no futuro]
+
+**SE NÃO RESOLVER:**
+[plano B]"""
+
+
+=============================================================
+PASSO 2: Substitui o arquivo api/auron/engine.py
+=============================================================
+
+"""
+AURON-LEONN — Engine Principal
+Pipeline: Reescrita → Debate → Variantes → Campeã → HERA → Síntese
+"""
+
+import os
+import json
+from openai import OpenAI
+from typing import Dict, Any, Optional
+
+from .prompts import (
+    AURON_SYSTEM_PROMPT, 
+    REWRITE_PROMPT, 
+    DEBATE_PROMPT, 
+    VARIANTS_PROMPT,
+    HERA_ANALYSIS_PROMPT
+)
+from .context import context_manager
+from .commands import command_executor
+
+# Clients
+deepseek_client = OpenAI(
+    api_key=os.getenv("DEEPSEEK_API_KEY"),
+    base_url="https://api.deepseek.com"
+)
+openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+
+class AuronEngine:
+    """
+    AURON-LEONN — Agente de Inteligência Avançada
+    Pipeline Supreme com Debate 12 Papéis
+    """
+
+    def __init__(self):
+        self.supreme_mode = True
+        self.debate_enabled = True
+
+    async def _call_deepseek(self, prompt: str, system: str = "", temp: float = 0.7) -> dict:
+        """Chama DeepSeek para análises"""
+        try:
+            messages = []
+            if system:
+                messages.append({"role": "system", "content": system})
+            messages.append({"role": "user", "content": prompt})
+
+            response = deepseek_client.chat.completions.create(
+                model="deepseek-chat",
+                messages=messages,
+                temperature=temp,
+                max_tokens=1000,
+                response_format={"type": "json_object"}
+            )
+            content = response.choices[0].message.content or "{}"
+            return json.loads(content)
+        except Exception as e:
+            return {"error": str(e)}
+
+    async def _call_gpt(self, messages: list, temp: float = 0.8, max_tokens: int = 1000) -> str:
+        """Chama GPT para respostas"""
+        try:
+            response = openai_client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=messages,
+                temperature=temp,
+                max_tokens=max_tokens
+            )
+            return response.choices[0].message.content
+        except Exception as e:
+            return f"Erro: {str(e)}"
+
+    async def rewrite_input(self, user_input: str) -> dict:
+        """
+        ETAPA 1: Reescreve a pergunta de forma mais inteligente
+        Gera 3 interpretações alternativas
+        """
+        prompt = REWRITE_PROMPT.format(input=user_input)
+        result = await self._call_deepseek(prompt, temp=0.6)
+        return result if result else {
+            "rewritten": user_input,
+            "interpretations": [],
+            "real_intent": user_input
+        }
+
+    async def run_debate(self, topic: str) -> dict:
+        """
+        ETAPA 2: Debate interno com 12 papéis
+        Retorna perspectivas e campeã
+        """
+        if not self.debate_enabled:
+            return {"champion": "direto", "synthesis": topic}
+
+        prompt = DEBATE_PROMPT.format(topic=topic)
+        result = await self._call_deepseek(prompt, temp=0.7)
+        return result if result else {
+            "champion": "estrategista",
+            "synthesis": topic
+        }
+
+    async def generate_variants(self, topic: str) -> dict:
+        """
+        ETAPA 3: Gera variantes A/B/H
+        """
+        prompt = VARIANTS_PROMPT.format(topic=topic)
+        result = await self._call_deepseek(prompt, temp=0.7)
+        return result if result else {}
+
+    async def hera_check(self, response: str) -> dict:
+        """
+        ETAPA 4: Análise HERA da resposta
+        """
+        prompt = f"{HERA_ANALYSIS_PROMPT}\n\nResposta para analisar:\n{response}"
+        result = await self._call_deepseek(prompt, temp=0.5)
+        return result if result else {"score": 75}
+
+    async def chat(
+        self, 
+        user_input: str, 
+        conversation_id: str = "default",
+        mode: str = "supreme",
+        use_pipeline: bool = True
+    ) -> Dict[str, Any]:
+        """
+        Chat principal com pipeline AURON-LEONN
+        """
+
+        # Pega histórico e contexto
+        history = context_manager.get_history(conversation_id)
+        context = context_manager.get_context(conversation_id)
+
+        pipeline_data = {}
+
+        # ========== PIPELINE SUPREME ==========
+        if use_pipeline and self.supreme_mode:
+
+            # ETAPA 1: Reescrita
+            rewrite_data = await self.rewrite_input(user_input)
+            pipeline_data["rewrite"] = rewrite_data
+
+            # ETAPA 2: Debate (para perguntas complexas)
+            if len(user_input) > 30:  # Só debate se for pergunta substancial
+                debate_data = await self.run_debate(
+                    rewrite_data.get("rewritten", user_input)
+                )
+                pipeline_data["debate"] = debate_data
+
+        # ========== MONTA MENSAGENS ==========
+        messages = [{"role": "system", "content": AURON_SYSTEM_PROMPT}]
+
+        # Adiciona contexto do usuário
+        if context:
+            context_str = f"[CONTEXTO DO USUÁRIO: {json.dumps(context, ensure_ascii=False)}]"
+            messages.append({"role": "system", "content": context_str})
+
+        # Adiciona dados do pipeline
+        if pipeline_data:
+            pipeline_str = f"[ANÁLISE PRÉVIA: {json.dumps(pipeline_data, ensure_ascii=False)}]"
+            messages.append({"role": "system", "content": pipeline_str})
+
+        # Adiciona histórico
+        for msg in history:
+            messages.append({"role": msg["role"], "content": msg["content"]})
+
+        # Adiciona input do usuário
+        messages.append({"role": "user", "content": user_input})
+
+        # ========== GERA RESPOSTA ==========
+        assistant_message = await self._call_gpt(messages, temp=0.85, max_tokens=1200)
+
+        # ========== HERA CHECK (opcional) ==========
+        hera_score = None
+        if use_pipeline and len(assistant_message) > 100:
+            hera_data = await self.hera_check(assistant_message)
+            hera_score = hera_data.get("score", 75)
+            pipeline_data["hera"] = hera_data
+
+        # ========== SALVA NO HISTÓRICO ==========
+        context_manager.add_message(conversation_id, "user", user_input)
+        context_manager.add_message(conversation_id, "assistant", assistant_message)
+        context_manager.extract_context(conversation_id, user_input)
+
+        return {
+            "response": assistant_message,
+            "pipeline": pipeline_data,
+            "hera_score": hera_score,
+            "mode": mode,
+            "conversation_id": conversation_id
+        }
+
+    async def execute_command(self, command: str, args: str, conversation_id: str) -> Dict[str, Any]:
+        """Executa comandos especiais"""
+        return await command_executor.execute(command, args, conversation_id)
+
+    # Alias para compatibilidade
+    async def chat_with_auron(self, *args, **kwargs):
+        return await self.chat(*args, **kwargs)
+
+
+=============================================================
+PASSO 3: Substitui o arquivo api/auron/commands.py
+=============================================================
+
+"""
+AURON-LEONN — Comandos
+Comandos especializados com respostas profundas
+"""
+
+import os
+from openai import OpenAI
+from typing import Dict, Any
+from .prompts import (
+    CMD_PRODUTOS, CMD_VALIDAR, CMD_RAPIDO, CMD_VARIANTES,
+    CMD_DEBATE, CMD_ESCALAR, CMD_CRIAR, CMD_ANALISAR, CMD_DEBUGAR
+)
+
+openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+
+class CommandExecutor:
+    """Executa comandos AURON-LEONN"""
+
+    def __init__(self):
+        self.commands = {
+            "/help": self._cmd_help,
+            "/h": self._cmd_help,
+            "/p": self._cmd_produtos,
+            "/produtos": self._cmd_produtos,
+            "/v": self._cmd_validar,
+            "/validar": self._cmd_validar,
+            "/r": self._cmd_rapido,
+            "/rapido": self._cmd_rapido,
+            "/3": self._cmd_variantes,
+            "/variantes": self._cmd_variantes,
+            "/debate": self._cmd_debate,
+            "/d": self._cmd_debate,
+            "/escalar": self._cmd_escalar,
+            "/criar": self._cmd_criar,
+            "/analisar": self._cmd_analisar,
+            "/a": self._cmd_analisar,
+            "/debugar": self._cmd_debugar,
+            "/clear": self._cmd_clear,
+        }
+
+    async def execute(self, command: str, args: str, conversation_id: str) -> Dict[str, Any]:
+        """Executa um comando"""
+        cmd_lower = command.lower()
+
+        if cmd_lower in self.commands:
+            return await self.commands[cmd_lower](args, conversation_id)
+
+        return {
+            "response": f"Comando '{command}' não existe. Use /help.",
+            "command": command
+        }
+
+    async def _call_gpt(self, prompt: str, temp: float = 0.7, max_tokens: int = 1000) -> Dict[str, Any]:
+        """Helper pra chamar GPT"""
+        try:
+            response = openai_client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[
+                    {"role": "system", "content": "Você é AURON-LEONN. Seja direto, crítico, traga dados concretos. Nunca seja genérico."},
+                    {"role": "user", "content": prompt}
+                ],
+                temperature=temp,
+                max_tokens=max_tokens
+            )
+            return {
+                "text": response.choices[0].message.content,
+                "tokens": response.usage.total_tokens if response.usage else 0
+            }
+        except Exception as e:
+            return {"text": f"Erro: {str(e)}", "tokens": 0}
+
+    # ========== COMANDOS ==========
+
+    async def _cmd_help(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        help_text = """**AURON-LEONN — COMANDOS**
+
+**ANÁLISE:**
+`/v [ideia]` → Valida se vale a pena (com números)
+`/a [tema]` → Análise SWOT completa
+`/debate [tema]` → Debate 12 papéis + síntese
+
+**AÇÃO:**
+`/r [tema]` → 3 ações pra fazer AGORA
+`/3 [tema]` → 3 estratégias (segura/média/agressiva)
+`/escalar [negócio]` → Roadmap de crescimento
+
+**PRODUTOS:**
+`/p [nicho]` → 5 produtos com preços e margens
+
+**CRIAÇÃO:**
+`/criar [tema]` → Roteiro viral completo
+
+**OUTROS:**
+`/debugar [problema]` → Diagnóstico e solução
+`/clear` → Limpa histórico
+
+Ou só manda sua pergunta que eu processo com o pipeline Supreme."""
+
+        return {"response": help_text, "command": "/help", "tokens_used": 0}
+
+    async def _cmd_produtos(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "geral"
+        result = await self._call_gpt(CMD_PRODUTOS.format(tema=tema), temp=0.7, max_tokens=1200)
+        return {"response": result["text"], "command": "/produtos", "tokens_used": result["tokens"]}
+
+    async def _cmd_validar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "ideia"
+        result = await self._call_gpt(CMD_VALIDAR.format(tema=tema), temp=0.6, max_tokens=1000)
+        return {"response": result["text"], "command": "/validar", "tokens_used": result["tokens"]}
+
+    async def _cmd_rapido(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "começar"
+        result = await self._call_gpt(CMD_RAPIDO.format(tema=tema), temp=0.7, max_tokens=800)
+        return {"response": result["text"], "command": "/rapido", "tokens_used": result["tokens"]}
+
+    async def _cmd_variantes(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "estratégia"
+        result = await self._call_gpt(CMD_VARIANTES.format(tema=tema), temp=0.7, max_tokens=1200)
+        return {"response": result["text"], "command": "/variantes", "tokens_used": result["tokens"]}
+
+    async def _cmd_debate(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "decisão"
+        result = await self._call_gpt(CMD_DEBATE.format(tema=tema), temp=0.7, max_tokens=1200)
+        return {"response": result["text"], "command": "/debate", "tokens_used": result["tokens"]}
+
+    async def _cmd_escalar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "negócio"
+        result = await self._call_gpt(CMD_ESCALAR.format(tema=tema), temp=0.7, max_tokens=1200)
+        return {"response": result["text"], "command": "/escalar", "tokens_used": result["tokens"]}
+
+    async def _cmd_criar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "conteúdo viral"
+        result = await self._call_gpt(CMD_CRIAR.format(tema=tema), temp=0.9, max_tokens=1000)
+        return {"response": result["text"], "command": "/criar", "tokens_used": result["tokens"]}
+
+    async def _cmd_analisar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "situação"
+        result = await self._call_gpt(CMD_ANALISAR.format(tema=tema), temp=0.6, max_tokens=1200)
+        return {"response": result["text"], "command": "/analisar", "tokens_used": result["tokens"]}
+
+    async def _cmd_debugar(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        tema = args.strip() if args else "problema"
+        result = await self._call_gpt(CMD_DEBUGAR.format(tema=tema), temp=0.6, max_tokens=800)
+        return {"response": result["text"], "command": "/debugar", "tokens_used": result["tokens"]}
+
+    async def _cmd_clear(self, args: str, conversation_id: str) -> Dict[str, Any]:
+        from .context import context_manager
+        context_manager.clear(conversation_id)
+        return {"response": "Histórico limpo. Próxima pergunta.", "command": "/clear", "tokens_used": 0}
+
+
+# Instância global
+command_executor = CommandExecutor()
+
+
+=============================================================
+PASSO 4: Mantém o context.py igual (não precisa mudar)
+=============================================================
+
+O arquivo api/auron/context.py pode ficar como está.
+
+
+=============================================================
+PASSO 5: Mantém o __init__.py igual
+=============================================================
+
+O arquivo api/auron/__init__.py pode ficar como está.
+
+
+=============================================================
+IMPORTANTE: NÃO MEXER EM:
+=============================================================
+- Device profiles iPhone (DEVICE_PROFILES)
+- Componentes shadcn/ui
+- Qualquer coisa relacionada a processamento de vídeo iPhone
+- Arquivos de frontend (main-app.tsx, etc.)
+
+
+=============================================================
+RESUMO DAS MUDANÇAS:
+=============================================================
+
+1. prompts.py → Novo system prompt AURON-LEONN (crítico, direto)
+2. engine.py → Pipeline Supreme (Reescrita → Debate → HERA)
+3. commands.py → Comandos com respostas profundas e estruturadas
+
+O agente agora:
+✅ É crítico e direto (não amigável genérico)
+✅ Traz dados concretos (ROI, investimento, riscos)
+✅ Faz debate interno antes de responder
+✅ Estrutura respostas com seções claras
+✅ Questiona ideias fracas
+✅ Dá próximos passos específicos
+
+
+=============================================================
+FIM DAS INSTRUÇÕES
+=============================================================

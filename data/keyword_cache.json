@@ -1,0 +1,205 @@
+{
+  "entries": {
+    "achadinhos:viral": {
+      "keywords": [
+        {
+          "keyword": "achadinhos Amazon",
+          "search_volume": "alto",
+          "competition": "alta",
+          "viral_potential": 85
+        },
+        {
+          "keyword": "achadinhos baratos",
+          "search_volume": "alto",
+          "competition": "media",
+          "viral_potential": 90
+        },
+        {
+          "keyword": "achadinhos Shein",
+          "search_volume": "medio",
+          "competition": "media",
+          "viral_potential": 80
+        },
+        {
+          "keyword": "achadinhos \u00fateis",
+          "search_volume": "medio",
+          "competition": "baixa",
+          "viral_potential": 75
+        },
+        {
+          "keyword": "achadinhos TikTok",
+          "search_volume": "alto",
+          "competition": "alta",
+          "viral_potential": 95
+        },
+        {
+          "keyword": "achadinhos organiza\u00e7\u00e3o",
+          "search_volume": "medio",
+          "competition": "baixa",
+          "viral_potential": 70
+        },
+        {
+          "keyword": "achadinhos beleza",
+          "search_volume": "alto",
+          "competition": "alta",
+          "viral_potential": 85
+        },
+        {
+          "keyword": "achadinhos casa",
+          "search_volume": "medio",
+          "competition": "media",
+          "viral_potential": 75
+        },
+        {
+          "keyword": "achadinhos primor",
+          "search_volume": "baixo",
+          "competition": "baixa",
+          "viral_potential": 65
+        },
+        {
+          "keyword": "achadinhos desconto",
+          "search_volume": "medio",
+          "competition": "media",
+          "viral_potential": 80
+        }
+      ],
+      "cached_at": "2025-11-27T13:55:07.447724",
+      "seed": "achadinhos",
+      "category": "viral"
+    },
+    "achadinhos:niche": {
+      "keywords": [
+        {
+          "keyword": "achadinhos Amazon",
+          "search_volume": "alto",
+          "competition": "alta",
+          "viral_potential": 85
+        },
+        {
+          "keyword": "achadinhos baratos",
+          "search_volume": "alto",
+          "competition": "media",
+          "viral_potential": 90
+        },
+        {
+          "keyword": "achadinhos Shein",
+          "search_volume": "medio",
+          "competition": "media",
+          "viral_potential": 80
+        },
+        {
+          "keyword": "achadinhos \u00fateis",
+          "search_volume": "medio",
+          "competition": "baixa",
+          "viral_potential": 75
+        },
+        {
+          "keyword": "achadinhos organiza\u00e7\u00e3o",
+          "search_volume": "medio",
+          "competition": "baixa",
+          "viral_potential": 70
+        },
+        {
+          "keyword": "achadinhos casa",
+          "search_volume": "alto",
+          "competition": "alta",
+          "viral_potential": 82
+        },
+        {
+          "keyword": "achadinhos beleza",
+          "search_volume": "medio",
+          "competition": "media",
+          "viral_potential": 78
+        },
+        {
+          "keyword": "achadinhos TikTok",
+          "search_volume": "baixo",
+          "competition": "baixa",
+          "viral_potential": 88
+        },
+        {
+          "keyword": "achadinhos decora\u00e7\u00e3o",
+          "search_volume": "medio",
+          "competition": "media",
+          "viral_potential": 72
+        },
+        {
+          "keyword": "achadinhos cozinha",
+          "search_volume": "medio",
+          "competition": "baixa",
+          "viral_potential": 68
+        }
+      ],
+      "cached_at": "2025-11-27T13:54:27.435432",
+      "seed": "achadinhos",
+      "category": "niche"
+    },
+    "newborn must haves 2025:viral": {
+      "keywords": [
+        {
+          "keyword": "newborn essentials 2025",
+          "search_volume": "alto",
+          "competition": "alta",
+          "viral_potential": 85
+        },
+        {
+          "keyword": "must have beb\u00ea 2025",
+          "search_volume": "alto",
+          "competition": "media",
+          "viral_potential": 90
+        },
+        {
+          "keyword": "itens indispens\u00e1veis rec\u00e9m-nascido",
+          "search_volume": "medio",
+          "competition": "media",
+          "viral_potential": 80
+        },
+        {
+          "keyword": "enxoval smart 2025",
+          "search_volume": "medio",
+          "competition": "baixa",
+          "viral_potential": 95
+        },
+        {
+          "keyword": "tecnologia para beb\u00eas 2025",
+          "search_volume": "medio",
+          "competition": "baixa",
+          "viral_potential": 88
+        },
+        {
+          "keyword": "produtos sustent\u00e1veis beb\u00ea",
+          "search_volume": "alto",
+          "competition": "media",
+          "viral_potential": 92
+        },
+        {
+          "keyword": "nursery trends 2025",
+          "search_volume": "medio",
+          "competition": "media",
+          "viral_potential": 82
+        },
+        {
+          "keyword": "gadgets maternidade 2025",
+          "search_volume": "baixo",
+          "competition": "baixa",
+          "viral_potential": 87
+        },
+        {
+          "keyword": "what's new for babies 2025",
+          "search_volume": "medio",
+          "competition": "media",
+          "viral_potential": 84
+        },
+        {
+          "keyword": "baby gear innovations",
+          "search_volume": "medio",
+          "competition": "baixa",
+          "viral_potential": 89
+        }
+      ],
+      "cached_at": "2025-11-27T14:13:38.926745",
+      "seed": "Newborn must haves 2025",
+      "category": "viral"
+    }
+  }
+}

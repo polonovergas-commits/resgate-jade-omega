@@ -1,0 +1,35 @@
+ATIVAR MODO: PRODUTIVO — MELHORIA UI/UX JADE X (ENTREGA RÁPIDA)
+
+Contexto:
+JADE X é uma plataforma SaaS de "Viral Intelligence" com painel dark-mode. Objetivo imediato: transformar o painel atual em **produto vendável** (landing + painel admin mínimo) mantendo todas as ações existentes (Scan URL/Palavra-chave/Nicho/Concorrente, gerar vídeo, gerar copy, criar avatar, governance check). Usar o logo JADE X (o X verde do centro) como marca principal no header.
+
+Entregáveis (high priority):
+1. Tela inicial (hero) com logo central, claim curto e CTA (Login / Try Demo).
+2. Dashboard de operações com 3 colunas: controles (left), resultados (center), status & logs (right).
+3. Módulos UI: “Iniciar Digitalização” (com campo entrada livre: url / palavra / nicho / concorrente), número max itens, budget USD, e toggle "economico".
+4. Cards de resultados (Top Quentes) com CTAs: Criar Curto / Comprar Teste / Lançamento A/B. Cada card mostra: visualizações estimadas, velocidade (por hora), score.
+5. Execution Logs com visual real-time JSON (console), botão Export JSON, e botão “Test All APIs”.
+6. Design system: Tailwind + Inter/Roboto; cores: #0A0A0A background, neon green #00FF99, silver accents.
+7. Mobile responsive e acessível (contraste mínimo WCAG AA).
+
+Requisitos técnicos:
+- **Não remover** qualquer rota backend existente (preserve `/api/execute` e estratégias).
+- Integrar autenticação de API: validar e exibir status de conexões (OpenAI, DeepSeek, Apify, Replicate).
+- Adicionar opção de "Simular Execução" (fake run) para demos sem gastar créditos.
+- Incluir um botão/ação “Ativar OpenAI” que verifique e peça permissão para gravar `OPENAI_API_KEY` nos Secrets do Replit, e mostre instruções simples para o usuário final.
+
+UI copy curto (para usar nos botões):
+- CTA hero: “Try JADE X — Start Scan”
+- Botão scan: “Iniciar Digitalização”
+- Botão vídeo: “Gerar Vídeo PRO”
+- Botão testar APIs: “Teste todas as APIs”
+
+Critérios de aceitação:
+- Painel com layout moderno dark-mode, responsivo, e com todos os CTAs funcionando (fake ok).
+- Botão “Ativar OpenAI” que abre modal com instruções e checa `OPENAI_API_KEY`.
+- Entregar HTML/CSS/JS (Tailwind ok) pronto para paste no Replit. Documentar onde colar e como ativar.
+
+Tempo estimado: 1–2 dias de trabalho para MVP apresentável.
+Prioridade: Alta — conversão / apresentação investidor.
+
+Assine: [seu-nome-equipe] — Designer Lead, faça commit em branch `improve/ui-v1` e envie PR.

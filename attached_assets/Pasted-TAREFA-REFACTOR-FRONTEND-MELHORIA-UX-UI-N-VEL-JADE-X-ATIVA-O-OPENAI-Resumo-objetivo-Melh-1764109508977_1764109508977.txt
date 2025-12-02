@@ -1,0 +1,87 @@
+TAREFA: REFACTOR FRONTEND | MELHORIA UX/UI NÍVEL JADE X + ATIVAÇÃO OPENAI
+
+Resumo objetivo
+- Melhorar o painel atual (Streamlit/Flask/HTML em Replit) para um produto vendável no nível “JADE X”:
+  - Aparência premium (dark mode, tipografia limpa, micro-interações, layout responsivo).
+  - Preservar todas as ações/back-end existentes (endpoints /api/execute e botões: ESCANEAR MERCADO, GERAR VÍDEO VIRAL, CRIAR AVATAR, GERAR COPY, GOVERNANÇA).
+  - Trocar o logo para o **logo do meio** (arquivo local abaixo).
+  - Integrar corretamente a OpenAI API (variáveis de ambiente já listadas) e validar chamadas com um endpoint de teste.
+- Entregáveis mínimos: 1) templates/index.html (Tailwind/vanilla CSS), 2) assets (logo), 3) frontend JS para chamadas fetch, 4) instruções de deploy e checklist de verificação em Replit.
+
+Ativos / imagem a usar (path local no ambiente):
+- Use esta imagem como **logo principal** (centro / header / favicon):  
+  `/mnt/data/Gemini_Generated_Image_d75rn6d75rn6d75r.png`
+
+Variáveis de ambiente que devem existir e serem verificadas (copiar exatamente):
+- SESSION_SECRET
+- DEEPSEEK_API_KEY
+- REPLICATE_API_TOKEN
+- OPENAI_API_KEY
+- APIFY_API_KEY
+- APIFY_TOKEN
+- MINIMAX_API_KEY
+- AI_INTEGRATIONS_OPENAI_BASE_URL
+- AI_INTEGRATIONS_OPENAI_API_KEY
+
+(Se alguma estiver faltando, documente quais e peça os valores ao dono do projeto.)
+
+Requisitos funcionais (o que deve funcionar)
+1. Header: logo central (usar o arquivo acima), nome “JADE X”, botão Login / Conta.
+2. Painel principal:
+   - Painel lateral com seleção de Engine Family (Kinetic, Cognitive, Commercial, Emergent).
+   - Quatro indicadores de “Sistema” (Kinetic, Cognitive, Commercial, Emergent) com barras horizontais de saúde, atualizáveis via `/api/status`.
+   - Área principal com cards para:
+     * GERAR VÍDEO VIRAL — input: prompt → chama `/api/execute?strategy=sora_jack`
+     * ESCANEAR MERCADO — input: hashtag → chama `/api/execute?strategy=arbitrage_sniper`
+     * CRIAR AVATAR — inputs: audioURL + imageURL → chama `/api/execute?strategy=avatar_expert`
+     * GERAR COPY — input: topic → chama `/api/execute?strategy=mythos_copy`
+     * GOVERNANÇA — botão → chama `/api/execute?strategy=anomaly_check`
+   - Execution Logs: console-box com scroll que mostra JSON retornado e toasts de sucesso/erro.
+
+3. Estética:
+   - Fundo `#0A0A0A`. Paleta: Neon Green `#00FF99`, Cinza/Prata e Branco para tipografia e bordas.
+   - Tipografia: Inter/Roboto (fallback sans-serif).
+   - Botões com micro-animação (hover, active). Botões principais em verde neon.
+   - Layout responsivo (mobile-first). Priorizar performance (carregar imagens otimizadas).
+
+4. Integração OpenAI (verificação e chamada de teste)
+   - Endpoint `/api/test_openai` que faz uma chamada simples para o modelo (ex.: prompt “ping”) usando `OPENAI_API_KEY` ou `AI_INTEGRATIONS_OPENAI_API_KEY` (priorizar `AI_INTEGRATIONS_OPENAI_API_KEY` se estiver definida).
+   - Se a chamada retornar sucesso, exibir badge “OpenAI: Connected ✓” no topo.
+   - Logar latência e token usage (se disponível).
+
+5. Código e padrões
+   - HTML limpo + Tailwind (ou CSS modular se preferir). JS vanilla ou minimal React — preferir a solução mais direta para deploy em Replit.
+   - Todas as chamadas fetch devem lidar com erros, mostrar toasts e atualizar Execution Logs.
+   - Documentar no README do projeto as alterações e os comandos para rodar localmente / Replit.
+
+Checklist de verificação antes de entregar (QA)
+- [ ] Logo atualizado e visível em desktop e mobile.
+- [ ] Todos os botões disparam a chamada correta ao backend (verificar rota e payload).
+- [ ] `/api/test_openai` responde com sucesso usando as env vars.
+- [ ] Execution Logs mostram JSON completo e erros legíveis.
+- [ ] Layout responsivo (testar em 360px, 768px, 1366px).
+- [ ] Instruções de como configurar secrets no Replit e comandos para restart.
+
+Como configurar os Secrets no Replit (passo curto)
+1. Abra seu Replit → projeto → clique em “Secrets” (ícone de chave).  
+2. Crie cada variável (nome = exatamente como listado acima) e cole o valor correspondente.  
+3. Salve e reinicie o servidor (Run/Restart).  
+4. Teste `/api/test_openai` no browser (ou via curl).
+
+Comandos úteis para testar localmente (exemplo)
+- Instalar: `pip install -r requirements.txt`
+- Rodar FastAPI (se for FastAPI): `uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+- Teste curl OpenAI:  
+  `curl -X POST http://127.0.0.1:8000/api/test_openai -H "Content-Type: application/json" -d '{"prompt":"ping"}'`
+
+Entrega esperada em 48h com primeira iteração (aceitável): 
+- HTML/CSS/JS atualizados no branch `feat/ui-refactor`, PR com diff e checklist preenchido.  
+- Relatório curto com screenshots Desktop/Mobile + logs do teste OpenAI.
+
+Notas finais para quem vai executar
+- **Não reescrever a lógica do backend** — apenas melhore a experiência e conecte as chamadas existentes. Se algo de backend estiver quebrado, documente e acione o responsável.
+- Priorize clareza, velocidade e aparência premium. Pense que o painel será mostrado para investidores — todas as transições, micro-interações e textos devem parecer profissionais.
+- Use o arquivo de logo no path `/mnt/data/Gemini_Generated_Image_d75rn6d75rn6d75r.png`. Ajuste o crop e exporte WebP/PNG otimizado para web.
+
+Se precisar, eu vou rodar um checklist de revisão final quando você enviar o link do Replit (ou um PR).  
+Obrigado — entregue como se fosse para um cliente pagante de alto nível.

@@ -1,0 +1,41 @@
+TÍTULO: Redesenhar o frontend JADE X para ficar no nível da referência (Brandwatch Vizia)
+
+Contexto rápido:
+- App: JADE X (Replit dev: e761be7d-.../JadeSystem).
+- Logo principal a usar: o ícone do meio do pack (arquivo em /static/logos/jadex_center.png).
+- Objetivo: transformar o painel atual em um dashboard SaaS vendável, profissional, com layout e UX inspirados em https://www.brandwatch.com/products/vizia/agencies/ (dark, grid, cartões, visual corporativo).
+
+Requisitos de design e UX (prioritários):
+1. Layout: 3-colunas (left sidebar, main content central, right utilities panel) responsivo.
+2. Estética: dark mode profissional — fundo #0A0A0A; painéis com leve gradient/blur; bordas suaves; neon green accents (#00FF99) para CTAs e indicadores.
+3. Tipografia: Inter / Roboto para headings e UI. Tamanhos: H1 28–34px, H2 20–24px, body 14–16px.
+4. Header: top bar estreita com status OpenAI (badge conectada), botão Publish/Logout e small breadcrumb.
+5. Sidebar esquerdo: modo de busca (URL / Palavra / Nicho / Concorrente), inputs, budget, grande CTA “BUSCAR VIRAIS”.
+6. Central: “Inteligência Viral” hero, lista de resultados em cards (Top 3 Quentes), painel de velocidade e logs.
+7. Right panel: status do sistema com barras coloridas, lista de conexões de API com indicadores (verde/vermelho), controle custo diário (gauge).
+8. Interações:
+   - Ao clicar “Buscar Virais” abrir spinner e area “Resultados” preenchida via fetch.
+   - Cada item resulta em ações rápidas (Criar Vídeo / Criar Copy / Criar Avatar) com modal de confirmação (mostrar custo).
+   - Health check das APIs: teste ao carregar página e botão “Re-testar APIs”.
+9. Performance: evitar frameworks pesados — Tailwind CDN + Vanilla JS é OK. Usar lazy-loading para gráficos e imagens.
+10. Acessibilidade: contraste WCAG, keyboard focus no sidebar.
+
+Implementação técnica (entregáveis):
+- Arquivo `templates/index.html` pronto para Replit (Tailwind via CDN) + `static/css/custom.css` se necessário.
+- JS minimalista em `static/js/dashboard.js` para chamadas `/api/*` (fetch + toasts + modal).
+- Assets: ajustar logo para `/static/logos/jadex_center.png`.
+- Config: verificar secrets no Replit: OPENAI_API_KEY, APIFY_TOKEN, DEEPSEEK_API_KEY, REPLICATE_API_TOKEN.
+- Endpoints usados: `/api/search`, `/api/health`, `/api/create_short_safe` (confirmar nomes ou adaptar).
+- Entregar um diff (patch) ou link para PR no repo do Replit.
+
+Critérios de aceitação:
+- Visual similar à página de referência (estrutura/3-colunas e visual dark), componentes funcionais (busca → resultados → ações).
+- Indicador de OpenAI conectado visível e correto.
+- Modais de confirmação mostrem prompt gerado + custo estimado antes de enviar para o motor.
+- Layout responsivo e testes em 3 larguras: mobile (<=480px), tablet (768px), desktop (>=1280px).
+
+Prazo sugerido: 1–2 dias (priorizar MVP: replicar visual + ações críticas).
+
+Notas finais:
+- Mantenha a lógica atual (APIs, filas) — apenas melhore o front e UX sem quebrar rotas.
+- Usar a logo do meio como principal (não substitua sem pedir).

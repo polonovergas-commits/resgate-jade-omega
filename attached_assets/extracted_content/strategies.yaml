@@ -1,0 +1,22 @@
+strategies:
+  sora_jack:
+    engine: "ghost"
+    action: "hash_bust"
+    params:
+      speed: 1.01
+      metadata: "clean"
+  
+  arbitrage_sniper:
+    engine: "commercial"
+    action: "analyze_viral_velocity"
+    params:
+      source: "tiktok"
+      min_velocity: 5000
+  
+  avatar_expert:
+    engine: "replicate"
+    model: "lucataco/live-portrait"
+  
+  mythos_copy:
+    engine: "deepseek"
+    prompt_type: "viral_hook"

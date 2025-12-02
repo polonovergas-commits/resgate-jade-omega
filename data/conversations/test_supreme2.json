@@ -1,0 +1,19 @@
+{
+  "history": [
+    {
+      "role": "user",
+      "content": "quero vender produtos de maternidade, tenho R$500 pra investir",
+      "timestamp": "2025-11-29T15:22:04.995016"
+    },
+    {
+      "role": "assistant",
+      "content": "**ANÁLISE:** Vender produtos de maternidade é uma boa escolha, considerando as margens de 150-230%. Com um investimento inicial de R$500, é possível iniciar um negócio de dropshipping focado nesse nicho.\n\n**DIAGNÓSTICO:**\n- **Investimento:** O capital é limitado, então a escolha dos produtos e canais de venda será crucial. É fundamental maximizar o retorno sobre o investimento.\n- **Concorrência:** A área de maternidade é competitiva; portanto, estratégias de marketing digital serão essenciais para se destacar.\n\n**RECOMENDAÇÃO:**\n1. **Escolha dos Produtos:** Foque em produtos com alta margem e demanda, como:\n   - Almofadas para amamentação\n   - Kits para recém-nascidos\n   - Roupas para bebês\n\n2. **Fornecedores:** Utilize plataformas como Alibaba ou AliExpress para encontrar fornecedores com bom histórico de entrega e qualidade.\n\n3. **Canais de Venda:**\n   - Crie uma loja online simples usando o Shopify ou Wix (custo em torno de R$100/mês).\n   - Utilize as redes sociais (Instagram e Facebook) para promover seus produtos, investindo em anúncios pagos para direcionar o tráfego.\n\n4. **Marketing Inicial:**\n   - Invista cerca de R$200 em anúncios nas redes sociais.\n   - Utilize o restante para criar conteúdo relevante (postagens, stories) que atraia o público-alvo.\n\n**NÚMEROS:**\n• Investimento: R$500\n• Retorno esperado: R$1.000/mês (com vendas de R$2.000, considerando margens)\n• Tempo: Início das vendas em 4-6 semanas.\n\n**RISCOS:** \n- **Baixa visibilidade inicial:** Mitigação através de estratégias de SEO e marketing pago.\n- **Estoque e entrega:** Escolher fornecedores com boas avaliações para reduzir problemas de entrega.\n\n**PRÓXIMO PASSO:**\n- Pesquise e selecione 3-5 produtos específicos para vender e entre em contato com fornecedores. Em seguida, crie uma loja online e comece a desenvolver seu público nas redes sociais.",
+      "timestamp": "2025-11-29T15:22:04.996365"
+    }
+  ],
+  "context": {
+    "nicho": "maternidade",
+    "orcamento": 500
+  },
+  "updated_at": "2025-11-29T15:22:04.996917"
+}

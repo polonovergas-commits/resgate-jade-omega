@@ -1,0 +1,26 @@
+{
+  "history": [
+    {
+      "role": "user",
+      "content": "quero validade o jade x",
+      "timestamp": "2025-11-29T14:50:03.264358"
+    },
+    {
+      "role": "assistant",
+      "content": "Show! O Jade X é um produto que tá chamando atenção. O que exatamente você quer validar? É a aceitação do produto, o preço ou algo mais específico? E você já tem um público-alvo em mente?",
+      "timestamp": "2025-11-29T14:50:03.265605"
+    },
+    {
+      "role": "user",
+      "content": "quero canal dark pra monetizar nao sei o nicho",
+      "timestamp": "2025-11-29T14:51:49.845387"
+    },
+    {
+      "role": "assistant",
+      "content": "Massa! Canal dark pode ser uma ótima ideia para monetizar. Já pensou em algum tipo de conteúdo que você gosta ou tem interesse? Tipo histórias de terror, curiosidades, ou algo relacionado a mistérios? Isso pode ajudar a definir o nicho!",
+      "timestamp": "2025-11-29T14:51:49.846273"
+    }
+  ],
+  "context": {},
+  "updated_at": "2025-11-29T14:51:49.847281"
+}

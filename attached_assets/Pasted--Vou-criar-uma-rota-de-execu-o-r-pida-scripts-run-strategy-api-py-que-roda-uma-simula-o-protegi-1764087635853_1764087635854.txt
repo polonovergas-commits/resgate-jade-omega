@@ -1,0 +1,56 @@
+# Vou criar uma rota de execução rápida (scripts/run_strategy_api.py) que roda uma simulação protegida (mock) da estratégia escolhida
+# e depois executá-la para 'combo_05_quality_hallucination'. Isso não chamará ffmpeg nem APIs externas.
+from pathlib import Path
+import textwrap, os, subprocess, sys, json
+
+ROOT = Path("/mnt/data/jade_omega")
+scripts_dir = ROOT / "scripts"
+scripts_dir.mkdir(parents=True, exist_ok=True)
+
+run_script = textwrap.dedent("""\
+# scripts/run_strategy_api.py
+import asyncio, os, sys, json
+# Garantir path do projeto
+sys.path.insert(0, '/mnt/data/jade_omega')
+
+# Forçar modo MOCK para evitar chamadas externas
+os.environ['JADE_MOCK_MODE'] = '1'
+
+# Monkeypatch ghost.GhostEngine.process to avoid ffmpeg
+try:
+    from nuclei import ghost
+    def fake_process_sync(input_data, steps):
+        print('FAKE_GHOST_PROCESS_SYNC called with', input_data, steps)
+        return {'status':'ok','simulated':True,'steps':steps, 'note':'simulated by fake'}
+    if ghost and hasattr(ghost, 'GhostEngine'):
+        ghost.GhostEngine.process = fake_process_sync
+except Exception as e:
+    print('ghost monkeypatch failed', e)
+
+# Import orchestrator
+from nuclei.orchestrator import SupraOrchestrator
+async def main():
+    orch = SupraOrchestrator()
+    print('Loaded strategies:', list(orch.strategies.keys())[:10])
+    res = await orch.execute_strategy('combo_05_quality_hallucination', {'local_path':'/tmp/fake.mp4'})
+    print('\\n=== EXECUTION RESULT ===\\n')
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+
+if __name__ == '__main__':
+    asyncio.run(main())
+""")
+
+script_path = scripts_dir / "run_strategy_api.py"
+script_path.write_text(run_script, encoding="utf-8")
+
+# Run the script and capture output
+proc = subprocess.run([sys.executable, str(script_path)], capture_output=True, text=True, env=os.environ)
+output = proc.stdout + "\n" + proc.stderr
+
+result = {
+    "script": str(script_path),
+    "returncode": proc.returncode,
+    "output": output[:10000]  # limit output size
+}
+print(json.dumps(result, indent=2, ensure_ascii=False))
+

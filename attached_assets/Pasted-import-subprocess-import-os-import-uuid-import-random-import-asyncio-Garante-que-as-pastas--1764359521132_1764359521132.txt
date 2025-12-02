@@ -1,0 +1,88 @@
+import subprocess
+import os
+import uuid
+import random
+import asyncio
+
+# Garante que as pastas existem
+TEMP_DIR = "data/temp_processing"
+os.makedirs(TEMP_DIR, exist_ok=True)
+
+async def master_social_video(input_path: str) -> str:
+    """
+    SOCIAL MEDIA MASTERING:
+    1. Privacy Scrubbing (Remove metadados de origem/GPS)
+    2. Broadcast Color Grading (Ajuste sutil de cor = Hash Único)
+    3. Audio Loudness Normalization (EBU R128 = Hash de Áudio Único)
+    4. High Profile Encoding (Garante que o TikTok/Reels receba como HD)
+    """
+    
+    if not os.path.exists(input_path):
+        print(f"❌ Erro: Arquivo não encontrado: {input_path}")
+        return None
+
+    filename = os.path.basename(input_path)
+    output_filename = f"MASTER_{uuid.uuid4().hex[:8]}.mp4"
+    output_path = os.path.join(TEMP_DIR, output_filename)
+
+    # --- FATORES DE MASTERIZAÇÃO (Garante unicidade) ---
+    # Micro-ajuste de Gamma (imperceptível, muda o hash visual)
+    gamma_val = random.uniform(0.98, 1.02)
+    # Micro-ajuste de Saturação
+    sat_val = random.uniform(1.01, 1.03)
+    
+    print(f"🎚️  Masterizando {filename} | Gamma: {gamma_val:.3f}")
+
+    # --- COMANDO FFMPEG (Broadcast Standard) ---
+    command = [
+        'ffmpeg',
+        '-i', input_path,
+        
+        # 1. TRATAMENTO DE IMAGEM (Hash Busting Visual)
+        '-vf', (
+            f"eq=gamma={gamma_val}:saturation={sat_val},"  # Color Grading
+            f"unsharp=3:3:0.5:3:3:0.0"                     # Sharpening leve (aumenta qualidade percebida)
+        ),
+        
+        # 2. TRATAMENTO DE ÁUDIO (Hash Busting Sonoro)
+        # Normalização de Loudness (Padrão Broadcast) - altera a onda sonora binária
+        '-af', "loudnorm=I=-16:TP=-1.5:LRA=11", 
+        
+        # 3. ENCODING DE ALTA FIDELIDADE (O que importa pro algoritmo)
+        '-c:v', 'libx264',
+        '-preset', 'slow',         # Melhor compressão/qualidade
+        '-crf', '18',              # Qualidade Visualmente Sem Perdas (Lossless-like)
+        '-profile:v', 'high',      # Perfil High (Compatível com Upload HD)
+        '-level', '4.2',
+        '-pix_fmt', 'yuv420p',     # Compatibilidade máxima
+        
+        '-c:a', 'aac',
+        '-b:a', '192k',
+        '-ar', '48000',
+        
+        # 4. PRIVACIDADE (Remove rastros anteriores)
+        '-map_metadata', '-1',     
+        
+        # 5. CONTAINER LIMPO
+        '-movflags', '+faststart', # Otimiza para streaming web
+        
+        output_path,
+        '-y'
+    ]
+
+    try:
+        proc = await asyncio.create_subprocess_exec(
+            *command,
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=asyncio.subprocess.DEVNULL
+        )
+        await proc.communicate()
+
+        if proc.returncode == 0:
+            return output_path
+        else:
+            print(f"❌ Erro na masterização")
+            return None
+    except Exception as e:
+        print(f"❌ Exceção: {e}")
+        return None

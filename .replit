@@ -1,0 +1,60 @@
+modules = ["python-3.11", "nodejs-20"]
+[agent]
+expertMode = true
+integrations = ["python_openai_ai_integrations:1.0.0", "github:1.0.0"]
+
+[nix]
+channel = "stable-25_05"
+packages = ["ffmpeg-full", "glibcLocales", "libxcrypt", "libyaml", "unzip"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "JADE Frontend"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "JADE Backend"
+
+[[workflows.workflow]]
+name = "JADE Frontend"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev -- -p 5000"
+waitForPort = 5000
+
+[[workflows.workflow]]
+name = "JADE Backend"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python3 api/main.py"
+waitForPort = 8000
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 8000
+externalPort = 8000
+
+[[ports]]
+localPort = 42353
+externalPort = 3001

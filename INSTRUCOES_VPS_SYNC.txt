@@ -1,0 +1,31 @@
+🔧 INSTRUÇÕES PARA SINCRONIZAR VPS COM JADE X
+================================================
+
+PROBLEMA ATUAL:
+❌ Seu VPS nunca conseguiu enviar dados para o JADE X
+❌ Erro: 401 Unauthorized (chave de API não bate)
+
+SOLUÇÃO:
+========
+
+1. No seu VPS, abra o arquivo de configuração do JADE V8
+
+2. Encontre a variável VPS_API_KEY e configure com este valor:
+   
+   Copie a chave que está nos Secrets do Replit (aba "Secrets")
+   Procure por: VPS_API_KEY
+
+3. No VPS, execute o script de sync:
+   
+   python3 sync_jade_v8.py
+
+4. Se funcionar, você verá:
+   ✅ Sync OK: XXX vídeos, YYY produtos enviados
+
+TESTAR:
+=======
+Após configurar, abra esta URL no navegador:
+
+https://e761be7d-25dc-4c7b-bb78-e1c01cd7c5e8-00-ei7b3zh859gf.riker.replit.dev
+
+Os números devem aparecer em vez de zeros.

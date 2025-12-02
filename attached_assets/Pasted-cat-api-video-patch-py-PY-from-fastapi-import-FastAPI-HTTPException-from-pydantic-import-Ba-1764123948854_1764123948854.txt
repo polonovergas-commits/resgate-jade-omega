@@ -1,0 +1,69 @@
+cat > api_video_patch.py <<'PY'
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+import os, uuid, requests, json
+
+app = FastAPI()
+
+class VideoURL(BaseModel):
+    video_url: str
+
+class CreateReq(BaseModel):
+    prompt: str
+    meta: dict = {}
+
+@app.post("/api/analyze_video")
+async def analyze_video(body: VideoURL):
+    url = body.video_url
+    # 1) fallback: pedir resumo ao OpenAI (prefira usar a transcrição real em produção)
+    OPENAI_KEY = os.getenv("OPENAI_API_KEY")
+    if not OPENAI_KEY:
+        raise HTTPException(status_code=400, detail="OPENAI_API_KEY faltando nos secrets.")
+    prompt = f"Você é um assistente que analisa um vídeo a partir da URL ({url}). Produza:\n1) Uma descrição curta de 1-2 frases pronta para gerar um vídeo similar.\n2) 6 tags relevantes.\nResponda em JSON com campos: description, tags."
+    headers = {"Authorization": f"Bearer {OPENAI_KEY}", "Content-Type":"application/json"}
+    payload = {
+      "model": "gpt-4o",
+      "messages": [{"role":"user","content":prompt}],
+      "temperature": 0.7
+    }
+    # API base: use sua variável AI_INTEGRATIONS_OPENAI_BASE_URL se precisa adaptar
+    base = os.getenv("AI_INTEGRATIONS_OPENAI_BASE_URL") or "https://api.openai.com/v1/chat/completions"
+    r = requests.post(base, headers=headers, data=json.dumps(payload), timeout=30)
+    if r.status_code != 200:
+        raise HTTPException(status_code=500, detail=f"OpenAI erro: {r.text}")
+    j = r.json()
+    content = ""
+    try:
+        content = j["choices"][0]["message"]["content"]
+    except:
+        content = j.get("text","")
+    # tentar extrair JSON (se o modelo retornar JSON)
+    try:
+        # buscar bloco JSON dentro do content
+        start = content.index("{")
+        end = content.rindex("}")+1
+        parsed = json.loads(content[start:end])
+        description = parsed.get("description","")
+        tags = parsed.get("tags",[])
+    except Exception:
+        # fallback: usar todo o texto como description
+        description = content.strip()
+        tags = []
+    return {"description": description, "tags": tags}
+
+@app.post("/api/estimate_cost")
+async def estimate_cost(body: dict):
+    prompt = body.get("prompt","")
+    # custo estimado simples: tokens ~= chars/4
+    tokens = max(1, len(prompt)//4)
+    cost = tokens * 0.00002  # ajuste conforme preço do seu modelo
+    return {"cost_usd": round(cost, 3)}
+
+@app.post("/api/sora_create")
+async def sora_create(body: CreateReq):
+    prompt = body.prompt
+    task_id = str(uuid.uuid4())
+    # Enfileirar: em produção, salve no DB ou redis; aqui apenas retorna queued
+    # TODO: integrate worker for sora_jack calls
+    return {"status":"queued", "task_id": task_id, "prompt_preview": prompt[:300]}
+PY

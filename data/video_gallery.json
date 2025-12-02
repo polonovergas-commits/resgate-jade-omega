@@ -1,0 +1,23 @@
+{
+  "videos": [
+    {
+      "id": "08de49e1580f",
+      "prompt": "Um v\u00eddeo de uma copa do mundo de futebol na praia ultra realista em copa cabana",
+      "style": "cinematic",
+      "duration": 5,
+      "status": "generating",
+      "created_at": "2025-11-26T10:57:29.254945",
+      "source": "minimax_simulated"
+    },
+    {
+      "id": "ec356bac3508",
+      "title": "Variacao de Haul de compras na Action - achadinhos!",
+      "prompt": "Recriar video viral: \"Haul de compras na Action - achadinhos!\n#haullaction #action #comprasaction  #Pre\u00e7osBaixos #Achadinh\"\n\nEstilo: video vertical de 15 segundos, alta energia, pessoa mostrando resultado/produto\nFormato: estilo TikTok com transicoes rapidas, musica trending, texto overlay dinamico\n\nElementos do video original com score 38.2 (Estavel velocidade):\n- Tema: Haul de compras na Action - achadinhos!\n#haullaction #action #comprasaction  #Pre\u00e7osBaixos #Achadinh\n- Abordagem: conteudo autenticoestilo UGC\n- Duracao: 15 segundos\n- Hook: chamada de atencao nos primeiros 2 segundos\n- CTA: call-to-action no final\n\nInstrucoes para geracao:\nVideo vertical de alta energia mostrando pessoa real interagindo com produto/resultado. \nComece com pergunta ou afirmacao impactante. \nTransicoes dinamicas. Encerre com call-to-action claro.",
+      "status": "generating",
+      "progress": 0,
+      "created_at": "2025-11-26T06:25:15.677903",
+      "based_on": "6497c3a96601",
+      "source": "minimax"
+    }
+  ]
+}

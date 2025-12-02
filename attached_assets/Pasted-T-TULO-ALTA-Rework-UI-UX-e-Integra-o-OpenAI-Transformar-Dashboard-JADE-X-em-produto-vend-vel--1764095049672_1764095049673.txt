@@ -1,0 +1,74 @@
+TÍTULO: [ALTA] Rework UI/UX e Integração OpenAI — Transformar Dashboard JADE X em produto vendável + ativar agente
+
+Contexto rápido
+- Projeto: JADE X (dashboard atual: funcional, mas não vendável).
+- Objetivo: Manter todas as ações/back-end existentes (endpoints /api/execute, /api/status, etc.), elevar o frontend ao padrão “JADE X — enterprise / SaaS” (visual, usabilidade, performance, acessibilidade) e ativar/instrumentar a integração com a OpenAI para features de geração (chat/copy/video prompts).
+- Imagem de referência do logotipo (usar como hero): /mnt/data/Gemini_Generated_Image_d75rn6d75rn6d75r.png
+
+Entrega esperada (resumida)
+1. UI/UX: redesign completo do painel mantendo fluxos existentes.
+2. Frontend entregue em `templates/index.html` + assets em `/static/`.
+3. Backend mínimo: endpoints existentes devem continuar a funcionar; adicionar health checks, métricas básicas e teste de integração com OpenAI.
+4. Devops/Replit: instruções e comandos para rodar (uvicorn) + variáveis de ambiente (secrets) definidas.
+5. Agente: ativar `AGENTE_CODIFICADOR_V1`/orquestrador local para que actions do painel sejam enfileiradas/executáveis.
+
+Requisitos de design (obrigatórios)
+- Tema: Dark Mode profissional (fundo #0A0A0A), destaque em jade-neon (#00FF99) e prata/chrome para botões/frames.
+- Tipografia: Inter / Roboto (headers: Inter Bold; corpo: Roboto Regular); fallback system fonts.
+- Layout: responsivo (desktop/tablet/mobile), grid com aside de controle (3 cols) + painel principal (9 cols).
+- Hero: usar a imagem de referência (path acima) como fonte para gerar versão hero (PNG 1200x400) e favicon.
+- Componentes: botões, inputs e logbox com microinterações (hover, active), loading skeletons, toasts para sucesso/erro.
+- Acessibilidade: contrast ratio >= 4.5, labels ARIA, foco visível, keyboard navigation.
+- Polimento visual: sombras sutis, bordas cromadas, animações leves ao disparar ações (0.12s ease).
+
+Funcionalidades front a entregar (mantendo ações)
+- Botões que chamam: `sora_jack` (gerar vídeo), `hash_bust` (hash bust), `sora_avatar`, `mythos_copy`, `anomaly_check`.
+- Execution Log: console com scroll infinito e opção “download logs” (exec_log.jsonl).
+- Status panel: `/api/status` polling a cada 10s, mostrar enginesOnline, apiActive, queueLength.
+- File uploader: permitir upload direto para path input (envio para /storage ou S3).
+- Form validations e UX for failures (ex.: missing token, timeout).
+
+Back-end / infra (mínimo técnico)
+- Confirmar que `main.py` ou serviço FastAPI expose:
+  - GET /api/status
+  - POST /api/execute  { strategy, input }
+  - POST /api/render-request (opcional: enfileira job)
+- Health & metrics:
+  - GET /healthz -> 200 OK
+  - Expor `/metrics` (Prometheus) ou ao menos counters simples (requests, errors).
+- Queue/storage:
+  - Se não houver Redis/S3: adicionar camada local temporária + flag para S3/Redis (config via env).
+- Segurança:
+  - Validar inputs, sanitizar paths, limitar upload size.
+  - CORS restrito apenas ao domínio do Replit/preview.
+- Dependências (requirements.txt):
+  - fastapi
+  - uvicorn[standard]
+  - pydantic
+  - openai
+  - python-multipart (se upload)
+  - boto3 (se S3)
+  - redis (se usar queue)
+- Run command Replit sugerido:
+  `uvicorn main:app --host=0.0.0.0 --port=3000 --reload`
+
+Ativar OpenAI (ação direta para o dev)
+1. No Replit → Secrets, criar: `OPENAI_API_KEY` (valor: chave da OpenAI).
+2. Instalar `openai` no ambiente (`pip install openai`).
+3. Inserir o endpoint de teste em `main.py`:
+```py
+# Trecho de teste (copiar/colar)
+import os, openai
+openai.api_key = os.environ.get("OPENAI_API_KEY")
+
+def test_openai():
+    try:
+        resp = openai.ChatCompletion.create(
+            model="gpt-4o-mini", 
+            messages=[{"role":"system","content":"You are JADE X assistant."},
+                      {"role":"user","content":"Teste curto: olá"}],
+            max_tokens=16
+        )
+        return True, resp.choices[0].message.content
+    except Exception as e:
+        return False, str(e)

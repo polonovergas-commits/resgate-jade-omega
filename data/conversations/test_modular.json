@@ -1,0 +1,18 @@
+{
+  "history": [
+    {
+      "role": "user",
+      "content": "quero vender produto de achadinho nicho maternidade",
+      "timestamp": "2025-11-29T14:46:38.596309"
+    },
+    {
+      "role": "assistant",
+      "content": "Show! Vender produtos de maternidade é uma ótima escolha. Você já tem em mente algum produto específico que gostaria de trabalhar, ou tá no começo ainda? E qual seu orçamento inicial para isso?",
+      "timestamp": "2025-11-29T14:46:38.600546"
+    }
+  ],
+  "context": {
+    "nicho": "maternidade"
+  },
+  "updated_at": "2025-11-29T14:46:38.616339"
+}

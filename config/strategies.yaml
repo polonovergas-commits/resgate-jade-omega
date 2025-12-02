@@ -1,0 +1,164 @@
+strategies:
+  # ============ KINETIC ENGINE (Video Processing) ============
+  
+  sora_jack:
+    engine: "ghost"
+    action: "minimax_generate"
+    description: "AI video generation using MiniMax API"
+    params:
+      model: "MiniMax-Hailuo-2.3"
+      prompt_optimizer: true
+      duration: 6
+      resolution: "1080P"
+  
+  hash_buster:
+    engine: "ghost"
+    action: "hash_bust"
+    description: "FFmpeg hash busting - modify video metadata to avoid detection"
+    params:
+      speed: 1.01
+      metadata: "clean"
+      audio_shift: 0.05
+      color_adjust: 0.02
+  
+  dragon:
+    engine: "ghost"
+    action: "full_pipeline"
+    description: "Complete video pipeline - download, process, regenerate"
+    params:
+      download: true
+      hash_bust: true
+      regenerate: true
+      output_format: "mp4"
+      resolution: "1080p"
+  
+  minimax_generate:
+    engine: "ghost"
+    action: "minimax_generate"
+    description: "Direct MiniMax video generation from prompt"
+    params:
+      model: "MiniMax-Hailuo-2.3"
+      duration: 6
+      resolution: "1080P"
+  
+  # ============ COGNITIVE ENGINE (AI Intelligence) ============
+  
+  mythos_copy:
+    engine: "deepseek"
+    action: "viral_hook"
+    description: "Generate viral hooks and copy using DeepSeek"
+    params:
+      style: "engaging"
+      platform: "tiktok"
+      hooks_count: 5
+  
+  script_forge:
+    engine: "deepseek"
+    action: "generate_script"
+    description: "Generate complete video scripts"
+    params:
+      duration: 60
+      tone: "casual"
+      include_cta: true
+  
+  avatar_expert:
+    engine: "replicate"
+    action: "live_portrait"
+    model: "lucataco/live-portrait"
+    description: "Create animated avatars using Replicate"
+    params:
+      output_format: "mp4"
+  
+  face_swap:
+    engine: "replicate"
+    action: "face_swap"
+    model: "lucataco/facefusion"
+    description: "Face swap video processing"
+    params:
+      quality: "high"
+  
+  # ============ COMMERCIAL ENGINE (Market Analysis) ============
+  
+  arbitrage_sniper:
+    engine: "commercial"
+    action: "analyze_viral_velocity"
+    description: "Analyze viral velocity for arbitrage opportunities"
+    params:
+      source: "tiktok"
+      min_velocity: 5000
+      timeframe_hours: 24
+  
+  rival_hunter:
+    engine: "commercial"
+    action: "competitor_scan"
+    description: "Scan competitor accounts for trending content"
+    params:
+      source: "tiktok"
+      max_results: 50
+      include_metrics: true
+  
+  market_radar:
+    engine: "commercial"
+    action: "market_scan"
+    description: "Full market scan with velocity scoring"
+    params:
+      sources: ["tiktok", "instagram"]
+      countries: ["US", "BR"]
+      sample_rate: 0.2
+      max_results: 500
+  
+  product_hunter:
+    engine: "commercial"
+    action: "product_search"
+    description: "Cross-check products on marketplaces"
+    params:
+      marketplaces: ["shopee", "amazon", "mercadolivre"]
+      include_pricing: true
+  
+  # ============ EMERGENT ENGINE (ML & Intelligence) ============
+  
+  anomaly_check:
+    engine: "emergent"
+    action: "detect_anomalies"
+    description: "Detect anomalies and trends in data"
+    params:
+      sensitivity: 0.8
+  
+  trend_predictor:
+    engine: "emergent"
+    action: "predict_trend"
+    description: "ML prediction for viral potential"
+    params:
+      model_type: "random_forest"
+      confidence_threshold: 0.7
+  
+  auto_optimizer:
+    engine: "emergent"
+    action: "auto_optimize"
+    description: "Auto-optimize content based on ML insights"
+    params:
+      target_metric: "engagement"
+      iterations: 3
+
+  # ============ TURBO MODE (Parallel Execution) ============
+  
+  turbo_content:
+    engine: "turbo"
+    action: "parallel_pipeline"
+    description: "Parallel execution of video + script + analysis"
+    params:
+      parallel_tasks:
+        - engine: "ghost"
+          action: "minimax_generate"
+        - engine: "deepseek"
+          action: "viral_hook"
+        - engine: "commercial"
+          action: "analyze_viral_velocity"
+  
+  turbo_batch:
+    engine: "turbo"
+    action: "batch_process"
+    description: "Batch process multiple content items"
+    params:
+      batch_size: 10
+      parallel_workers: 4

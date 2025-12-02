@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JADE X - Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --jade-green: #00FF99;
+            --dark-bg: #0A0A0A;
+            --card-bg: #1A1A1A;
+        }
+        body { background-color: var(--dark-bg); color: #E0E0E0; font-family: sans-serif; }
+        .neon-text { color: var(--jade-green); text-shadow: 0 0 5px var(--jade-green), 0 0 10px #00a066; }
+        .card { background-color: var(--card-bg); border: 1px solid #004d30; }
+        .btn-action { background-color: var(--jade-green); color: #000; font-weight: bold; transition: background-color 0.3s; }
+        .btn-action:hover { background-color: #00e680; }
+        .log-box { background-color: #0d1a29; color: #aeeef6; border-left: 3px solid var(--jade-green); }
+        .bar-fill { background-color: var(--jade-green); transition: width 0.5s; }
+        .progress-bar { background-color: #222; }
+    </style>
+</head>
+<body class="p-8">
+    <div class="max-w-7xl mx-auto">
+        
+        <header class="text-center mb-10 pb-4 border-b border-gray-800">
+            <div class="text-6xl font-extrabold neon-text">JADE X</div>
+            <p class="text-xl text-gray-500 mt-2">Plataforma de Inteligência Viral e Automação</p>
+        </header>
+
+        <h2 class="text-xl neon-text mb-4">SAÚDE DO SISTEMA (NÚCLEOS ATIVOS)</h2>
+        <div class="grid grid-cols-4 gap-4 mb-10">
+            <div class="card p-4">
+                <p class="text-lg text-red-400">⚡ KINETIC</p>
+                <div class="progress-bar w-full h-2 rounded-full mt-2"><div class="bar-fill h-2 rounded-full" style="width: 95%;"></div></div>
+            </div>
+            </div>
+
+        <h2 class="text-2xl font-bold mb-6 neon-text">CENTRO DE COMANDO</h2>
+        <div class="grid grid-cols-4 gap-6">
+            
+            <div class="card p-6">
+                <p class="text-xl mb-3">Radar de Mercado (SSR)</p>
+                <input type="text" id="input_arbitrage" placeholder="#hashtag ou nicho" class="input-field w-full p-2 text-sm mb-4">
+                <button class="btn-action w-full" onclick="executeStrategy('arbitrage_sniper')">ESCANEAR MERCADO</button>
+            </div>
+
+            <div class="card p-6">
+                <p class="text-xl mb-3">Gerar Vídeo Viral PRO</p>
+                <input type="text" id="input_sora" placeholder="Prompt de vídeo (ex: Gato de óculos)" class="input-field w-full p-2 text-sm mb-4">
+                <button class="btn-action w-full" onclick="executeStrategy('minimax_generate')">GERAR VÍDEO PRO</button>
+            </div>
+
+            <div class="card p-6">
+                <p class="text-xl mb-3">Avatar Expert</p>
+                <input type="text" id="input_avatar" placeholder="Link da Imagem/URL do Áudio" class="input-field w-full p-2 text-sm mb-4">
+                <button class="btn-action w-full bg-blue-600 hover:bg-blue-500" onclick="alert('Funcionalidade Replicate em breve...')">CRIAR AVATAR</button>
+            </div>
+
+            <div class="card p-6">
+                <p class="text-xl mb-3">Copy Hunter</p>
+                <input type="text" id="input_copy" placeholder="Tópico para roteiro" class="input-field w-full p-2 text-sm mb-4">
+                <button class="btn-action w-full" onclick="executeStrategy('mythos_copy')">GERAR COPY</button>
+            </div>
+        </div>
+        
+        <h2 class="text-2xl font-bold mt-10 mb-4 neon-text">CONSOLE DE EXECUÇÃO</h2>
+        <pre id="execution_logs" class="log-box w-full p-4 h-64 overflow-y-scroll text-sm">Sistema JADE X inicializado. Pronto para receber ordens.</pre>
+    </div>
+
+    <script>
+        const LOG_ELEMENT = document.getElementById('execution_logs');
+        const API_URL = '/api/execute'; // Rota principal no FastAPI
+
+        function log(message, type = 'INFO') {
+            const timestamp = new Date().toLocaleTimeString();
+            LOG_ELEMENT.textContent += `\n[${timestamp} - ${type}] ${message}`;
+            LOG_ELEMENT.scrollTop = LOG_ELEMENT.scrollHeight; // Scroll automático
+        }
+
+        async function executeStrategy(strategyName) {
+            log(`Comando recebido: ${strategyName}`, 'COMMAND');
+            
+            let inputData = {};
+            let promptValue = "";
+            let inputElement;
+
+            // Mapeamento dos inputs
+            if (strategyName === 'arbitrage_sniper') {
+                inputElement = document.getElementById('input_arbitrage');
+                promptValue = inputElement.value || '#trending';
+                inputData = { hashtag: promptValue };
+            } else if (strategyName === 'minimax_generate') {
+                inputElement = document.getElementById('input_sora');
+                promptValue = inputElement.value || 'a cinematic shot of a cyberpunk city at night';
+                inputData = { prompt: promptValue };
+            } else if (strategyName === 'mythos_copy') {
+                inputElement = document.getElementById('input_copy');
+                promptValue = inputElement.value || 'artificial intelligence and future of work';
+                inputData = { topic: promptValue };
+            }
+
+            log(`Input: "${promptValue.substring(0, 50)}..."`, 'API');
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        strategy: strategyName,
+                        params: inputData 
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    log('SUCESSO! Resposta do Núcleo recebida.', 'SUCCESS');
+                    LOG_ELEMENT.textContent += '\n' + JSON.stringify(data, null, 2);
+                } else {
+                    log(`ERRO ${response.status}: Falha ao executar estratégia.`, 'ERROR');
+                    LOG_ELEMENT.textContent += '\n' + JSON.stringify(data, null, 2);
+                }
+            } catch (error) {
+                log(`ERRO CRÍTICO DE REDE: ${error.message}`, 'FATAL');
+            }
+        }
+    </script>
+</body>
+</html>

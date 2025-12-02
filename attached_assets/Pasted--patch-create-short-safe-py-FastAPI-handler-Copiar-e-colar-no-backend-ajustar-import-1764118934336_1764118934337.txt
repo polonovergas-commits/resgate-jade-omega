@@ -1,0 +1,187 @@
+# --- patch: create_short_safe.py (FastAPI handler) ---
+# Copiar e colar no backend, ajustar imports/rotas conforme seu projeto.
+
+from fastapi import APIRouter, Request, HTTPException
+from pydantic import BaseModel
+import os, requests, json, tempfile, subprocess, math, time
+
+router = APIRouter()
+
+# Config — ajustar via secrets/env
+MAX_COST_USD = float(os.getenv("MAX_COST_USD", "2.50"))  # máximo por job por usuário
+APIFY_TOKEN = os.getenv("APIFY_TOKEN")  # extractor credentials
+REPLICATE_TOKEN = os.getenv("REPLICATE_API_TOKEN")  # whisper fallback
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+
+class CreateShortRequest(BaseModel):
+    video_url: str | None = None
+    item_id: str | None = None   # caso venha do feed já indexado
+    user_id: str | None = None
+    prefer_deepseek: bool = True
+
+# --- Helpers (modulares para poder trocar implementações) ---
+def fetch_metadata_from_apify(video_url):
+    """Tenta extrair captions/hashtags/comments via um extractor Apify.
+       Retorna dict com keys: caption, hashtags, top_comments, author, language.
+    """
+    if not APIFY_TOKEN:
+        return {}
+    try:
+        actor_base = "https://api.apify.com/v2/acts"
+        # -> você deve criar/usar um actor extractor configurado para TikTok/IG
+        actor_id = "me/your-extractor@latest"  # <--- ajustar com actor real
+        run_url = f"{actor_base}/{actor_id}/runs?token={APIFY_TOKEN}"
+        payload = {"input": {"url": video_url}}
+        r = requests.post(run_url, json=payload, timeout=40)
+        r.raise_for_status()
+        run = r.json()
+        # simplificação: buscar dataset itens (ajustar conforme actor)
+        time.sleep(1)
+        dataset_url = run.get("data", {}).get("defaultDatasetId") or run.get("data", {}).get("datasetId")
+        if not dataset_url:
+            return {}
+        # obter resultados (endpoint de dataset)
+        # OBS: alterar conforme actor real
+        return {"caption": "EXTRAPOLATED CAPTION", "hashtags": [], "top_comments": []}
+    except Exception as e:
+        print("APIFY metadata error:", e)
+        return {}
+
+def download_audio_from_url(video_url, output_path):
+    """Baixa áudio usando yt-dlp (ou outro) - exige yt-dlp no ambiente.
+       Fallback: retornar None se não disponível.
+    """
+    try:
+        cmd = [
+            "yt-dlp", "--extract-audio", "--audio-format", "mp3",
+            "--output", output_path, video_url
+        ]
+        subprocess.run(cmd, check=True, timeout=120)
+        return output_path
+    except Exception as e:
+        print("yt-dlp failed:", e)
+        return None
+
+def transcribe_audio_with_replicate(audio_path):
+    """Usa Replicate Whisper ou OpenAI transcribe - placeholder."""
+    if not REPLICATE_TOKEN:
+        return ""
+    # exemplo simples: enviar para Replicate model (ajustar)
+    try:
+        # IMPLEMENTAR a chamada real aqui
+        return "transcrição automática do áudio (texto)..."
+    except Exception as e:
+        print("transcribe error", e)
+        return ""
+
+def summarize_with_deepseek_or_gpt(text, prefer_deepseek=True):
+    """Gera resumo / creative brief: prefer DeepSeek para economizar GPT tokens."""
+    try:
+        if prefer_deepseek and DEEPSEEK_API_KEY:
+            # chamada genérica DeepSeek - ajustar endpoint real
+            return "Resumo criativo gerado por DeepSeek: transformar em short viral com hook A-B-C..."
+        elif OPENAI_API_KEY:
+            # fallback GPT refinement (exemplo com ChatCompletions)
+            return "Resumo criativo gerado por GPT: transformar em short viral com hook A-B-C..."
+        else:
+            return text[:400]
+    except Exception as e:
+        print("summarize error", e)
+        return text[:400]
+
+def estimate_sora_cost(prompt_text):
+    """Estimativa simples de custo com base no tamanho do prompt (ajustar por modelo)."""
+    tokens_est = max(1, len(prompt_text.split()) // 3)  # ~3 words per token estimate
+    # custo por token presumido (ajustar)
+    cost_per_1k_tokens = 0.50
+    return (tokens_est / 1000.0) * cost_per_1k_tokens
+
+def build_sora_prompt(summary, metadata):
+    """Cria o prompt definitivo a ser enviado para sora_jack."""
+    caption = metadata.get("caption", "")
+    tags = " ".join(metadata.get("hashtags", []))
+    top_comments = metadata.get("top_comments", [])[:5]
+    comments_text = "\n".join(f"- {c}" for c in top_comments)
+    prompt = f"""
+Crie um vídeo short (vertical, 9:16) inspirado neste conteúdo viral:
+Resumo: {summary}
+
+Contexto original: {caption}
+Hashtags: {tags}
+Top comments:
+{comments_text}
+
+Requisitos:
+- Duração alvo: 12-20s (testável)
+- Hook inicial (primeiros 1-2s) com pergunta direta
+- Ritmo rápido: 3 cortes por segundo em hook, câmera próxima, close-ups do produto
+- Chamada para ação implícita (visual); sem texto grande que bloqueie o produto
+- Tom: empolgante, confiável, conversacional (PT/EN dependendo da origem)
+- Entregar: prompt textual + storyboard (frames) + sugestão de voz (voz masculina/feminina; tom confiante)
+- Não copiar frame a frame: criar variações que passem no filtro de copyright (alterar cores, corte, ritmo).
+"""
+    return prompt.strip()
+
+# --- Handler principal ---
+@router.post("/api/create_short_safe")
+async def create_short_safe(req: CreateShortRequest):
+    if not (req.video_url or req.item_id):
+        raise HTTPException(status_code=400, detail="video_url ou item_id necessário.")
+
+    # 1) Extrair metadados
+    metadata = {}
+    if req.video_url:
+        metadata = fetch_metadata_from_apify(req.video_url) or {}
+    # se veio item indexado, buscar no banco (implementação existente)
+    # metadata.update(db_lookup(req.item_id) if req.item_id else {})
+
+    # 2) Se não houver caption/transcript -> tentar baixar áudio/transcrever
+    summary_source = metadata.get("caption") or ""
+    if not summary_source:
+        # tenta baixar e transcrever
+        tmp = tempfile.NamedTemporaryFile(suffix=".mp3", delete=False)
+        audio_path = download_audio_from_url(req.video_url, tmp.name)
+        if audio_path:
+            transcript = transcribe_audio_with_replicate(audio_path)
+            summary_source = transcript
+        else:
+            summary_source = ""
+
+    # 3) Gerar resumo criativo (DeepSeek preferencial)
+    summary = summarize_with_deepseek_or_gpt(summary_source, prefer_deepseek=req.prefer_deepseek)
+
+    # 4) Montar prompt final e estimar custo
+    prompt_text = build_sora_prompt(summary, metadata)
+    estimated_cost = estimate_sora_cost(prompt_text)
+
+    # 5) Checagens de segurança/budget
+    if not prompt_text.strip():
+        raise HTTPException(status_code=422, detail="Prompt vazio - impossível criar short.")
+    if estimated_cost > MAX_COST_USD:
+        return {"status": "blocked", "reason": "estimated_cost_exceeds_limit", "estimated_cost": estimated_cost}
+
+    # 6) Retornar prompt gerado + custo para o frontend confirmar
+    return {
+        "status": "ready_for_confirmation",
+        "prompt_preview": prompt_text,
+        "estimated_cost_usd": round(estimated_cost, 4),
+        "metadata": metadata
+    }
+
+# --- Endpoint que envia efetivamente para sora_jack após confirmação ---
+@router.post("/api/create_short_confirm")
+async def create_short_confirm(payload: dict):
+    # payload: { prompt: "...", confirm: true, user_id: "...", cost_limit: 2.0 }
+    prompt = payload.get("prompt")
+    cost_limit = float(payload.get("cost_limit", MAX_COST_USD))
+    # recalc cost
+    cost = estimate_sora_cost(prompt)
+    if cost > cost_limit:
+        raise HTTPException(status_code=400, detail="cost_exceeded")
+    # agora chame sora_jack (implementação real do seu orchestrator)
+    # ex: /engine/sora_jack/run  (ajustar)
+    # MOCK:
+    # result = call_sora_engine(prompt)
+    result = {"status": "queued", "task_id": "sora-12345", "video_url": ""}
+    return {"status": "sent", "task": result, "cost": round(cost,4)}

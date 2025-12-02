@@ -1,0 +1,87 @@
+ATUE COMO: CTO Sênior e Arquiteto de Software Python.
+MISSÃO: Construir o "JADE Ω - SYSTEM" completo e funcional agora.
+REGRA: Escreva o código real. Não use placeholders.
+
+1. DEPENDÊNCIAS (requirements.txt):
+Escreva exatamente:
+fastapi
+uvicorn
+pyyaml
+apify-client
+openai
+replicate
+httpx
+scikit-learn==1.2.2
+pandas
+numpy
+joblib
+ffmpeg-python
+jinja2
+python-multipart
+sqlalchemy
+psutil
+requests
+
+2. ARQUIVO DE ESTRATÉGIAS (config/strategies.yaml):
+Crie com este conteúdo exato:
+strategies:
+  sora_jack:
+    engine: "ghost"
+    action: "hash_bust"
+    params: { "speed": 1.01, "metadata": "clean" }
+  arbitrage_sniper:
+    engine: "commercial"
+    action: "analyze_viral_velocity"
+    params: { "source": "tiktok", "min_velocity": 5000 }
+  avatar_expert:
+    engine: "replicate"
+    model: "lucataco/live-portrait"
+  mythos_copy:
+    engine: "deepseek"
+    prompt_type: "viral_hook"
+  rival_hunter:
+    engine: "commercial"
+    action: "spy_competitor"
+
+3. MÓDULO DE DADOS E ML (nuclei/commercial.py & ml_brain.py):
+- Crie 'nuclei/ml_brain.py':
+  - Importe sklearn.ensemble.RandomForestRegressor e joblib.
+  - Crie a classe MachineLearningCore.
+  - Método 'predict_viral_score(views, likes, time)': Se o modelo .pkl não existir, retorne (views / time) * 0.1 como score provisório. NÃO quebre o código.
+- Crie 'nuclei/commercial.py':
+  - Importe apify_client e os.
+  - Inicialize: self.client = ApifyClient(os.getenv("APIFY_TOKEN"))
+  - Função 'scan_market(hashtag)': Chame o actor "clockworks/tiktok-scraper". Retorne a lista de vídeos filtrada pelo ml_brain.
+
+4. MÓDULO DE VÍDEO E EDIÇÃO (nuclei/ghost.py):
+- Crie a classe GhostEngine importando ffmpeg e os.
+- Função 'hash_bust(video_path, output_path)':
+  - Use: ffmpeg.input(video_path).filter('eq', brightness=0.01).output(output_path, preset='ultrafast').run(overwrite_output=True)
+- Integração MiniMax:
+  - Função 'generate_minimax(prompt)': Faça POST em https://api.minimax.chat/v1/video_generation usando headers Authorization: Bearer os.getenv("MINIMAX_API_KEY").
+
+5. MÓDULO DE VÍDEO PRO (nuclei/replicate_wrapper.py):
+- Importe replicate.
+- Função 'run_model(model_id, input_data)': Chame replicate.run(model_id, input=input_data).
+
+6. MÓDULO DE INTELIGÊNCIA E CÓDIGO (nuclei/emergent.py):
+- Implemente JadeCoder. Use openai.OpenAI(base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY")).
+- Função 'auto_fix(file_content, error)': Envie o erro para o DeepSeek e retorne o código corrigido.
+
+7. ORQUESTRADOR E API (api/main.py):
+- Crie app FastAPI.
+- Inicialize SupraOrchestrator carregando todos os núcleos.
+- Rota POST '/api/execute': Recebe {"strategy": "nome", "params": {}} e executa a função correspondente.
+- Rota POST '/api/admin/fix': Recebe {"filename": "x", "code": "y"} e sobrescreve o arquivo (para manutenção).
+- Rota GET '/': Serve o templates/index.html.
+
+8. INTERFACE (templates/index.html):
+- Crie um Dashboard HTML escuro (Dark Mode).
+- Botão 1: "Escanear Mercado" (Chama /api/execute com arbitrage_sniper).
+- Botão 2: "Gerar Vídeo Viral" (Chama /api/execute com sora_jack).
+- Área de Log: Mostra o retorno JSON da API na tela.
+
+9. CONFIGURAÇÃO DO SISTEMA (replit.nix):
+- Adicione: pkgs.ffmpeg-full.
+
+EXECUTE A CONSTRUÇÃO AGORA. O SISTEMA DEVE ESTAR PRONTO PARA RODAR.

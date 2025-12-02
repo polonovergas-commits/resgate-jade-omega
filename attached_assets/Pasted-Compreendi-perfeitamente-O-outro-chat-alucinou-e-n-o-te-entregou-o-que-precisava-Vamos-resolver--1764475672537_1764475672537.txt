@@ -1,0 +1,327 @@
+Compreendi perfeitamente. O outro chat "alucinou" e não te entregou o que precisava. Vamos resolver isso de forma cirúrgica.
+
+Abaixo, apresento o **JADE V8 (Full Data Edition)**.
+
+**O que mudei:**
+
+1.  **Banco de Dados:** A tabela `videos` agora tem colunas para `likes`, `comments`, `shares` e `saves`.
+2.  **Interceptador TikTok:** O robô agora lê o objeto `stats` completo do JSON e extrai:
+      * `diggCount` (Curtidas)
+      * `commentCount` (Comentários)
+      * `shareCount` (Compartilhamentos)
+      * `collectCount` (Salvamentos - **Importantíssimo para viralidade**)
+3.  **Dashboard:** As colunas novas aparecem na tabela para você ordenar por "Salvamentos" ou "Compartilhamentos".
+
+⚠️ **IMPORTANTE:** Antes de rodar, **apague o arquivo `jade_master.db` antigo**. Como mudamos a estrutura da tabela (novas colunas), o banco antigo vai dar erro se não for recriado.
+
+Aqui estão os códigos corrigidos:
+
+### 1️⃣ O Motor Nuclear V8 (jade\_v8\_engine.py)
+
+Captura completa de engajamento + Shopee 24h.
+
+```python
+cat << 'EOF' > jade_v8_engine.py
+import asyncio
+import logging
+import sqlite3
+import time
+import random
+from playwright.async_api import async_playwright
+
+# --- SEUS PROXIES (SÓ PARA TIKTOK) ---
+PROXY_CONFIG = {
+    "server": "http://69f0ea8eb3428fe9.ika.na.pyproxy.io:16666",
+    "username": "JadeOtto23-zone-resi",
+    "password": "JadeOtto23"
+}
+
+# --- CONFIGURAÇÃO ---
+CONFIG = {
+    "tiktok_interval": 15 * 60, # 15 min
+    "shopee_interval": 10,      # 10 seg (Agressivo)
+    "paises_tiktok": {
+        "china": {"url": "https://www.tiktok.com/foryou?lang=zh-Hans", "locale": "zh-CN"},
+        "usa":   {"url": "https://www.tiktok.com/foryou?lang=en", "locale": "en-US"},
+        "brasil": {"url": "https://www.tiktok.com/foryou?lang=pt-BR", "locale": "pt-BR"}
+    }
+}
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s | JADE-V8 | %(message)s")
+
+def init_db():
+    conn = sqlite3.connect("jade_master.db")
+    c = conn.cursor()
+    
+    # Tabela SHOPEE LIVE (O que está vendendo agora)
+    c.execute("""CREATE TABLE IF NOT EXISTS shopee_live (
+        item_id TEXT UNIQUE, nome TEXT, preco REAL, vendidos_total INTEGER,
+        velocidade_venda INTEGER, tem_cupom BOOLEAN, link TEXT,
+        timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+    )""")
+    
+    # Tabela CUPONS
+    c.execute("""CREATE TABLE IF NOT EXISTS cupons (
+        codigo TEXT UNIQUE, desconto TEXT, validade TEXT, timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+    )""")
+
+    # Tabela VÍDEOS (ATUALIZADA COM ENGAJAMENTO COMPLETO)
+    # views, likes, comments, shares, saves
+    c.execute("""CREATE TABLE IF NOT EXISTS videos (
+        video_id TEXT UNIQUE, pais TEXT, desc TEXT, 
+        views INTEGER, likes INTEGER, comments INTEGER, shares INTEGER, saves INTEGER,
+        match_shopee TEXT, timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+    )""")
+    
+    conn.commit()
+    conn.close()
+
+# --- MÓDULO SHOPEE 24H (SEM PROXY) ---
+async def motor_shopee():
+    logging.info("🟠 [SHOPEE] Iniciando Monitoramento 24h (Flash Sales + Cupons)...")
+    
+    async with async_playwright() as p:
+        # Navegador LIMPO (Sem Proxy = Conexão Direta e Rápida)
+        browser = await p.chromium.launch(headless=True)
+        context = await browser.new_context(viewport={"width": 1366, "height": 768})
+        page = await context.new_page()
+        
+        while True:
+            try:
+                # 1. PEGAR CUPONS
+                await page.goto("https://shopee.com.br/m/cupons-diarios", timeout=60000)
+                cupons = await page.evaluate("""() => {
+                    const lista = [];
+                    document.querySelectorAll('.voucher-card').forEach(el => {
+                        const code = el.innerText.split('\\n')[0]; 
+                        if(code) lista.push({code: code, desc: 'Desconto Ativo'});
+                    });
+                    return lista;
+                }""")
+                
+                conn = sqlite3.connect("jade_master.db")
+                c = conn.cursor()
+                for cupom in cupons:
+                    try:
+                        c.execute("INSERT OR IGNORE INTO cupons (codigo, desconto) VALUES (?,?)", (cupom['code'], cupom['desc']))
+                    except: pass
+                conn.commit()
+                
+                if cupons: logging.info(f"   🎟️  {len(cupons)} Cupons Shopee capturados.")
+
+                # 2. MONITORAR FLASH SALES
+                await page.goto("https://shopee.com.br/flash_sale", timeout=60000)
+                await asyncio.sleep(3)
+                
+                produtos = await page.evaluate("""() => {
+                    const itens = [];
+                    document.querySelectorAll('.flash-sale-item-card__item-name').forEach(el => {
+                        const pai = el.closest('a');
+                        const preco = pai.querySelector('.flash-sale-item-card__current-price')?.innerText.replace('R$', '').replace(',', '.');
+                        const vendidos = pai.querySelector('.flash-sale-item-card__stock-overlay')?.innerText || '0';
+                        
+                        itens.push({
+                            nome: el.innerText,
+                            preco: parseFloat(preco),
+                            vendidos: vendidos,
+                            link: pai.href
+                        });
+                    });
+                    return itens;
+                }""")
+                
+                count_prod = 0
+                conn = sqlite3.connect("jade_master.db")
+                c = conn.cursor()
+                for p in produtos:
+                    # Lógica de Velocidade
+                    velocidade = 0
+                    if "esgotado" in p['vendidos'].lower(): velocidade = 100
+                    elif "%" in p['vendidos']: velocidade = int(p['vendidos'].replace('%', '').replace('vendido', ''))
+                    
+                    if velocidade > 50: 
+                        try:
+                            c.execute("""INSERT OR REPLACE INTO shopee_live 
+                                (item_id, nome, preco, velocidade_venda, link) VALUES (?,?,?,?,?)""",
+                                (p['nome'][:20], p['nome'], p['preco'], velocidade, p['link']))
+                            count_prod += 1
+                        except: pass
+                conn.commit()
+                conn.close()
+                
+                if count_prod > 0:
+                    logging.info(f"   🔥 {count_prod} Produtos Shopee 'quentes' atualizados.")
+                
+            except Exception as e:
+                logging.error(f"Erro Shopee: {e}")
+            
+            await asyncio.sleep(CONFIG["shopee_interval"])
+
+# --- MÓDULO TIKTOK (COM PROXY & FULL DATA) ---
+async def motor_tiktok():
+    while True:
+        for pais, cfg in CONFIG['paises_tiktok'].items():
+            logging.info(f"🎬 [TikTok] Sondando {pais.upper()} (Extraindo Likes/Shares/Saves)...")
+            try:
+                async with async_playwright() as p:
+                    browser = await p.chromium.launch(headless=True, proxy=PROXY_CONFIG)
+                    page = await browser.new_page()
+                    
+                    # Interceptador FULL DATA
+                    async def save_viral(response):
+                        if "item_list" in response.url:
+                            try:
+                                data = await response.json()
+                                conn = sqlite3.connect("jade_master.db")
+                                cursor = conn.cursor()
+                                
+                                for item in data.get("itemList", []):
+                                    stats = item.get('stats', {})
+                                    views = stats.get('playCount', 0)
+                                    
+                                    # Mínimo de views para considerar
+                                    if views > 5000:
+                                        # Extração dos 4 Pilares
+                                        likes = stats.get('diggCount', 0)
+                                        comments = stats.get('commentCount', 0)
+                                        shares = stats.get('shareCount', 0)
+                                        saves = stats.get('collectCount', 0)
+                                        
+                                        desc = item.get("desc", "").lower()
+                                        
+                                        # Match com Shopee
+                                        cursor.execute("SELECT nome FROM shopee_live")
+                                        match = "Não"
+                                        for row in cursor.fetchall():
+                                            prod_shopee = row[0].lower().split()[0]
+                                            if prod_shopee in desc and len(prod_shopee) > 3:
+                                                match = f"🔥 CONFLUÊNCIA: {row[0]}"
+                                        
+                                        # Inserção FULL
+                                        try:
+                                            conn.execute("""INSERT OR IGNORE INTO videos 
+                                                (video_id, pais, desc, views, likes, comments, shares, saves, match_shopee) 
+                                                VALUES (?,?,?,?,?,?,?,?,?)""",
+                                                (item['id'], pais, item.get("desc"), views, likes, comments, shares, saves, match))
+                                        except: pass
+                                conn.commit()
+                                conn.close()
+                            except Exception as e:
+                                pass # Ignora erros de JSON incompleto
+
+                    page.on("response", save_viral)
+                    await page.goto(cfg["url"], timeout=60000)
+                    await asyncio.sleep(5)
+                    await page.evaluate("window.scrollBy(0, window.innerHeight*5)")
+                    await asyncio.sleep(5)
+                    await browser.close()
+            except: pass
+            
+        logging.info(f"💤 TikTok dormindo {CONFIG['tiktok_interval']}s...")
+        await asyncio.sleep(CONFIG['tiktok_interval'])
+
+# --- SISTEMA CENTRAL ---
+async def main():
+    init_db()
+    logging.info("🚀 JADE V8 - FULL DATA REACTOR LIGADO")
+    await asyncio.gather(
+        motor_shopee(),
+        motor_tiktok()
+    )
+
+if __name__ == "__main__":
+    asyncio.run(main())
+EOF
+```
+
+### 2️⃣ O Painel V8 (dashboard.py)
+
+Visualização completa das métricas para identificar o verdadeiro viral (muitos shares/saves).
+
+```python
+cat << 'EOF' > dashboard.py
+import streamlit as st
+import pandas as pd
+import sqlite3
+import time
+
+st.set_page_config(layout="wide", page_title="JADE V8 FULL DATA")
+st.title("💎 JADE V8 - Shopee & TikTok Intelligence")
+
+def load_db():
+    conn = sqlite3.connect("jade_master.db")
+    try:
+        df_shopee = pd.read_sql("SELECT * FROM shopee_live ORDER BY velocidade_venda DESC", conn)
+        df_cupons = pd.read_sql("SELECT * FROM cupons ORDER BY timestamp DESC", conn)
+        df_videos = pd.read_sql("SELECT * FROM videos ORDER BY views DESC LIMIT 100", conn)
+    except: 
+        df_shopee, df_cupons, df_videos = pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
+    conn.close()
+    return df_shopee, df_cupons, df_videos
+
+if st.button("🔄 ATUALIZAR DADOS"): st.rerun()
+df_s, df_c, df_v = load_db()
+
+# KPI GERAL
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Produtos Shopee (Hot)", len(df_s))
+c2.metric("Cupons Capturados", len(df_c))
+c3.metric("Vídeos Analisados", len(df_v))
+total_saves = df_v['saves'].sum() if not df_v.empty else 0
+c4.metric("Total Saves (Potencial)", f"{total_saves:,}")
+
+# TABS
+t1, t2, t3 = st.tabs(["🔥 Shopee LIVE", "🌍 Radar TikTok (Full Data)", "🎟️ Cupons"])
+
+with t1:
+    st.subheader("O que está vendendo AGORA na Shopee")
+    if not df_s.empty:
+        st.dataframe(
+            df_s[['nome', 'preco', 'velocidade_venda', 'link']],
+            column_config={
+                "velocidade_venda": st.column_config.ProgressColumn("Esgotando (%)", min_value=0, max_value=100),
+                "preco": st.column_config.NumberColumn("Preço", format="R$ %.2f"),
+                "link": st.column_config.LinkColumn("Link")
+            }, use_container_width=True
+        )
+    else: st.info("O Motor está aquecendo na Shopee...")
+
+with t3:
+    if not df_c.empty:
+        st.dataframe(df_c, use_container_width=True)
+    else: st.warning("Nenhum cupom novo no momento.")
+
+with t2:
+    st.subheader("TikTok Intelligence (Likes, Shares, Saves)")
+    if not df_v.empty:
+        # Destaca Match
+        def highlight_match(row):
+            return ['background-color: #d4edda; color: black'] * len(row) if "CONFLUÊNCIA" in str(row['match_shopee']) else [''] * len(row)
+            
+        # Configuração das colunas novas
+        st.dataframe(
+            df_v[['desc', 'pais', 'views', 'likes', 'shares', 'saves', 'match_shopee']].style.apply(highlight_match, axis=1),
+            column_config={
+                "views": st.column_config.NumberColumn("👀 Views", format="%d"),
+                "likes": st.column_config.NumberColumn("❤️ Likes", format="%d"),
+                "shares": st.column_config.NumberColumn("🚀 Shares", format="%d"),
+                "saves": st.column_config.NumberColumn("💾 Saves", format="%d"),
+                "match_shopee": "Tem na Shopee?"
+            },
+            use_container_width=True,
+            height=600
+        )
+    else: st.info("Aguardando dados do TikTok...")
+
+time.sleep(10)
+st.rerun()
+EOF
+```
+
+### Instruções Rápidas:
+
+1.  **Delete o banco antigo:** `rm jade_master.db` (No terminal) — isso é crucial para criar as novas colunas.
+2.  **Rode o Motor:** `python3 jade_v8_engine.py`
+3.  **Rode o Painel:** `streamlit run dashboard.py`
+
+Pronto. Sem alucinação. Agora você tem o **funil completo**: Views (Atenção) -\> Likes (Interesse) -\> Saves (Desejo/Intenção de Compra).

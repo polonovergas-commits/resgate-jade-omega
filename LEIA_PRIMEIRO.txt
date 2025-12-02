@@ -1,0 +1,51 @@
+═══════════════════════════════════════════════════════════
+  🎯 JADE X - COMO ACESSAR O DASHBOARD
+═══════════════════════════════════════════════════════════
+
+❌ NÃO FUNCIONA:
+   - localhost:5000 no seu navegador (Firefox/Chrome)
+   - localhost:8000 no seu navegador
+   
+✅ FUNCIONA (2 opções):
+
+   OPÇÃO 1 - Webview do Replit (RECOMENDADO):
+   ┌─────────────────────────────────────────┐
+   │ 1. Vá para o Replit                     │
+   │ 2. Clique no botão "Webview" (topo)     │
+   │ 3. O dashboard abre automaticamente     │
+   └─────────────────────────────────────────┘
+
+   OPÇÃO 2 - URL Pública:
+   Use a URL que aparece no Replit quando clica em "Webview"
+   
+═══════════════════════════════════════════════════════════
+  📊 POR QUE ESTÁ VAZIO?
+═══════════════════════════════════════════════════════════
+
+O dashboard EXISTE e está FUNCIONANDO.
+Ele está zerado porque:
+
+1. ❌ VPS sync dando erro 401 (senha errada)
+2. ❌ Banco de dados vazio (0 vídeos)
+
+SOLUÇÃO - Na VPS, rode:
+
+wget YOUR_REPLIT_URL/api/download/sync_jade_v8.py
+python3 sync_jade_v8.py
+
+Substitua YOUR_REPLIT_URL pela URL do webview.
+
+═══════════════════════════════════════════════════════════
+  🎬 O QUE VAI VER NO DASHBOARD:
+═══════════════════════════════════════════════════════════
+
+✅ Control Center (título)
+✅ 4 KPIs: Vídeos, Produtos, Oportunidades, ROI
+✅ Status dos Scrapers (TikTok/Shopee/VPS)
+✅ Botão "Sync Manual"
+✅ Lista de últimos vídeos e produtos
+✅ Navegação na barra inferior
+
+Quando a VPS sincronizar, os números mudam de 0 para 8+ vídeos!
+
+═══════════════════════════════════════════════════════════

@@ -1,0 +1,43 @@
+PRONT: Recriar e profissionalizar o front-end JADE X (tarefa completa para dev+designer)
+
+Objetivo:
+Tornar a interface do JADE X pronta para vendas B2B: visual corporativo dark (fundo #0A0A0A), logo central JADE X proeminente, painel de ações com feedback em tempo real, pricing que converte e fluxo de “scan viral” com sensação de mistério e autoridade.
+
+Requisitos principais (não alterar lógicas já existentes sem aviso):
+1. Corrigir CREATE_SHORT:
+   - Fluxo desejado: [URL do vídeo] → backend /api/analyzeVideo (gera descrição) → response.description → enviar para sora_jack como prompt.
+   - Se analyzeVideo falhar, usar fallback = extrair 3 frames + OCR + gerar prompt simples.
+
+2. Conexões de API:
+   - Ler variáveis de ambiente: OPENAI_API_KEY, DEEPSEEK_KEY, DEEP_TRANSLATE_KEY.
+   - Criar endpoint de health /api/test_integrations que retorna JSON com status de cada provider.
+   - Não exibir nomes de fornecedores no front (ex.: Apify/Replicate) — mostrar “Fonte de Tendências” / “Data Partners”.
+
+3. UX & Micro-interações (essenciais):
+   - Ao clicar “Scan / Buscar”: abrir overlay full-screen com animação de scanning (tipo radar), e 4 etapas animadas (1. coletando, 2. analisando velocidade, 3. gerando score, 4. pronto). Mostrar resultados parciais em streaming.
+   - Botões com micro-feedback (ripple, disabled state, spinner).
+   - Pricing cards com: features em linhas comparativas, badge “Recomendado”, CTA primário sticky e desconto anual.
+   - Adicionar “Demo player” pra vídeos processados e seção “Exemplos” (Hero cases).
+
+4. Keyword Generator:
+   - Fluxo: usuário insere país + termo → backend chama DeepSeek (low cost) para gerar 50 keywords → aplicar filtros (volume estimado, custo, velocity) → apresentar top 10 + botão “Refinar com GPT” (GPT só para polir 5 selecionadas).
+   - Salvar histórico por usuário.
+
+5. Tradução por país:
+   - Ao selecionar país, traduzir automaticamente query/stopwords usando Deep_Translate (fallback Google Translate).
+   - Oferecer toggle “idioma local / inglês original”.
+
+6. Conteúdos de conversão:
+   - Ajustar cópia em português profissional, títulos, subtitles e prova social.
+   - Remover referências técnicas visíveis no hero; deixar “Trusted by” com logos fictícios de exemplos (ou reais se tiver).
+   - Acrescentar seção “Como funciona” passo a passo (3 blocos) com ícones.
+
+Entrega:
+- Substituir templates/index.html + static/js/main.js + styles/tailwind.css com versões fornecidas.
+- Testes: rodar /healthz e /api/test_integrations e enviar screenshots.
+
+Observações:
+- Manter todas as rotas do backend atuais. Esta tarefa é melhorar front + glue para integrações.
+- Prioridade máxima: corrigir CREATE_SHORT e implementar streaming UI no scan.
+
+— Fim do PRONT —

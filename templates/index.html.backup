@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JADE X — Viral Intelligence Platform</title>
+  <link rel="icon" href="/static/images/jade-x-logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jade: '#00FF99',
+            'jade-dark': '#00D684',
+            'jade-glow': 'rgba(0,255,153,0.15)',
+            surface: {
+              50: '#fafafa',
+              100: '#f4f4f5',
+              200: '#e4e4e7',
+              800: '#18181b',
+              850: '#121214',
+              900: '#09090b',
+              950: '#030303'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow': '0 0 40px rgba(0,255,153,0.15)',
+            'glow-sm': '0 0 20px rgba(0,255,153,0.1)',
+            'card': '0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { height: 100%; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(180deg, #030303 0%, #0a0a0a 100%);
+      color: #e4e4e7;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .nav-item { 
+      padding: 10px 16px; 
+      border-radius: 8px; 
+      transition: all 0.2s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #a1a1aa;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+    .nav-item.active { background: rgba(0,255,153,0.1); color: #00FF99; }
+    
+    .metric-card {
+      background: linear-gradient(145deg, #18181b 0%, #121214 100%);
+      border: 1px solid #27272a;
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s ease;
+    }
+    .metric-card:hover {
+      border-color: rgba(0,255,153,0.3);
+      box-shadow: 0 0 30px rgba(0,255,153,0.1);
+      transform: translateY(-2px);
+    }
+    
+    .data-card {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #00FF99 0%, #00D684 100%);
+      color: #030303;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 30px rgba(0,255,153,0.4);
+      transform: translateY(-1px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .btn-secondary {
+      background: #27272a;
+      color: #e4e4e7;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid #3f3f46;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 13px;
+    }
+    .btn-secondary:hover {
+      background: #3f3f46;
+      border-color: #52525b;
+    }
+    
+    .btn-ghost {
+      background: transparent;
+      color: #a1a1aa;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 13px;
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+    }
+    
+    .input-field {
+      background: #121214;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 14px;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #00FF99;
+      box-shadow: 0 0 0 3px rgba(0,255,153,0.1);
+    }
+    .input-field::placeholder { color: #52525b; }
+    
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .badge-success { background: rgba(0,255,153,0.15); color: #00FF99; }
+    .badge-warning { background: rgba(251,191,36,0.15); color: #fbbf24; }
+    .badge-error { background: rgba(239,68,68,0.15); color: #ef4444; }
+    .badge-info { background: rgba(59,130,246,0.15); color: #3b82f6; }
+    
+    .progress-bar {
+      height: 4px;
+      background: #27272a;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00FF99, #00D684);
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      animation: slideUp 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toast-success { background: #00FF99; color: #030303; }
+    .toast-error { background: #ef4444; color: #fff; }
+    .toast-info { background: #27272a; color: #fff; border: 1px solid #3f3f46; }
+    
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .result-row {
+      display: grid;
+      grid-template-columns: 1fr 100px 100px 100px 120px;
+      gap: 16px;
+      padding: 16px 20px;
+      align-items: center;
+      border-bottom: 1px solid #27272a;
+      transition: background 0.2s;
+    }
+    .result-row:hover { background: rgba(255,255,255,0.02); }
+    .result-row:last-child { border-bottom: none; }
+    
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+    
+    .chart-container { position: relative; height: 200px; }
+    
+    .glow-text {
+      text-shadow: 0 0 20px rgba(0,255,153,0.5);
+    }
+    
+    .skeleton {
+      background: linear-gradient(90deg, #27272a 0%, #3f3f46 50%, #27272a 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    
+    .modal-content {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    
+    .tab-btn {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #71717a;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: #a1a1aa; }
+    .tab-btn.active { 
+      color: #00FF99; 
+      border-color: #00FF99;
+    }
+    
+    .action-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chip-replicate { background: #00FF99; color: #030303; }
+    .chip-analyze { background: #3b82f6; color: #fff; }
+    .chip-skip { background: #3f3f46; color: #71717a; }
+    
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.9); }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <div class="flex h-screen">
+    <aside class="w-64 bg-surface-900 border-r border-surface-800/50 flex flex-col">
+      <div class="p-6 border-b border-surface-800/50">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-jade/10 flex items-center justify-center">
+            <img src="/static/images/jade-x-logo.png" alt="JADE X" class="w-7 h-7">
+          </div>
+          <div>
+            <h1 class="text-lg font-bold text-white">JADE X</h1>
+            <p class="text-xs text-zinc-500">Viral Intelligence</p>
+          </div>
+        </div>
+      </div>
+      
+      <nav class="flex-1 p-4 space-y-1">
+        <div class="nav-item active" onclick="switchTab('radar')">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
+          Command Center
+        </div>
+        <div class="nav-item" onclick="switchTab('scanner')">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          Market Scanner
+        </div>
+        <div class="nav-item" onclick="switchTab('create')">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          Content Studio
+        </div>
+        <div class="nav-item" onclick="switchTab('ai')">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          AI Assistant
+        </div>
+        
+        <div class="pt-4 mt-4 border-t border-surface-800/50">
+          <p class="px-4 text-xs font-semibold text-zinc-600 uppercase tracking-wider mb-3">Configuracoes</p>
+          <div class="nav-item" onclick="switchTab('settings')">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            Settings
+          </div>
+        </div>
+      </nav>
+      
+      <div class="p-4 border-t border-surface-800/50">
+        <div class="p-4 rounded-xl bg-surface-850 border border-surface-800/50">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-medium text-zinc-400">Budget Diario</span>
+            <span id="budgetUsed" class="text-xs font-bold text-jade">$0.00 / $1.00</span>
+          </div>
+          <div class="progress-bar">
+            <div id="budgetBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <label class="flex items-center gap-2 mt-3 cursor-pointer">
+            <input type="checkbox" id="simModeToggle" class="w-4 h-4 rounded border-zinc-600 text-jade focus:ring-jade" onchange="toggleSimMode()">
+            <span class="text-xs text-zinc-400">Modo Simulacao</span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+      <header class="h-16 border-b border-surface-800/50 flex items-center justify-between px-6 bg-surface-900/50">
+        <div class="flex items-center gap-4">
+          <h2 id="pageTitle" class="text-lg font-semibold text-white">Command Center</h2>
+          <div class="flex items-center gap-2">
+            <div id="statusDot" class="pulse-dot bg-jade"></div>
+            <span id="statusText" class="text-xs text-zinc-400">Sistema Operacional</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-850 border border-surface-800">
+            <div id="apiDot" class="w-2 h-2 rounded-full bg-jade"></div>
+            <span class="text-xs text-zinc-400">APIs Conectadas</span>
+          </div>
+          <button onclick="testAPIs()" class="btn-secondary text-xs">Testar APIs</button>
+        </div>
+      </header>
+
+      <div id="tabRadar" class="tab-content flex-1 overflow-y-auto p-6 space-y-6">
+        <div class="grid grid-cols-4 gap-4">
+          <div class="metric-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm text-zinc-400">Videos Escaneados</span>
+              <div class="w-10 h-10 rounded-lg bg-jade/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-jade" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="stat-value" id="metricVideos">0</div>
+            <p class="text-xs text-zinc-500 mt-2">Ultimas 24h</p>
+          </div>
+          
+          <div class="metric-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm text-zinc-400">Taxa de Viralizacao</span>
+              <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="stat-value" id="metricViral">0%</div>
+            <p class="text-xs text-zinc-500 mt-2">Acima de 5k VpH</p>
+          </div>
+          
+          <div class="metric-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm text-zinc-400">Oportunidades</span>
+              <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="stat-value" id="metricOpps">0</div>
+            <p class="text-xs text-zinc-500 mt-2">Para replicar</p>
+          </div>
+          
+          <div class="metric-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm text-zinc-400">Videos Criados</span>
+              <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V20M17 4V20M3 8H7M17 8H21M3 12H21M3 16H7M17 16H21M4 20H20C20.5523 20 21 19.5523 21 19V5C21 4.44772 20.5523 4 20 4H4C3.44772 4 3 4.44772 3 5V19C3 19.5523 3.44772 20 4 20Z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="stat-value" id="metricCreated">0</div>
+            <p class="text-xs text-zinc-500 mt-2">Este mes</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6">
+          <div class="col-span-2 data-card">
+            <div class="p-5 border-b border-surface-800/50 flex items-center justify-between">
+              <h3 class="font-semibold text-white">Velocidade de Viralizacao</h3>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-success">Tempo Real</span>
+              </div>
+            </div>
+            <div class="p-5">
+              <div class="chart-container">
+                <canvas id="velocityChart"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="data-card">
+            <div class="p-5 border-b border-surface-800/50">
+              <h3 class="font-semibold text-white">Acoes Rapidas</h3>
+            </div>
+            <div class="p-4 space-y-3">
+              <button onclick="openScanner()" class="w-full p-4 rounded-xl bg-surface-850 border border-surface-800/50 hover:border-jade/30 transition-all text-left group">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-jade/10 flex items-center justify-center group-hover:bg-jade/20 transition-colors">
+                    <svg class="w-5 h-5 text-jade" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-medium text-white text-sm">Escanear Mercado</p>
+                    <p class="text-xs text-zinc-500">Encontrar virais</p>
+                  </div>
+                </div>
+              </button>
+              
+              <button onclick="openCreateShort()" class="w-full p-4 rounded-xl bg-surface-850 border border-surface-800/50 hover:border-jade/30 transition-all text-left group">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                    <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-medium text-white text-sm">Criar Video</p>
+                    <p class="text-xs text-zinc-500">IA MiniMax</p>
+                  </div>
+                </div>
+              </button>
+              
+              <button onclick="switchTab('ai')" class="w-full p-4 rounded-xl bg-surface-850 border border-surface-800/50 hover:border-jade/30 transition-all text-left group">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
+                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-medium text-white text-sm">AI Assistant</p>
+                    <p class="text-xs text-zinc-500">Estrategias</p>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-card">
+          <div class="p-5 border-b border-surface-800/50 flex items-center justify-between">
+            <h3 class="font-semibold text-white">Ultimas Oportunidades Detectadas</h3>
+            <button onclick="switchTab('scanner')" class="btn-ghost text-xs">Ver Todas</button>
+          </div>
+          <div id="recentOpportunities" class="divide-y divide-surface-800/50">
+            <div class="p-8 text-center">
+              <svg class="w-12 h-12 mx-auto text-zinc-700 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+              </svg>
+              <p class="text-zinc-500 text-sm">Nenhuma busca realizada ainda</p>
+              <button onclick="switchTab('scanner')" class="btn-primary mt-4 text-sm">Iniciar Busca</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="data-card" id="videoGallerySection" style="display: none;">
+          <div class="p-5 border-b border-surface-800/50 flex items-center justify-between">
+            <h3 class="font-semibold text-white">Videos Gerados</h3>
+            <button onclick="clearVideoGallery()" class="btn-ghost text-xs">Limpar</button>
+          </div>
+          <div id="videoGallery" class="grid grid-cols-4 gap-4 p-5">
+          </div>
+        </div>
+      </div>
+
+      <div id="tabScanner" class="tab-content flex-1 overflow-y-auto p-6 space-y-6" style="display: none;">
+        <div class="data-card">
+          <div class="p-5 border-b border-surface-800/50">
+            <h3 class="font-semibold text-white">Buscar Videos Virais</h3>
+            <p class="text-sm text-zinc-500 mt-1">Encontre conteudo viral para replicar com IA</p>
+          </div>
+          <div class="p-5">
+            <div class="grid grid-cols-4 gap-4 mb-4">
+              <button class="mode-btn p-3 rounded-xl border border-surface-800 text-center transition-all active" onclick="setSearchMode('keyword')">
+                <svg class="w-5 h-5 mx-auto mb-2 text-jade" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path>
+                </svg>
+                <span class="text-xs font-medium">Palavra-chave</span>
+              </button>
+              <button class="mode-btn p-3 rounded-xl border border-surface-800 text-center transition-all" onclick="setSearchMode('url')">
+                <svg class="w-5 h-5 mx-auto mb-2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                </svg>
+                <span class="text-xs font-medium text-zinc-400">URL</span>
+              </button>
+              <button class="mode-btn p-3 rounded-xl border border-surface-800 text-center transition-all" onclick="setSearchMode('niche')">
+                <svg class="w-5 h-5 mx-auto mb-2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+                <span class="text-xs font-medium text-zinc-400">Nicho</span>
+              </button>
+              <button class="mode-btn p-3 rounded-xl border border-surface-800 text-center transition-all" onclick="setSearchMode('competitor')">
+                <svg class="w-5 h-5 mx-auto mb-2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                <span class="text-xs font-medium text-zinc-400">Concorrente</span>
+              </button>
+            </div>
+            
+            <div class="flex gap-3">
+              <input type="text" id="searchQuery" class="input-field flex-1" placeholder="Digite palavra-chave, hashtag ou @perfil..." onkeydown="if(event.key==='Enter')runSearch()">
+              <div class="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-850 border border-surface-800">
+                <span class="text-xs text-zinc-500">Max:</span>
+                <input type="number" id="maxResults" value="20" min="5" max="100" class="w-14 bg-transparent border-none text-center text-sm text-white focus:outline-none">
+              </div>
+              <button onclick="runSearch()" id="btnSearch" class="btn-primary px-8">
+                <span class="flex items-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                  </svg>
+                  Buscar
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4">
+          <div class="metric-card text-center">
+            <div class="text-3xl font-bold text-jade" id="kpiReplicate">0</div>
+            <p class="text-xs text-zinc-500 mt-1 uppercase tracking-wider">Replicar</p>
+            <p class="text-xs text-jade/70 mt-1">Bombando!</p>
+          </div>
+          <div class="metric-card text-center">
+            <div class="text-3xl font-bold text-blue-400" id="kpiAnalyze">0</div>
+            <p class="text-xs text-zinc-500 mt-1 uppercase tracking-wider">Analisar</p>
+            <p class="text-xs text-blue-400/70 mt-1">Crescendo</p>
+          </div>
+          <div class="metric-card text-center">
+            <div class="text-3xl font-bold text-zinc-500" id="kpiSkip">0</div>
+            <p class="text-xs text-zinc-500 mt-1 uppercase tracking-wider">Ignorar</p>
+            <p class="text-xs text-zinc-600 mt-1">Baixa tracao</p>
+          </div>
+        </div>
+
+        <div class="data-card">
+          <div class="p-5 border-b border-surface-800/50 flex items-center justify-between">
+            <h3 class="font-semibold text-white">Resultados da Busca</h3>
+            <div class="flex items-center gap-2">
+              <button onclick="exportResults()" class="btn-secondary text-xs">Exportar</button>
+              <button onclick="clearResults()" class="btn-ghost text-xs">Limpar</button>
+            </div>
+          </div>
+          
+          <div class="result-row bg-surface-850/50 text-xs font-semibold text-zinc-500 uppercase tracking-wider">
+            <div>Conteudo</div>
+            <div class="text-center">Views</div>
+            <div class="text-center">VpH</div>
+            <div class="text-center">Engajamento</div>
+            <div class="text-center">Acao</div>
+          </div>
+          
+          <div id="searchResults">
+            <div class="p-12 text-center">
+              <svg class="w-16 h-16 mx-auto text-zinc-800 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              <p class="text-zinc-600">Digite uma busca e clique em "Buscar"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabCreate" class="tab-content flex-1 overflow-y-auto p-6 space-y-6" style="display: none;">
+        <div class="data-card">
+          <div class="p-5 border-b border-surface-800/50">
+            <h3 class="font-semibold text-white">Content Studio</h3>
+            <p class="text-sm text-zinc-500 mt-1">Crie videos virais com inteligencia artificial</p>
+          </div>
+          <div class="p-5 grid grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-zinc-300 mb-2">URL do Video de Referencia</label>
+              <input type="text" id="videoRefUrl" class="input-field" placeholder="https://tiktok.com/@user/video/...">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-zinc-300 mb-2">Ou descreva o video</label>
+              <input type="text" id="videoDesc" class="input-field" placeholder="Mulher mostrando produto de skincare...">
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="startCreateShort()" id="btnCreateShort" class="btn-primary w-full py-4">
+              <span class="flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+                Gerar Video com IA
+              </span>
+            </button>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-4">
+          <button class="metric-card hover:border-jade/50 transition-all text-left" onclick="quickAction('copy')">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-white">Gerar Copy</p>
+                <p class="text-xs text-zinc-500">Hooks virais com DeepSeek</p>
+              </div>
+            </div>
+          </button>
+          
+          <button class="metric-card hover:border-jade/50 transition-all text-left" onclick="quickAction('avatar')">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-lg bg-pink-500/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-white">Avatar IA</p>
+                <p class="text-xs text-zinc-500">Animacao com Replicate</p>
+              </div>
+            </div>
+          </button>
+          
+          <button class="metric-card hover:border-jade/50 transition-all text-left" onclick="quickAction('turbo')">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-white">Turbo Pipeline</p>
+                <p class="text-xs text-zinc-500">Video + Copy + Analise</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div id="tabAi" class="tab-content flex-1 overflow-hidden p-6" style="display: none;">
+        <div class="data-card h-full flex flex-col">
+          <div class="p-5 border-b border-surface-800/50 flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold text-white">AI Assistant</h3>
+              <p class="text-sm text-zinc-500">Estrategias e insights com GPT-4</p>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="auronToggle" class="w-4 h-4 rounded border-zinc-600 text-jade focus:ring-jade">
+              <span class="text-sm text-zinc-400">AURON Mode</span>
+            </label>
+          </div>
+          
+          <div id="chatMessages" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <div class="flex gap-3">
+              <div class="w-8 h-8 rounded-lg bg-jade/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-jade" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div class="bg-surface-850 rounded-xl rounded-tl-none p-4 max-w-2xl">
+                <p class="text-sm text-zinc-300">Ola! Sou seu assistente de inteligencia viral. Posso ajudar com estrategias de conteudo, analise de tendencias e otimizacao de campanhas. Como posso ajudar?</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="p-5 border-t border-surface-800/50">
+            <div class="flex gap-3">
+              <input type="text" id="chatInput" class="input-field flex-1" placeholder="Pergunte sobre estrategias, tendencias, otimizacao..." onkeydown="if(event.key==='Enter')sendChat()">
+              <button onclick="sendChat()" class="btn-primary px-6">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabSettings" class="tab-content flex-1 overflow-y-auto p-6 space-y-6" style="display: none;">
+        <div class="data-card">
+          <div class="p-5 border-b border-surface-800/50">
+            <h3 class="font-semibold text-white">Controle de Custos</h3>
+          </div>
+          <div class="p-5 space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-zinc-300 mb-2">Limite Diario (USD)</label>
+              <input type="number" id="dailyLimit" value="1.00" min="0.10" max="100" step="0.10" class="input-field w-48" onchange="updateDailyLimit()">
+            </div>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" id="simModeSettings" class="w-5 h-5 rounded border-zinc-600 text-jade focus:ring-jade" onchange="toggleSimMode()">
+              <div>
+                <span class="text-sm font-medium text-white">Modo Simulacao</span>
+                <p class="text-xs text-zinc-500">Testa todas as funcoes sem gastar creditos</p>
+              </div>
+            </label>
+          </div>
+        </div>
+        
+        <div class="data-card">
+          <div class="p-5 border-b border-surface-800/50">
+            <h3 class="font-semibold text-white">Status das APIs</h3>
+          </div>
+          <div class="p-5 space-y-3" id="apiStatusList">
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-850">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-zinc-600"></div>
+                <span class="text-sm text-zinc-300">OpenAI</span>
+              </div>
+              <span class="text-xs text-zinc-500">Verificando...</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-850">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-zinc-600"></div>
+                <span class="text-sm text-zinc-300">DeepSeek</span>
+              </div>
+              <span class="text-xs text-zinc-500">Verificando...</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-850">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-zinc-600"></div>
+                <span class="text-sm text-zinc-300">MiniMax</span>
+              </div>
+              <span class="text-xs text-zinc-500">Verificando...</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-850">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-zinc-600"></div>
+                <span class="text-sm text-zinc-300">Apify</span>
+              </div>
+              <span class="text-xs text-zinc-500">Verificando...</span>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="testAPIs()" class="btn-secondary w-full">Testar Conexoes</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modalCreateShort" class="modal-overlay">
+    <div class="modal-content">
+      <div class="p-5 border-b border-surface-800/50 flex items-center justify-between">
+        <h3 class="font-semibold text-white">Confirmar Geracao de Video</h3>
+        <button onclick="closeModal('modalCreateShort')" class="text-zinc-500 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="p-5 space-y-4">
+        <div class="p-4 rounded-xl bg-jade/10 border border-jade/20 flex items-center justify-between">
+          <span class="text-jade font-medium">Custo Estimado</span>
+          <span id="shortCostEstimate" class="text-jade font-bold text-xl">$0.20</span>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg bg-surface-850">
+            <span class="text-xs text-zinc-500">Autor</span>
+            <p id="shortMetaAuthor" class="text-sm text-white truncate">-</p>
+          </div>
+          <div class="p-3 rounded-lg bg-surface-850">
+            <span class="text-xs text-zinc-500">Caption</span>
+            <p id="shortMetaCaption" class="text-sm text-white truncate">-</p>
+          </div>
+        </div>
+        
+        <div>
+          <label class="block text-xs text-zinc-500 mb-2">Briefing (DeepSeek)</label>
+          <p id="shortSummary" class="text-sm text-zinc-300 p-3 rounded-lg bg-surface-850 max-h-20 overflow-y-auto"></p>
+        </div>
+        
+        <div>
+          <label class="block text-xs text-zinc-500 mb-2">Prompt para Geracao (editavel)</label>
+          <textarea id="shortPromptPreview" class="input-field h-32 resize-none"></textarea>
+        </div>
+        
+        <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
+          <p class="text-amber-400 text-xs">Revise o prompt acima. O video sera gerado pela MiniMax (~2 min).</p>
+        </div>
+      </div>
+      
+      <div class="p-5 border-t border-surface-800/50 flex gap-3">
+        <button onclick="closeModal('modalCreateShort')" class="btn-secondary flex-1">Cancelar</button>
+        <button onclick="confirmCreateShort()" class="btn-primary flex-1">Confirmar e Gerar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalVideoPreview" class="modal-overlay">
+    <div class="modal-content max-w-lg">
+      <div class="p-5 border-b border-surface-800/50 flex items-center justify-between">
+        <h3 class="font-semibold text-white">Video Gerado</h3>
+        <button onclick="closeModal('modalVideoPreview')" class="text-zinc-500 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-5">
+        <p id="previewTitle" class="text-sm text-zinc-400 mb-4 truncate"></p>
+        <div class="rounded-xl overflow-hidden bg-black" style="aspect-ratio: 9/16; max-height: 400px; margin: 0 auto; width: fit-content;">
+          <video id="previewVideo" controls class="w-full h-full object-contain"></video>
+        </div>
+      </div>
+      <div class="p-5 border-t border-surface-800/50 flex gap-3">
+        <button id="btnViewVideo" class="btn-secondary flex-1">Abrir em Nova Aba</button>
+        <button id="btnDownloadVideo" class="btn-primary flex-1">Baixar Video</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    let currentTab = 'radar';
+    let searchMode = 'keyword';
+    let simulationMode = false;
+    let dailyLimit = 1.00;
+    let dailySpent = 0.00;
+    let searchResults = [];
+    let pendingShortData = null;
+    let velocityChart = null;
+
+    function init() {
+      loadSettings();
+      loadVideoGallery();
+      initChart();
+      updateBudgetDisplay();
+    }
+
+    function initChart() {
+      const ctx = document.getElementById('velocityChart').getContext('2d');
+      velocityChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+          datasets: [{
+            label: 'VpH Medio',
+            data: [0, 0, 0, 0, 0, 0],
+            borderColor: '#00FF99',
+            backgroundColor: 'rgba(0,255,153,0.1)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 0,
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: { color: '#71717a', font: { size: 11 } }
+            },
+            y: {
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: { color: '#71717a', font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      
+      const tabMap = {
+        'radar': 'tabRadar',
+        'scanner': 'tabScanner',
+        'create': 'tabCreate',
+        'ai': 'tabAi',
+        'settings': 'tabSettings'
+      };
+      
+      const titles = {
+        'radar': 'Command Center',
+        'scanner': 'Market Scanner',
+        'create': 'Content Studio',
+        'ai': 'AI Assistant',
+        'settings': 'Settings'
+      };
+      
+      document.getElementById(tabMap[tab]).style.display = tab === 'ai' ? 'flex' : 'block';
+      document.getElementById('pageTitle').textContent = titles[tab];
+      
+      const navItems = document.querySelectorAll('.nav-item');
+      const tabIndex = ['radar', 'scanner', 'create', 'ai', 'settings'].indexOf(tab);
+      if (tabIndex >= 0 && navItems[tabIndex]) {
+        navItems[tabIndex].classList.add('active');
+      }
+    }
+
+    function openScanner() { switchTab('scanner'); }
+    function openCreateShort() { switchTab('create'); }
+
+    function setSearchMode(mode) {
+      searchMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.classList.remove('active');
+        b.querySelector('svg').classList.remove('text-jade');
+        b.querySelector('svg').classList.add('text-zinc-400');
+        b.querySelector('span').classList.remove('text-jade');
+        b.querySelector('span').classList.add('text-zinc-400');
+      });
+      event.currentTarget.classList.add('active');
+      event.currentTarget.querySelector('svg').classList.remove('text-zinc-400');
+      event.currentTarget.querySelector('svg').classList.add('text-jade');
+      event.currentTarget.querySelector('span').classList.remove('text-zinc-400');
+      event.currentTarget.querySelector('span').classList.add('text-jade');
+      
+      const placeholders = {
+        'keyword': 'Digite palavra-chave, hashtag...',
+        'url': 'Cole a URL do TikTok ou Instagram...',
+        'niche': 'Ex: skincare, fitness, moda...',
+        'competitor': 'Digite @perfil do concorrente...'
+      };
+      document.getElementById('searchQuery').placeholder = placeholders[mode];
+    }
+
+    async function runSearch() {
+      const query = document.getElementById('searchQuery').value.trim();
+      if (!query) {
+        showToast('Digite uma busca', 'error');
+        return;
+      }
+      
+      const btn = document.getElementById('btnSearch');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="flex items-center gap-2"><svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>Buscando...</span>';
+      
+      try {
+        const maxResults = parseInt(document.getElementById('maxResults').value) || 20;
+        
+        if (simulationMode) {
+          await new Promise(r => setTimeout(r, 1500));
+          searchResults = generateFakeResults(maxResults);
+        } else {
+          const resp = await fetch('/api/run-scan', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              mode: searchMode,
+              input: query,
+              maxItems: maxResults,
+              budget_usd: 0.50,
+              preferCheerio: true
+            })
+          });
+          const data = await resp.json();
+          if (data.results) {
+            searchResults = data.results.map(r => ({
+              ...r,
+              velocity_per_hour: r.velocity_per_hour || r.vph || Math.floor((r.views || 0) / Math.max(r.hours_since || 1, 1)),
+              engagement_rate: r.engagement_rate || r.engagement || 0,
+              decision: r.decision || r.recommended_action || (r.velocity_per_hour > 5000 ? 'REPLICATE' : (r.velocity_per_hour > 2000 ? 'ANALYZE' : 'SKIP'))
+            }));
+          } else {
+            searchResults = [];
+          }
+        }
+        
+        renderResults();
+        updateKPIs();
+        updateCommandCenter();
+        showToast(`${searchResults.length} resultados encontrados`, 'success');
+        
+      } catch (err) {
+        showToast('Erro na busca: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>Buscar</span>';
+      }
+    }
+
+    function generateFakeResults(count) {
+      const results = [];
+      const authors = ['@trendmaster', '@viralqueen', '@contentpro', '@digitalcreator', '@influencer_br'];
+      const captions = [
+        'Voce PRECISA ver isso!',
+        'O segredo que ninguem conta',
+        'Testei e olha o resultado...',
+        'POV: voce descobriu isso antes de todo mundo',
+        'Nao acredito que funcionou!'
+      ];
+      
+      for (let i = 0; i < count; i++) {
+        const views = Math.floor(Math.random() * 5000000) + 10000;
+        const hours = Math.floor(Math.random() * 72) + 1;
+        const vph = Math.floor(views / hours);
+        const engagement = (Math.random() * 15 + 1).toFixed(1);
+        
+        results.push({
+          id: 'sim_' + i,
+          author: authors[Math.floor(Math.random() * authors.length)],
+          caption: captions[Math.floor(Math.random() * captions.length)],
+          views: views,
+          likes: Math.floor(views * 0.08),
+          comments: Math.floor(views * 0.01),
+          shares: Math.floor(views * 0.005),
+          hours_since: hours,
+          velocity_per_hour: vph,
+          engagement_rate: parseFloat(engagement),
+          video_url: 'https://tiktok.com/simulation/' + i,
+          decision: vph > 5000 ? 'REPLICATE' : (vph > 2000 ? 'ANALYZE' : 'SKIP')
+        });
+      }
+      
+      return results.sort((a, b) => b.velocity_per_hour - a.velocity_per_hour);
+    }
+
+    function renderResults() {
+      const container = document.getElementById('searchResults');
+      if (searchResults.length === 0) {
+        container.innerHTML = '<div class="p-12 text-center"><p class="text-zinc-600">Nenhum resultado encontrado</p></div>';
+        return;
+      }
+      
+      container.innerHTML = searchResults.map(r => `
+        <div class="result-row">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-surface-850 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-white truncate">${r.caption || 'Sem caption'}</p>
+              <p class="text-xs text-zinc-500">${r.author || 'Desconhecido'}</p>
+            </div>
+          </div>
+          <div class="text-center">
+            <p class="text-sm font-medium text-white">${formatNumber(r.views)}</p>
+          </div>
+          <div class="text-center">
+            <p class="text-sm font-bold ${r.velocity_per_hour > 5000 ? 'text-jade' : (r.velocity_per_hour > 2000 ? 'text-blue-400' : 'text-zinc-500')}">${formatNumber(r.velocity_per_hour)}</p>
+          </div>
+          <div class="text-center">
+            <p class="text-sm text-white">${r.engagement_rate}%</p>
+          </div>
+          <div class="text-center">
+            ${getActionButton(r)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getActionButton(result) {
+      if (result.decision === 'REPLICATE') {
+        return `<button onclick="createShortFromResult('${result.id}')" class="action-chip chip-replicate">CREATE</button>`;
+      } else if (result.decision === 'ANALYZE') {
+        return `<button onclick="analyzeResult('${result.id}')" class="action-chip chip-analyze">ANALISAR</button>`;
+      } else {
+        return `<span class="action-chip chip-skip">SKIP</span>`;
+      }
+    }
+
+    function updateKPIs() {
+      const replicate = searchResults.filter(r => r.decision === 'REPLICATE').length;
+      const analyze = searchResults.filter(r => r.decision === 'ANALYZE').length;
+      const skip = searchResults.filter(r => r.decision === 'SKIP').length;
+      
+      document.getElementById('kpiReplicate').textContent = replicate;
+      document.getElementById('kpiAnalyze').textContent = analyze;
+      document.getElementById('kpiSkip').textContent = skip;
+    }
+
+    function updateCommandCenter() {
+      document.getElementById('metricVideos').textContent = searchResults.length;
+      
+      const viral = searchResults.filter(r => r.velocity_per_hour > 5000).length;
+      const pct = searchResults.length > 0 ? Math.round((viral / searchResults.length) * 100) : 0;
+      document.getElementById('metricViral').textContent = pct + '%';
+      document.getElementById('metricOpps').textContent = viral;
+      
+      if (velocityChart && searchResults.length > 0) {
+        const avgVph = searchResults.reduce((sum, r) => sum + r.velocity_per_hour, 0) / searchResults.length;
+        velocityChart.data.datasets[0].data = [
+          avgVph * 0.7, avgVph * 0.85, avgVph, avgVph * 1.1, avgVph * 0.95, avgVph * 0.8
+        ];
+        velocityChart.update();
+      }
+      
+      const oppsContainer = document.getElementById('recentOpportunities');
+      const topOpps = searchResults.filter(r => r.decision === 'REPLICATE').slice(0, 5);
+      
+      if (topOpps.length > 0) {
+        oppsContainer.innerHTML = topOpps.map(r => `
+          <div class="flex items-center justify-between p-4 hover:bg-surface-850/50 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-jade/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-jade" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm text-white truncate">${r.caption || 'Video viral'}</p>
+                <p class="text-xs text-zinc-500">${r.author} - ${formatNumber(r.velocity_per_hour)} VpH</p>
+              </div>
+            </div>
+            <button onclick="createShortFromResult('${r.id}')" class="btn-primary text-xs px-4 py-2">CREATE</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function createShortFromResult(id) {
+      const result = searchResults.find(r => r.id === id);
+      if (!result) return;
+      
+      showToast('Preparando geracao...', 'info');
+      
+      try {
+        if (simulationMode) {
+          await new Promise(r => setTimeout(r, 1000));
+          pendingShortData = {
+            prompt: `[JADE X - SORA_JACK CREATION PROMPT]\n\nObjeto: Criar short viral inspirado em "${result.caption}"\n\nAutor: ${result.author}\nViews: ${formatNumber(result.views)}\nVpH: ${formatNumber(result.velocity_per_hour)}\n\nRequisitos:\n- Duracao: 6-8 segundos\n- Formato: Vertical 9:16\n- Hook nos primeiros 2s\n- Estilo cinematografico`,
+            summary: `Video viral de ${result.author} sobre "${result.caption}" com ${formatNumber(result.views)} views e velocidade de ${formatNumber(result.velocity_per_hour)} VpH.`,
+            metadata: result,
+            cost: 0.20
+          };
+        } else {
+          const resp = await fetch('/api/create_short_safe', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              video_url: result.video_url,
+              prefer_deepseek: true
+            })
+          });
+          const data = await resp.json();
+          
+          if (data.status === 'blocked') {
+            showToast('Custo excede limite: $' + data.estimated_cost_usd, 'error');
+            return;
+          }
+          
+          if (data.status !== 'ready_for_confirmation') {
+            showToast('Erro: ' + (data.error || 'Falha ao preparar'), 'error');
+            return;
+          }
+          
+          pendingShortData = {
+            prompt: data.prompt_preview,
+            summary: data.summary,
+            metadata: data.metadata,
+            cost: data.estimated_cost_usd
+          };
+        }
+        
+        document.getElementById('shortCostEstimate').textContent = '$' + pendingShortData.cost.toFixed(2);
+        document.getElementById('shortMetaAuthor').textContent = pendingShortData.metadata?.author || '-';
+        document.getElementById('shortMetaCaption').textContent = pendingShortData.metadata?.caption || '-';
+        document.getElementById('shortSummary').textContent = pendingShortData.summary || '';
+        document.getElementById('shortPromptPreview').value = pendingShortData.prompt || '';
+        
+        openModal('modalCreateShort');
+        
+      } catch (err) {
+        showToast('Erro: ' + err.message, 'error');
+      }
+    }
+
+    async function startCreateShort() {
+      const url = document.getElementById('videoRefUrl').value.trim();
+      const desc = document.getElementById('videoDesc').value.trim();
+      
+      if (!url && !desc) {
+        showToast('Informe URL ou descricao', 'error');
+        return;
+      }
+      
+      const btn = document.getElementById('btnCreateShort');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="flex items-center justify-center gap-2"><svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>Preparando...</span>';
+      
+      try {
+        if (simulationMode) {
+          await new Promise(r => setTimeout(r, 1500));
+          pendingShortData = {
+            prompt: `[JADE X - SORA_JACK CREATION PROMPT]\n\nObjeto: ${desc || 'Video baseado em ' + url}\n\nRequisitos:\n- Duracao: 6-8 segundos\n- Formato: Vertical 9:16\n- Hook nos primeiros 2s\n- Estilo cinematografico, alta qualidade`,
+            summary: desc || 'Video inspirado na URL fornecida',
+            metadata: { author: '-', caption: desc || url },
+            cost: 0.20
+          };
+        } else {
+          const resp = await fetch('/api/create_short_safe', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              video_url: url || null,
+              description: desc || null,
+              prefer_deepseek: true
+            })
+          });
+          const data = await resp.json();
+          
+          if (data.status === 'blocked') {
+            showToast('Custo excede limite: $' + data.estimated_cost_usd, 'error');
+            return;
+          }
+          
+          pendingShortData = {
+            prompt: data.prompt_preview,
+            summary: data.summary,
+            metadata: data.metadata,
+            cost: data.estimated_cost_usd
+          };
+        }
+        
+        document.getElementById('shortCostEstimate').textContent = '$' + pendingShortData.cost.toFixed(2);
+        document.getElementById('shortMetaAuthor').textContent = pendingShortData.metadata?.author || '-';
+        document.getElementById('shortMetaCaption').textContent = pendingShortData.metadata?.caption || '-';
+        document.getElementById('shortSummary').textContent = pendingShortData.summary || '';
+        document.getElementById('shortPromptPreview').value = pendingShortData.prompt || '';
+        
+        openModal('modalCreateShort');
+        
+      } catch (err) {
+        showToast('Erro: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span class="flex items-center justify-center gap-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>Gerar Video com IA</span>';
+      }
+    }
+
+    async function confirmCreateShort() {
+      if (!pendingShortData) return;
+      
+      const prompt = document.getElementById('shortPromptPreview').value.trim();
+      if (!prompt) {
+        showToast('Prompt vazio!', 'error');
+        return;
+      }
+      
+      const cost = pendingShortData.cost;
+      if (dailySpent + cost > dailyLimit && !simulationMode) {
+        showToast('Limite diario excedido!', 'error');
+        return;
+      }
+      
+      closeModal('modalCreateShort');
+      showToast('Gerando video... (~2 min)', 'info');
+      
+      try {
+        if (simulationMode) {
+          await new Promise(r => setTimeout(r, 3000));
+          const fakeVideo = {
+            url: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4',
+            title: 'Video Simulado - ' + new Date().toLocaleTimeString(),
+            created: Date.now()
+          };
+          addVideoToGallery(fakeVideo);
+          showVideoPreview(fakeVideo.url, fakeVideo.title);
+          showToast('Video gerado (simulacao)!', 'success');
+        } else {
+          const resp = await fetch('/api/create_short_confirm', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              prompt: prompt,
+              cost_limit: cost + 0.1
+            })
+          });
+          const data = await resp.json();
+          
+          if (data.status === 'completed' && data.video_url) {
+            dailySpent += cost;
+            updateBudgetDisplay();
+            saveSettings();
+            
+            const video = {
+              url: data.video_url,
+              title: 'JADE Video - ' + new Date().toLocaleTimeString(),
+              created: Date.now()
+            };
+            addVideoToGallery(video);
+            showVideoPreview(video.url, video.title);
+            showToast('Video gerado com sucesso!', 'success');
+            
+          } else if (data.status === 'sent') {
+            showToast('Task enviada: ' + data.task?.task_id, 'info');
+          } else {
+            showToast('Erro: ' + (data.error || 'Falha'), 'error');
+          }
+        }
+      } catch (err) {
+        showToast('Erro: ' + err.message, 'error');
+      }
+      
+      pendingShortData = null;
+    }
+
+    function showVideoPreview(url, title) {
+      document.getElementById('previewTitle').textContent = title || '';
+      document.getElementById('previewVideo').src = url;
+      document.getElementById('btnViewVideo').onclick = () => window.open(url, '_blank');
+      document.getElementById('btnDownloadVideo').onclick = () => {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'jade-video.mp4';
+        a.click();
+      };
+      openModal('modalVideoPreview');
+    }
+
+    function addVideoToGallery(video) {
+      let gallery = JSON.parse(localStorage.getItem('jadeVideos') || '[]');
+      gallery.unshift(video);
+      if (gallery.length > 10) gallery = gallery.slice(0, 10);
+      localStorage.setItem('jadeVideos', JSON.stringify(gallery));
+      loadVideoGallery();
+      document.getElementById('metricCreated').textContent = gallery.length;
+    }
+
+    function loadVideoGallery() {
+      const gallery = JSON.parse(localStorage.getItem('jadeVideos') || '[]');
+      const section = document.getElementById('videoGallerySection');
+      const container = document.getElementById('videoGallery');
+      
+      if (gallery.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+      
+      section.style.display = 'block';
+      document.getElementById('metricCreated').textContent = gallery.length;
+      
+      container.innerHTML = gallery.map((v, i) => `
+        <div class="group relative rounded-xl overflow-hidden bg-surface-850 cursor-pointer" onclick="showVideoPreview('${v.url}', '${v.title || 'Video ' + (i+1)}')">
+          <div class="aspect-[9/16] bg-black flex items-center justify-center">
+            <video src="${v.url}" class="w-full h-full object-cover" muted></video>
+          </div>
+          <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+          <div class="p-2">
+            <p class="text-xs text-zinc-400 truncate">${v.title || 'Video ' + (i+1)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clearVideoGallery() {
+      if (confirm('Limpar todos os videos salvos?')) {
+        localStorage.removeItem('jadeVideos');
+        loadVideoGallery();
+        showToast('Galeria limpa', 'success');
+      }
+    }
+
+    async function sendChat() {
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+      
+      const container = document.getElementById('chatMessages');
+      container.innerHTML += `
+        <div class="flex gap-3 justify-end">
+          <div class="bg-jade/10 border border-jade/20 rounded-xl rounded-tr-none p-4 max-w-2xl">
+            <p class="text-sm text-jade">${msg}</p>
+          </div>
+        </div>
+      `;
+      
+      input.value = '';
+      container.scrollTop = container.scrollHeight;
+      
+      container.innerHTML += `
+        <div class="flex gap-3" id="typingIndicator">
+          <div class="w-8 h-8 rounded-lg bg-jade/10 flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-jade animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <div class="bg-surface-850 rounded-xl rounded-tl-none p-4">
+            <div class="flex gap-1">
+              <div class="w-2 h-2 bg-zinc-500 rounded-full animate-bounce"></div>
+              <div class="w-2 h-2 bg-zinc-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+              <div class="w-2 h-2 bg-zinc-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.scrollTop = container.scrollHeight;
+      
+      try {
+        const useAuron = document.getElementById('auronToggle').checked;
+        const endpoint = useAuron ? '/api/ai/chat-auron' : '/api/ai/chat';
+        
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ message: msg })
+        });
+        const data = await resp.json();
+        
+        document.getElementById('typingIndicator')?.remove();
+        
+        let response = data.response || data.error || 'Sem resposta';
+        if (useAuron && data.auron) {
+          response = `**Brief:** ${data.auron.executive_brief || ''}\n\n${response}`;
+        }
+        
+        container.innerHTML += `
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-lg bg-jade/10 flex items-center justify-center flex-shrink-0">
+              <svg class="w-4 h-4 text-jade" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <div class="bg-surface-850 rounded-xl rounded-tl-none p-4 max-w-2xl">
+              <p class="text-sm text-zinc-300 whitespace-pre-wrap">${response}</p>
+            </div>
+          </div>
+        `;
+        container.scrollTop = container.scrollHeight;
+        
+      } catch (err) {
+        document.getElementById('typingIndicator')?.remove();
+        container.innerHTML += `
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center flex-shrink-0">
+              <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div class="bg-red-500/10 border border-red-500/20 rounded-xl rounded-tl-none p-4">
+              <p class="text-sm text-red-400">Erro: ${err.message}</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function testAPIs() {
+      showToast('Testando APIs...', 'info');
+      
+      const apis = ['OpenAI', 'DeepSeek', 'MiniMax', 'Apify'];
+      const container = document.getElementById('apiStatusList');
+      
+      container.innerHTML = apis.map(api => `
+        <div class="flex items-center justify-between p-3 rounded-lg bg-surface-850">
+          <div class="flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></div>
+            <span class="text-sm text-zinc-300">${api}</span>
+          </div>
+          <span class="text-xs text-amber-400">Testando...</span>
+        </div>
+      `).join('');
+      
+      try {
+        const resp = await fetch('/api/status');
+        const data = await resp.json();
+        
+        const statuses = {
+          'OpenAI': data.openai?.connected,
+          'DeepSeek': data.deepseek?.connected,
+          'MiniMax': data.minimax?.connected,
+          'Apify': data.apify?.connected
+        };
+        
+        container.innerHTML = apis.map(api => {
+          const ok = statuses[api];
+          return `
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-850">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full ${ok ? 'bg-jade' : 'bg-red-400'}"></div>
+                <span class="text-sm text-zinc-300">${api}</span>
+              </div>
+              <span class="text-xs ${ok ? 'text-jade' : 'text-red-400'}">${ok ? 'Conectado' : 'Erro'}</span>
+            </div>
+          `;
+        }).join('');
+        
+        const allOk = Object.values(statuses).every(v => v);
+        document.getElementById('apiDot').className = 'w-2 h-2 rounded-full ' + (allOk ? 'bg-jade' : 'bg-amber-400');
+        
+        showToast('APIs verificadas', 'success');
+        
+      } catch (err) {
+        container.innerHTML = apis.map(api => `
+          <div class="flex items-center justify-between p-3 rounded-lg bg-surface-850">
+            <div class="flex items-center gap-3">
+              <div class="w-2 h-2 rounded-full bg-red-400"></div>
+              <span class="text-sm text-zinc-300">${api}</span>
+            </div>
+            <span class="text-xs text-red-400">Erro</span>
+          </div>
+        `).join('');
+        showToast('Erro ao testar APIs', 'error');
+      }
+    }
+
+    function toggleSimMode() {
+      simulationMode = document.getElementById('simModeToggle').checked;
+      document.getElementById('simModeSettings').checked = simulationMode;
+      saveSettings();
+      showToast(simulationMode ? 'Modo simulacao ativado' : 'Modo simulacao desativado', 'info');
+    }
+
+    function updateDailyLimit() {
+      dailyLimit = parseFloat(document.getElementById('dailyLimit').value) || 1.00;
+      saveSettings();
+      updateBudgetDisplay();
+    }
+
+    function updateBudgetDisplay() {
+      document.getElementById('budgetUsed').textContent = `$${dailySpent.toFixed(2)} / $${dailyLimit.toFixed(2)}`;
+      const pct = Math.min((dailySpent / dailyLimit) * 100, 100);
+      document.getElementById('budgetBar').style.width = pct + '%';
+    }
+
+    function loadSettings() {
+      const saved = localStorage.getItem('jadeSettings');
+      if (saved) {
+        const s = JSON.parse(saved);
+        simulationMode = s.simulationMode || false;
+        dailyLimit = s.dailyLimit || 1.00;
+        dailySpent = s.dailySpent || 0;
+        
+        const today = new Date().toDateString();
+        if (s.lastDate !== today) {
+          dailySpent = 0;
+        }
+      }
+      
+      document.getElementById('simModeToggle').checked = simulationMode;
+      document.getElementById('simModeSettings').checked = simulationMode;
+      document.getElementById('dailyLimit').value = dailyLimit;
+    }
+
+    function saveSettings() {
+      localStorage.setItem('jadeSettings', JSON.stringify({
+        simulationMode,
+        dailyLimit,
+        dailySpent,
+        lastDate: new Date().toDateString()
+      }));
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast toast-' + type;
+      toast.innerHTML = msg;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    function formatNumber(n) {
+      if (n >= 1000000) return (n/1000000).toFixed(1) + 'M';
+      if (n >= 1000) return (n/1000).toFixed(1) + 'K';
+      return n?.toString() || '0';
+    }
+
+    function exportResults() {
+      if (searchResults.length === 0) {
+        showToast('Nenhum resultado para exportar', 'error');
+        return;
+      }
+      const csv = 'Author,Caption,Views,VpH,Engagement,Decision\n' + 
+        searchResults.map(r => `"${r.author}","${r.caption}",${r.views},${r.velocity_per_hour},${r.engagement_rate}%,${r.decision}`).join('\n');
+      const blob = new Blob([csv], {type: 'text/csv'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'jade-results.csv';
+      a.click();
+      showToast('Exportado!', 'success');
+    }
+
+    function clearResults() {
+      searchResults = [];
+      renderResults();
+      updateKPIs();
+      showToast('Resultados limpos', 'info');
+    }
+
+    function quickAction(action) {
+      showToast('Funcionalidade: ' + action, 'info');
+    }
+
+    function analyzeResult(id) {
+      const result = searchResults.find(r => r.id === id);
+      if (result) {
+        showToast(`Analisando: ${result.author}`, 'info');
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

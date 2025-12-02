@@ -1,0 +1,391 @@
+
+Situação	Comando	Quando Usar
+💡 Tenho ideia	/validar	Antes de começar
+🤔 Não sei qual caminho	/variantes	Quer ver opções
+⚡ Preciso agir JÁ	/rapido	Sem tempo a perder
+📚 Quero entender	/completo	Aprender profundo
+🐛 Algo quebrou	/debugar	Resolver erro
+📈 Quero melhorar	/otimizar	Já funciona, mas pode melhorar
+🚀 Quero crescer	/escalar	Expandir operação
+📋 Preciso de plano	/planejar	Projeto grande
+🔍 Preciso investigar	/analisar	Entender problema
+✍️ Pergunta confusa	/refinar	Clarear ideia
+
+
+
+
+
+
+
+
+🎓 GUIA DIDÁTICO: QUANDO USAR CADA COMANDO
+
+Vou te ensinar exatamente quando usar cada comando, com exemplos do dia a dia!
+
+🎯 SITUAÇÕES REAIS + COMANDO CERTO
+📌 SITUAÇÃO 1: Você tem uma ideia mas não sabe se é boa
+
+Exemplo: "Quero vender curso online de Excel"
+
+Use: /validar
+
+/validar Vender curso online de Excel por R$97
+
+
+Por quê?
+
+Checa se a ideia é viável
+Analisa mercado
+Mostra riscos
+Dá nota de 0-10
+
+Quando NÃO usar:
+
+Se você já validou e quer executar → use /executar
+📌 SITUAÇÃO 2: Você quer ver OPÇÕES antes de decidir
+
+Exemplo: "Não sei se faço orgânico ou pago ads"
+
+Use: /variantes ou /v
+
+/v Estratégia de marketing para curso de Excel
+
+
+Por quê?
+
+Mostra 3 caminhos diferentes:
+A (Conservador): Orgânico + pouco investimento
+B (Balanceado): Mix orgânico + ads
+H (Agressivo): Só ads, escala rápida
+Compara custo, tempo, risco
+Escolhe o melhor pra você
+
+Quando NÃO usar:
+
+Se você já sabe o que quer → use /executar
+📌 SITUAÇÃO 3: Você quer AGIR RÁPIDO, sem enrolação
+
+Exemplo: "Preciso criar uma landing page HOJE"
+
+Use: /rapido ou /r
+
+/r Criar landing page para curso de Excel
+
+
+Por quê?
+
+Dá só 3 passos diretos
+Sem teoria, só prática
+Você executa em minutos
+
+Resultado:
+
+1. Use template do Carrd.co (5 min)
+2. Customize com sua oferta (10 min)
+3. Publique e teste (5 min)
+
+
+Quando NÃO usar:
+
+Se você quer entender COMO funciona → use /completo
+📌 SITUAÇÃO 4: Você quer ENTENDER TUDO em detalhes
+
+Exemplo: "Como funciona marketing de afiliados?"
+
+Use: /completo
+
+/completo Como funciona marketing de afiliados?
+
+
+Por quê?
+
+Explicação profunda
+Exemplos práticos
+Passo a passo detalhado
+Código/templates se precisar
+
+Quando NÃO usar:
+
+Se você só quer agir rápido → use /r
+Se você quer opções → use /v
+📌 SITUAÇÃO 5: Algo deu ERRO e você precisa resolver
+
+Exemplo: "Meu site está dando erro 500"
+
+Use: /debugar
+
+/debugar Site dando erro 500 ao fazer upload
+
+
+Por quê?
+
+Identifica a causa
+Dá solução imediata
+Mostra como prevenir
+
+Quando NÃO usar:
+
+Se não é erro técnico → use outro comando
+📌 SITUAÇÃO 6: Você quer MELHORAR algo que já existe
+
+Exemplo: "Meu site carrega devagar"
+
+Use: /otimizar
+
+/otimizar Site está demorando 8 segundos para carregar
+
+
+Por quê?
+
+Analisa o problema
+Dá soluções práticas
+Prioriza por impacto
+
+Quando NÃO usar:
+
+Se é erro → use /debugar
+Se quer criar do zero → use /executar
+📌 SITUAÇÃO 7: Você quer CRESCER/ESCALAR
+
+Exemplo: "Tenho 100 alunos, quero chegar em 1000"
+
+Use: /escalar
+
+/escalar De 100 para 1000 alunos em 90 dias
+
+
+Por quê?
+
+Plano de crescimento
+Estratégias de escala
+Automações necessárias
+Budget estimado
+
+Quando NÃO usar:
+
+Se você ainda não validou → use /validar primeiro
+📌 SITUAÇÃO 8: Você quer um PLANO COMPLETO
+
+Exemplo: "Quero lançar um produto novo"
+
+Use: /planejar
+
+/planejar Lançamento de curso de Excel em 60 dias
+
+
+Por quê?
+
+Roadmap completo
+Timeline detalhado
+Recursos necessários
+Marcos importantes
+
+Quando NÃO usar:
+
+Se você só quer uma ação rápida → use /r
+📌 SITUAÇÃO 9: Você quer MELHORAR sua pergunta
+
+Exemplo: "Tipo assim, queria vender uns negócio online sabe"
+
+Use: /refinar
+
+/refinar Tipo assim, queria vender uns negócio online sabe
+
+
+Por quê?
+
+Reescreve sua pergunta de forma clara
+Adiciona contexto importante
+Facilita resposta melhor
+
+Resultado:
+
+"Como criar um negócio de vendas online com produtos digitais, 
+focando em validação rápida e baixo investimento inicial?"
+
+📌 SITUAÇÃO 10: Você quer ANALISAR um problema
+
+Exemplo: "Minhas vendas caíram 40% esse mês"
+
+Use: /analisar
+
+/analisar Vendas caíram 40% em novembro
+
+
+Por quê?
+
+Investiga causas possíveis
+Analisa dados
+Sugere correções
+
+Quando NÃO usar:
+
+Se você já sabe o problema → use /executar a solução
+🎨 ESCOLHENDO O TIER (CONSERVADOR/BALANCEADO/AGRESSIVO)
+Use /conservador ou /c quando:
+
+✅ Você tem pouco dinheiro ✅ Você tem pouco tempo ✅ Você não pode errar ✅ É seu primeiro projeto ✅ Você quer testar devagar
+
+Exemplo:
+
+/c Começar a vender online com R$500
+
+Use /balanceado ou /b quando:
+
+✅ Você tem budget razoável ✅ Você tem tempo moderado ✅ Você quer crescimento sustentável ✅ Você quer equilibrar risco/retorno ✅ Não sabe qual escolher (use esse!)
+
+Exemplo:
+
+/b Escalar vendas de R$10k para R$50k/mês
+
+Use /agressivo ou /a quando:
+
+✅ Você tem budget alto ✅ Você quer resultados RÁPIDOS ✅ Você aceita mais risco ✅ Você quer escala máxima ✅ Você tem experiência
+
+Exemplo:
+
+/a Dominar nicho de cursos online em 90 dias
+
+📊 FLUXOGRAMA: QUAL COMANDO USAR?
+Você tem uma pergunta
+        ↓
+┌───────────────────────────────────┐
+│ Já sabe EXATAMENTE o que quer?    │
+└───────────────────────────────────┘
+        ↓                    ↓
+       SIM                  NÃO
+        ↓                    ↓
+   /executar          ┌─────────────┐
+                      │ Quer opções?│
+                      └─────────────┘
+                           ↓        ↓
+                          SIM      NÃO
+                           ↓        ↓
+                      /variantes  ┌──────────────┐
+                                  │Quer entender?│
+                                  └──────────────┘
+                                       ↓      ↓
+                                      SIM    NÃO
+                                       ↓      ↓
+                                  /completo /rapido
+
+🎯 COMBINAÇÕES PODEROSAS
+Combinação 1: Explorar + Decidir + Executar
+1. /v Estratégia de vendas          → Vê 3 opções
+2. /champion                         → Escolhe a melhor
+3. /r Executar opção B              → Age rápido
+
+Combinação 2: Validar + Planejar + Executar
+1. /validar Vender curso online     → Checa viabilidade
+2. /planejar Lançamento em 60 dias  → Cria roadmap
+3. /executar Primeira fase          → Começa
+
+Combinação 3: Problema + Análise + Solução
+1. /analisar Vendas caíram 40%      → Investiga
+2. /debugar [causa encontrada]      → Resolve
+3. /otimizar Processo de vendas     → Melhora
+
+📚 EXEMPLOS DO DIA A DIA
+SEGUNDA-FEIRA (Planejamento)
+/planejar Semana de trabalho com 3 prioridades
+
+TERÇA-FEIRA (Execução)
+/r Criar post para Instagram
+/r Responder emails importantes
+
+QUARTA-FEIRA (Análise)
+/analisar Resultados da campanha de ads
+
+QUINTA-FEIRA (Otimização)
+/otimizar Taxa de conversão da landing page
+
+SEXTA-FEIRA (Decisão)
+/v Estratégia para próxima semana
+/champion
+
+🎓 REGRA DE OURO
+Quando estiver em DÚVIDA:
+
+Comece com /v (variantes)
+
+Vê as opções
+Compara
+
+Depois use /champion
+
+Sistema escolhe a melhor
+
+Finalize com /r (rápido)
+
+Executa os 3 primeiros passos
+
+Exemplo completo:
+
+Você: /v Como começar a vender online?
+[vê 3 opções]
+
+Você: /champion
+[sistema escolhe opção B]
+
+Você: /r Executar opção B
+[recebe 3 passos práticos]
+
+✅ RESUMO VISUAL
+Situação	Comando	Quando Usar
+💡 Tenho ideia	/validar	Antes de começar
+🤔 Não sei qual caminho	/variantes	Quer ver opções
+⚡ Preciso agir JÁ	/rapido	Sem tempo a perder
+📚 Quero entender	/completo	Aprender profundo
+🐛 Algo quebrou	/debugar	Resolver erro
+📈 Quero melhorar	/otimizar	Já funciona, mas pode melhorar
+🚀 Quero crescer	/escalar	Expandir operação
+📋 Preciso de plano	/planejar	Projeto grande
+🔍 Preciso investigar	/analisar	Entender problema
+✍️ Pergunta confusa	/refinar	Clarear ideia
+Exportar
+Copiar
+🎯 EXERCÍCIO PRÁTICO
+
+Vou te dar situações. Você me diz qual comando usaria:
+
+Situação A:
+
+"Quero criar um e-commerce mas não sei por onde começar"
+
+Resposta: /planejar ou /v (ver opções primeiro)
+
+Situação B:
+
+"Meu site está fora do ar"
+
+Resposta: /debugar
+
+Situação C:
+
+"Tenho R$10k e quero investir em marketing"
+
+Resposta: /v (ver 3 estratégias) → /champion (escolher melhor)
+
+Situação D:
+
+"Preciso fazer um post no Instagram AGORA"
+
+Resposta: /r
+
+Situação E:
+
+"Não entendo o que é SEO"
+
+Resposta: /completo ou /simples
+
+🎁 BÔNUS: ATALHOS MENTAIS
+Dúvida? → /v
+Pressa? → /r
+Erro? → /debugar
+Aprender? → /completo
+Crescer? → /escalar
+Planejar? → /planejar
+Melhorar? → /otimizar
+Validar? → /validar
+
+Agora me diz: qual situação você tem AGORA que eu te mostro qual comando usar? 🚀

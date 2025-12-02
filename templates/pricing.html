@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Precos — JADE X</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --bg: #0A0A0A; --accent: #00FF99; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: #e6eef2; }
+  .gradient-text { background: linear-gradient(135deg, #00FF99 0%, #00D684 50%, #00AA66 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .glass { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.06); backdrop-filter: blur(10px); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #00D684); color: #041014; font-weight: 600; transition: all 0.3s; }
+  .btn-primary:hover { box-shadow: 0 0 40px rgba(0,255,153,0.4); transform: translateY(-2px); }
+  .plan-card { background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.01) 100%); border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s; }
+  .plan-card:hover { border-color: rgba(0,255,153,0.3); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .plan-featured { border-color: rgba(0,255,153,0.4); background: linear-gradient(180deg, rgba(0,255,153,0.05) 0%, rgba(0,255,153,0.02) 100%); }
+</style>
+</head>
+<body>
+  <nav class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="glass rounded-2xl px-6 py-3 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/static/logos/jadex_logo_transparent.png" alt="JADE X" class="h-10 object-contain" />
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="/features" class="text-sm text-zinc-400 hover:text-white transition-colors">Recursos</a>
+          <a href="/about" class="text-sm text-zinc-400 hover:text-white transition-colors">Sobre</a>
+          <a href="/pricing" class="text-sm text-white font-medium">Precos</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/" class="btn-primary px-5 py-2 rounded-lg text-sm">Voltar ao Painel</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 pt-32 pb-20">
+    <header class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Planos <span class="gradient-text">JADE X</span></h1>
+      <p class="text-xl text-zinc-400 max-w-2xl mx-auto">Escolha o plano que combina automacao com protecao de orcamento.</p>
+    </header>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="plan-card rounded-2xl p-8">
+        <div class="mb-6">
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-zinc-800 text-zinc-300">INICIANTE</span>
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-2">Bootstrap</h3>
+        <div class="flex items-baseline gap-1 mb-6">
+          <span class="text-4xl font-bold text-white">R$ 99</span>
+          <span class="text-zinc-500">/ mes</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Ate 100 buscas/mes (triagem DeepSeek)
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Modo simulacao gratuito
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Painel basico
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            1 conta de publicacao
+          </li>
+        </ul>
+        <button class="w-full py-3 rounded-xl border border-zinc-700 text-zinc-300 hover:border-zinc-500 transition-colors">Comecar</button>
+      </div>
+
+      <div class="plan-card plan-featured rounded-2xl p-8 relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+          <span class="px-4 py-1 rounded-full text-xs font-bold bg-emerald-400 text-black">POPULAR</span>
+        </div>
+        <div class="mb-6">
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-400">RECOMENDADO</span>
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-2">Growth</h3>
+        <div class="flex items-baseline gap-1 mb-6">
+          <span class="text-4xl font-bold gradient-text">R$ 399</span>
+          <span class="text-zinc-500">/ mes</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Ate 1.000 buscas/mes
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            10 criacoes de video/mes
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Orquestrador A/B completo
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Logs avancados + prioridade
+          </li>
+        </ul>
+        <button class="w-full btn-primary py-3 rounded-xl">Assinar Growth</button>
+      </div>
+
+      <div class="plan-card rounded-2xl p-8">
+        <div class="mb-6">
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-purple-500/20 text-purple-400">ENTERPRISE</span>
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-2">Scale</h3>
+        <div class="flex items-baseline gap-1 mb-6">
+          <span class="text-4xl font-bold text-white">Custom</span>
+        </div>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Integracao enterprise
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Replicacao multi-regiao
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Suporte SLO e SLA
+          </li>
+          <li class="flex items-start gap-3 text-zinc-300">
+            <svg class="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            White-label disponivel
+          </li>
+        </ul>
+        <button class="w-full py-3 rounded-xl border border-zinc-700 text-zinc-300 hover:border-zinc-500 transition-colors">Falar com vendas</button>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-8 text-center">
+      <p class="text-zinc-300 mb-4">Todos os planos incluem <strong class="text-white">modo economico</strong> (DeepSeek primeiro) e <strong class="text-white">alertas de gasto</strong>.</p>
+      <p class="text-zinc-400 text-sm">Para ativar a API OpenAI (refino) configure sua chave em Secrets: <code class="px-2 py-1 rounded bg-zinc-800 text-emerald-400">OPENAI_API_KEY</code></p>
+    </div>
+  </main>
+
+  <footer class="border-t border-zinc-800 py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-500">
+      <a href="/features" class="hover:text-white transition-colors">Recursos</a>
+      <span class="text-zinc-700">·</span>
+      <a href="/about" class="hover:text-white transition-colors">Sobre</a>
+      <span class="text-zinc-700">·</span>
+      <span>JADE X 2025</span>
+    </div>
+  </footer>
+</body>
+</html>

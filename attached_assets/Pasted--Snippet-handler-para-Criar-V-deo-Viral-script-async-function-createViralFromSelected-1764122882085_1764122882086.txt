@@ -1,0 +1,61 @@
+<!-- Snippet: handler para "Criar Vídeo Viral" -->
+<script>
+async function createViralFromSelected(selected) {
+  // selected: { id, video_url, title, prompt }
+  try {
+    // 1) Se houver URL -> pedir descrição (análise)
+    let description = selected.prompt || "";
+    if (selected.video_url && !description) {
+      // disable button, show loader
+      showLoader("Analisando vídeo — extraindo descrição...");
+      const resp = await fetch('/api/analyze_video', {
+        method:'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ video_url: selected.video_url })
+      });
+      hideLoader();
+      if (!resp.ok) {
+        const err = await resp.text();
+        return showError("Falha ao analisar vídeo: " + err);
+      }
+      const data = await resp.json();
+      description = data.description || data.summary || "";
+      if (!description) return showError("Análise não gerou descrição suficiente para criar vídeo.");
+    }
+
+    // 2) Preview / confirmação de gasto
+    const estimatedCost = await fetch('/api/estimate_cost', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ strategy:'sora_jack', prompt:description })
+    }).then(r=>r.json()).catch(()=>({cost_usd:0.5}));
+    const confirmMsg = `Descrição:\n\n${description}\n\nCusto estimado: US$ ${estimatedCost.cost_usd.toFixed(2)}\nConfirmar criação?`;
+    if (!confirm(confirmMsg)) return;
+
+    // 3) Enviar criação
+    showLoader("Enviando tarefa de criação (sora_jack)...");
+    const createResp = await fetch('/api/sora_create', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ prompt: description, meta: { origin: selected.video_url || selected.id } })
+    });
+    hideLoader();
+    if (!createResp.ok) {
+      const err = await createResp.text();
+      return showError("Erro ao criar vídeo: " + err);
+    }
+    const createData = await createResp.json();
+    toast("Tarefa enviada. ID: " + createData.task_id);
+    // opcional: atualizar logs na UI / adicionar tarefa na fila
+  } catch (e) {
+    hideLoader();
+    console.error(e);
+    showError("Erro inesperado: " + (e.message||e));
+  }
+}
+
+// Helpers (implemente no seu dashboard)
+function showLoader(msg){ /* mostrar overlay */ console.log("loader:", msg) }
+function hideLoader(){ /* esconder overlay */ console.log("loader hide") }
+function showError(msg){ alert(msg) }
+function toast(msg){ console.log("toast:", msg) }
+</script>

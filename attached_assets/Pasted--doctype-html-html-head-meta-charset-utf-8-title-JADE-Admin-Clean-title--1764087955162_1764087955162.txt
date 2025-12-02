@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>JADE Ω - Admin (Clean)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    body{font-family:Inter,Arial,Helvetica,sans-serif;background:#0f1724;color:#e6eef8;padding:20px}
+    .card{background:#0b1220;border-radius:8px;padding:14px;margin:8px 0}
+    button{background:#06b6d4;border:0;padding:8px 12px;border-radius:6px;color:#042026;cursor:pointer}
+    input[type="text"]{width:420px;padding:8px;border-radius:6px;border:1px solid #223047;background:#071021;color:#e6eef8}
+    label{display:block;margin:6px 0}
+  </style>
+</head>
+<body>
+  <h2>JADE Ω — Admin (Clean)</h2>
+  <div class="card">
+    <label>Admin token: <input id="token" value="devtoken"/></label>
+    <button onclick="load()">Load strategies</button>
+  </div>
+
+  <div id="list"></div>
+
+  <script>
+    async function load(){
+      const token = document.getElementById('token').value;
+      const res = await fetch('/admin/list?token=' + encodeURIComponent('Bearer ' + token));
+      const data = await res.json();
+      const container = document.getElementById('list');
+      container.innerHTML = '';
+      for(const k of Object.keys(data)){
+        const row = document.createElement('div');
+        row.className='card';
+        row.innerHTML = `<b>${k}</b><br/>
+          enabled: <input type="checkbox" id="chk_${k}" ${data[k].enabled ? 'checked' : ''}/>
+          <button onclick="toggle('${k}')">Toggle</button>
+          <button onclick="run('${k}')">Run Dry-Run</button>
+          <pre id="log_${k}" style="white-space:pre-wrap;background:#04101a;color:#aeeef6;padding:8px;border-radius:6px;margin-top:8px;display:none"></pre>`;
+        container.appendChild(row);
+      }
+    }
+
+    async function toggle(id){
+      const token = document.getElementById('token').value;
+      const chk = document.getElementById('chk_' + id);
+      const enabled = chk.checked;
+      await fetch('/admin/toggle?token=' + encodeURIComponent('Bearer ' + token), {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({strategy_id:id, enabled: enabled})
+      });
+      load();
+    }
+
+    async function run(id){
+      const token = document.getElementById('token').value;
+      const logEl = document.getElementById('log_' + id);
+      logEl.style.display = 'block';
+      logEl.textContent = 'Running (mock)…';
+      const res = await fetch('/admin/run?token=' + encodeURIComponent('Bearer ' + token), {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({strategy_id:id})
+      });
+      const data = await res.json();
+      logEl.textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
